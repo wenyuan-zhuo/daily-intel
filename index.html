@@ -1,2321 +1,732 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#2f6fed">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<meta name="description" content="每天自动抓取实习、正式岗位、政策与就业新闻的只读情报站。">
 <title>每日情报站</title>
-<meta name="description" content="每天 7 条岗位、知识、政策、新闻与行业动向的个人情报工作台。">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" type="image/png" href="./icon-192.png">
 <style>
 :root {
-  color-scheme: light dark;
-  --bg: #f5f6f8;
-  --surface: #ffffff;
-  --surface2: #f0f1f4;
-  --text: #1d2026;
-  --muted: #6b7280;
-  --line: #e3e5ea;
-  --accent: #2f6fed;
-  --accent-soft: #e8efff;
-  --danger: #d1352b;
-  --danger-soft: #fdecea;
-  --good: #1f8a4c;
-  --good-soft: #e5f5ec;
-  --bad: #c0392b;
-  --bad-soft: #fdecea;
-  --warn: #a86500;
-  --warn-soft: #fff4db;
-  --radius: 8px;
-  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --bg: #fbfbfa;
+  --fg: #1b1d20;
+  --muted: #5c636b;
+  --faint: #8a9199;
+  --line: #e4e4e0;
+  --card: #ffffff;
+  --accent: #2457c5;
+  --star: #9a6a00;
+  --tag-intern-bg: #e6f2ea;
+  --tag-intern-fg: #1d6b3c;
+  --tag-job-bg: #e9eef9;
+  --tag-job-fg: #25499a;
+  --tag-news-bg: #f8ebea;
+  --tag-news-fg: #9d3627;
+  --err-bg: #fdf1ef;
+  --err-fg: #8f2a1c;
+  --warn-bg: #fff8e6;
+  --warn-fg: #6b4b00;
+  --sk: #ececea;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #14161a;
-    --surface: #1c1f25;
-    --surface2: #24282f;
-    --text: #e4e6ea;
-    --muted: #9aa1ab;
-    --line: #2e333b;
-    --accent: #6c9bff;
-    --accent-soft: #1f2c4a;
-    --danger: #ff6b5e;
-    --danger-soft: #3a1f1d;
-    --good: #4cc98a;
-    --good-soft: #173526;
-    --bad: #ff7a6e;
-    --bad-soft: #3a1f1d;
-    --warn: #f0b45a;
-    --warn-soft: #3a2d14;
+    --bg: #0f1115;
+    --fg: #e8eaed;
+    --muted: #a6acb4;
+    --faint: #7d848d;
+    --line: #282c33;
+    --card: #15181e;
+    --accent: #8fb0ff;
+    --star: #e6b24a;
+    --tag-intern-bg: #14301f;
+    --tag-intern-fg: #92d9ab;
+    --tag-job-bg: #17223c;
+    --tag-job-fg: #a6bdf3;
+    --tag-news-bg: #361d1a;
+    --tag-news-fg: #f1a69a;
+    --err-bg: #2b1715;
+    --err-fg: #f2a396;
+    --warn-bg: #2a2313;
+    --warn-fg: #e8cf8f;
+    --sk: #1d2026;
   }
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; overflow-x: hidden; }
-html { background: var(--bg); }
+html { -webkit-text-size-adjust: 100%; }
 body {
-  min-width: 0;
-  font-family: var(--font);
-  font-size: 13.5px;
-  line-height: 1.5;
-  color: var(--text);
+  margin: 0;
   background: var(--bg);
+  color: var(--fg);
+  font: 14px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
 }
-h1, h2, h3 { margin: 0; font-weight: 600; }
-h1 { font-size: 17px; }
-h2 { font-size: 15px; }
-h3 { font-size: 13.5px; }
-p { margin: 0; }
-a { color: var(--accent); text-decoration: none; overflow-wrap: anywhere; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 18px 16px 40px; }
+h1 { font-size: 17px; margin: 0; letter-spacing: .02em; }
+a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
-button, input, select, textarea { font: inherit; color: inherit; }
-button {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 4px 10px;
-  cursor: pointer;
-}
-button:hover { border-color: var(--accent); }
-button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-button.primary:hover { filter: brightness(1.08); }
-button.danger { color: var(--danger); border-color: var(--line); }
-button:disabled { opacity: .5; cursor: default; }
-input, select, textarea {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 4px 8px;
-  max-width: 100%;
-}
-textarea { width: 100%; resize: vertical; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.muted { color: var(--muted); }
-.small { font-size: 12px; }
-.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.spacer { flex: 1 1 auto; }
-.pill {
-  display: inline-block;
-  font-size: 11.5px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 0 7px;
-  color: var(--muted);
-  white-space: nowrap;
-}
-.hidden { display: none !important; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
 
-/* ---------- 顶部外壳 ---------- */
-#topbar { background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
-#topbar-inner { display: flex; align-items: center; gap: 10px; padding: 8px 14px; min-width: 0; }
-#app-title { font-weight: 700; white-space: nowrap; }
-#timer-wrap { display: flex; align-items: center; gap: 6px; margin-left: auto; flex: 0 0 auto; }
-#timer-value { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--muted); }
-#timer-wrap.running #timer-value { color: var(--accent); }
-#timer-wrap.paused #timer-value { color: var(--muted); }
-#timer-wrap.overtime #timer-value { color: var(--danger); font-weight: 700; }
-#timer-btn { padding: 2px 10px; font-size: 12.5px; }
-#topnav { display: flex; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; gap: 2px; padding: 0 10px 6px; scrollbar-width: none; }
-#topnav::-webkit-scrollbar { display: none; }
-#topnav .nav-item { flex: 0 0 auto; }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.head .updated { color: var(--muted); font-size: 12.5px; }
+.head .updated strong { font-weight: 500; color: var(--fg); font-variant-numeric: tabular-nums; }
 
-/* ---------- 侧栏 ---------- */
-#sidebar { background: var(--surface); border-right: 1px solid var(--line); padding: 12px 8px; position: sticky; top: 0; height: 100vh; overflow: auto; }
-.side-title { font-weight: 700; padding: 0 8px 10px; }
-#sidebar nav { display: flex; flex-direction: column; gap: 1px; }
-.nav-item {
-  display: block;
-  padding: 5px 8px;
-  border-radius: 6px;
-  color: var(--text);
-  font-size: 13px;
-  line-height: 1.6;
-  white-space: nowrap;
+.controls { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.toggles { display: flex; flex-wrap: wrap; gap: 6px; }
+.toggle {
+  display: inline-flex; align-items: center; gap: 6px;
+  font: inherit; font-size: 13px; line-height: 1;
+  padding: 6px 10px 6px 8px; min-height: 30px;
+  background: var(--card); color: var(--fg);
+  border: 1px solid var(--line); border-radius: 999px; cursor: pointer;
 }
-.nav-item:hover { background: var(--surface2); text-decoration: none; }
-.nav-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-.side-foot { margin-top: 12px; padding: 8px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+.toggle .dot { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid currentColor; display: inline-block; position: relative; flex: none; }
+.toggle[aria-checked="true"] .dot { background: currentColor; }
+.toggle[aria-checked="true"] .dot::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--card); }
+.toggle[aria-checked="false"] { color: var(--faint); background: transparent; }
+.toggle .cnt { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 12px; }
+.toggle[aria-checked="false"] .cnt { color: var(--faint); }
+.toggle[aria-checked="true"][data-type="intern"] .dot { color: var(--tag-intern-fg); }
+.toggle[aria-checked="true"][data-type="job"] .dot { color: var(--tag-job-fg); }
+.toggle[aria-checked="true"][data-type="news"] .dot { color: var(--tag-news-fg); }
 
-/* ---------- 桌面布局 ---------- */
-@media (min-width: 900px) {
-  body {
-    display: grid;
-    grid-template-columns: 220px minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr);
-    grid-template-areas: "side top" "side main";
-    height: 100vh;
-    overflow: hidden;
-  }
-  #sidebar { grid-area: side; }
-  #topbar { grid-area: top; }
-  #main { grid-area: main; overflow-y: auto; min-width: 0; }
-  #topnav { display: none; }
-  #topbar-inner { padding: 8px 18px; }
+.search { flex: 1 1 180px; min-width: 0; display: flex; }
+.search input {
+  font: inherit; font-size: 13px; width: 100%; min-width: 0;
+  padding: 6px 10px; min-height: 30px;
+  color: var(--fg); background: var(--card);
+  border: 1px solid var(--line); border-radius: 6px;
 }
-@media (max-width: 899px) {
-  #sidebar { display: none; }
-  #topbar { grid-area: auto; }
+.search input::placeholder { color: var(--faint); }
+.favonly {
+  font: inherit; font-size: 13px; line-height: 1; cursor: pointer;
+  padding: 6px 10px; min-height: 30px;
+  color: var(--fg); background: var(--card);
+  border: 1px solid var(--line); border-radius: 6px;
 }
+.favonly[aria-pressed="true"] { color: var(--star); border-color: var(--star); }
 
-/* ---------- 主区 ---------- */
-#main { padding: 12px 14px 40px; min-width: 0; }
-.page { display: none; min-width: 0; max-width: 100%; }
-.page.active { display: block; }
-.page-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin-bottom: 10px; min-width: 0; }
-.page-head h2 { font-size: 16px; }
-.card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 10px 12px;
-  min-width: 0;
-  overflow-wrap: anywhere;
+.banner {
+  margin: 12px 0 0; padding: 8px 12px; border-radius: 6px;
+  background: var(--warn-bg); color: var(--warn-fg); font-size: 13px;
 }
-.card + .card { margin-top: 8px; }
-.stack > * + * { margin-top: 8px; }
-.grid2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 8px; }
-.grid2 > * { min-width: 0; }
-
-/* ---------- 速览 ---------- */
-.today-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-bottom: 10px; min-width: 0; }
-.today-head .d { font-size: 18px; font-weight: 700; }
-#complete-badge { background: var(--good-soft); color: var(--good); border-radius: 999px; padding: 2px 10px; font-weight: 600; font-size: 12.5px; }
-#glance-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 8px; }
-.glance-card { display: grid; gap: 4px; grid-template-columns: minmax(0, 1fr); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
-.glance-card > * { min-width: 0; }
-.card-eyebrow { font-size: 11.5px; color: var(--muted); }
-.card-title { font-weight: 600; font-size: 14px; }
-.card-summary { color: var(--text); font-size: 13px; }
-.card-note { font-size: 11.5px; color: var(--muted); }
-.card-empty { color: var(--muted); font-size: 12.5px; }
-.go-capture { justify-self: start; font-size: 12.5px; }
-.glance-foot { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 10px; font-size: 12.5px; color: var(--muted); }
-
-/* ---------- 采集 ---------- */
-.cap-types { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; min-width: 0; }
-.cap-types button { font-size: 12.5px; }
-.cap-types button.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
-.cap-status { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-bottom: 8px; }
-.cap-status .check { color: var(--good); font-weight: 700; }
-.cap-status.complete #cap-count { color: var(--good); }
-.form-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 8px; }
-.form-grid > * { min-width: 0; }
-.field { display: grid; gap: 2px; min-width: 0; }
-.field > span { font-size: 12px; color: var(--muted); }
-.field.wide { grid-column: 1 / -1; }
-.field input, .field select { width: 100%; }
-.checks { display: flex; flex-wrap: wrap; gap: 4px 12px; }
-.chip { display: inline-flex; align-items: center; gap: 3px; font-size: 12.5px; }
-.chips { display: flex; flex-wrap: wrap; gap: 5px; }
-.chip-btn { font-size: 12px; padding: 2px 8px; border-radius: 999px; }
-.chip-btn.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-#form-error { color: var(--danger); font-size: 12.5px; min-height: 1.4em; }
-.form-foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
-.hint { font-size: 12px; color: var(--muted); }
-#recent-sources:empty { display: none; }
-dialog { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text); max-width: min(92vw, 440px); padding: 14px; }
-dialog::backdrop { background: rgba(0,0,0,.35); }
-dialog p { margin: 6px 0; }
-#dup-existing { font-weight: 600; }
-.dialog-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-
-/* ---------- 周视图 ---------- */
-#week-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
-.week-cell {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 6px 4px;
-  text-align: center;
-  cursor: pointer;
-  min-width: 0;
-  overflow: hidden;
-  font-size: 12px;
+.error {
+  margin: 16px 0 0; padding: 14px 16px; border-radius: 8px;
+  background: var(--err-bg); color: var(--err-fg); border: 1px solid currentColor;
 }
-.week-cell:hover { border-color: var(--accent); }
-.week-cell .wc-d { font-weight: 600; white-space: nowrap; }
-.week-cell .wc-n { font-variant-numeric: tabular-nums; color: var(--muted); }
-.week-cell .wc-n.full { color: var(--good); font-weight: 700; }
-.week-cell.lit { background: var(--accent); border-color: var(--accent); color: #fff; }
-.week-cell.lit .wc-n, .week-cell.lit .wc-d { color: #fff; }
-.week-cell.today { outline: 2px solid var(--accent); outline-offset: 1px; }
-.week-cell .weekly-tag, .week-cell .archive-tag { display: block; font-size: 10.5px; border-radius: 4px; padding: 0 2px; margin-top: 2px; overflow: hidden; white-space: nowrap; }
-.weekly-tag { background: var(--warn-soft); color: var(--warn); }
-.archive-tag { background: var(--surface2); color: var(--muted); }
-.week-cell.lit .weekly-tag { background: rgba(255,255,255,.25); color: #fff; }
-.week-cell.lit .archive-tag { background: rgba(255,255,255,.2); color: #fff; }
-.day-item { padding: 6px 0; border-bottom: 1px solid var(--line); min-width: 0; overflow-wrap: anywhere; }
-.day-item:last-child { border-bottom: 0; }
-.type-tag { font-size: 11px; color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; padding: 0 4px; margin-right: 4px; white-space: nowrap; }
-
-/* ---------- 岗位库 ---------- */
-.filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; min-width: 0; }
-.job-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 2px 10px;
-  padding: 8px 10px;
-  border-bottom: 1px solid var(--line);
-  min-width: 0;
-  overflow-wrap: anywhere;
+.error h2 { font-size: 14px; margin: 0 0 4px; }
+.error p { margin: 0 0 10px; font-size: 13px; }
+.error button, .retry {
+  font: inherit; font-size: 13px; cursor: pointer; padding: 5px 12px; min-height: 30px;
+  border: 1px solid currentColor; border-radius: 6px; background: transparent; color: inherit;
 }
-.job-row:last-child { border-bottom: 0; }
-.job-main { min-width: 0; }
-.job-title { font-weight: 600; font-size: 14px; }
-.job-company { color: var(--muted); font-size: 12.5px; }
-.job-meta { color: var(--muted); font-size: 12px; }
-.job-salary { font-weight: 600; font-size: 12.5px; white-space: nowrap; }
-.job-side { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
-.match span { color: var(--line); }
-.match span.on { color: var(--warn); }
-.job-status { font-size: 11.5px; border-radius: 4px; padding: 0 5px; background: var(--surface2); color: var(--muted); white-space: nowrap; }
-.job-row.due-soon .job-side .due { color: var(--danger); font-weight: 600; font-size: 12px; }
-.job-row.expired { opacity: .55; }
-.job-row.expired .job-title { color: var(--muted); }
-.job-row.archived { opacity: .7; }
-select.mini { padding: 1px 4px; font-size: 12px; }
+.empty { margin: 28px 0; text-align: center; color: var(--muted); font-size: 13px; }
 
-/* ---------- 知识 / 政策 / 新闻 ---------- */
-#kb-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 8px; }
-.kb-card { display: grid; gap: 3px; grid-template-columns: minmax(0, 1fr); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; min-width: 0; overflow-wrap: anywhere; }
-.kb-title { font-weight: 600; }
-.kb-summary, .kb-note { font-size: 12.5px; }
-.kb-note { color: var(--muted); border-left: 2px solid var(--line); padding-left: 6px; }
-.kb-source { font-size: 11.5px; color: var(--muted); }
-.kb-tags { display: flex; flex-wrap: wrap; gap: 4px; }
-.policy-row, .news-row, .trend-row { padding: 8px 0; border-bottom: 1px solid var(--line); min-width: 0; overflow-wrap: anywhere; }
-.policy-row:last-child, .news-row:last-child, .trend-row:last-child { border-bottom: 0; }
-.policy-org { font-weight: 600; }
-.policy-date, .news-date { color: var(--muted); font-size: 12px; }
-.policy-summary, .news-summary { font-size: 12.5px; }
-.news-title { font-weight: 600; }
-.impact { display: inline-block; font-size: 11.5px; border-radius: 4px; padding: 0 6px; border: 1px solid var(--line); cursor: pointer; background: var(--surface); }
-.impact[data-impact="good"] { color: var(--good); border-color: var(--good); background: var(--good-soft); }
-.impact[data-impact="bad"] { color: var(--bad); border-color: var(--bad); background: var(--bad-soft); }
-.impact[data-impact="neutral"] { color: var(--muted); }
-.impact-reason { font-size: 11.5px; color: var(--muted); }
+.list { list-style: none; margin: 0; padding: 0; }
+.item { padding: 10px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.item .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.tag { font-size: 11.5px; line-height: 1; padding: 3px 6px; border-radius: 4px; font-weight: 500; flex: none; }
+.tag-intern { background: var(--tag-intern-bg); color: var(--tag-intern-fg); }
+.tag-job { background: var(--tag-job-bg); color: var(--tag-job-fg); }
+.tag-news { background: var(--tag-news-bg); color: var(--tag-news-fg); }
+.item .date { font-variant-numeric: tabular-nums; }
+.rowtitle { display: flex; gap: 6px; align-items: flex-start; margin-top: 3px; min-width: 0; }
+.item .title {
+  flex: 1 1 auto; min-width: 0;
+  color: var(--fg); font-size: 14.5px; line-height: 1.45;
+  overflow-wrap: anywhere; word-break: break-word;
+}
+.item .title:hover { color: var(--accent); text-decoration: underline; }
+.item .summary { margin: 3px 0 0; color: var(--muted); font-size: 12.5px; overflow-wrap: anywhere; }
+.item.is-read .title, .item.is-read .summary { color: var(--muted); }
+.item.is-read { opacity: .68; }
+.star {
+  flex: none; font: inherit; font-size: 15px; line-height: 1;
+  background: none; border: none; padding: 1px 3px; cursor: pointer;
+  color: var(--faint); min-width: 26px; min-height: 26px;
+}
+.star[aria-pressed="true"] { color: var(--star); }
 
-/* ---------- 周报 ---------- */
-#report-text, #import-text { width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.55; }
-#report-text { min-height: 320px; }
-.import-box { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 10px; }
+.sk { display: block; border-radius: 4px; background: var(--sk); animation: pulse 1.2s ease-in-out infinite; }
+.sk-row { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.sk-tag { width: 42px; height: 14px; margin-bottom: 8px; }
+.sk-title { width: 82%; height: 15px; margin-bottom: 7px; }
+.sk-sub { width: 48%; height: 11px; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .sk { animation: none; } }
 
-/* ---------- 引导 ---------- */
-#onboard {
-  position: fixed; inset: 0; z-index: 100;
-  background: rgba(0,0,0,.42);
-  display: flex; align-items: flex-start; justify-content: center;
-  padding: 20px 12px; overflow-y: auto;
-}
-#onboard[hidden] { display: none; }
-.onboard-card {
-  background: var(--surface); color: var(--text);
-  border: 1px solid var(--line); border-radius: 10px;
-  width: min(100%, 560px); padding: 16px 18px;
-  box-shadow: 0 8px 28px rgba(0,0,0,.25);
-}
-.onboard-card h2 { font-size: 17px; margin-bottom: 2px; }
-.ob-section { margin-top: 10px; }
-.ob-section > .lbl { font-size: 12px; color: var(--muted); display: block; margin-bottom: 3px; }
-.ob-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); gap: 8px; margin-top: 10px; }
-.ob-grid > * { min-width: 0; }
-#toast {
-  position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%);
-  z-index: 200; max-width: min(92vw, 420px);
-  background: #1d2026; color: #fff; border-radius: var(--radius);
-  padding: 7px 14px; font-size: 13px;
-  opacity: 0; pointer-events: none; transition: opacity .18s;
-  overflow-wrap: anywhere;
-}
-#toast.show { opacity: 1; }
-@media (prefers-color-scheme: dark) { #toast { background: #e4e6ea; color: #14161a; } }
+.foot { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 12px; color: var(--muted); font-size: 12.5px; }
+.foot summary { cursor: pointer; user-select: none; }
+.foot summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.foot ul { list-style: none; margin: 8px 0 0; padding: 0; }
+.foot li { display: flex; flex-wrap: wrap; gap: 4px 10px; padding: 3px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.foot li:last-child { border-bottom: none; }
+.foot .sname { flex: 1 1 140px; min-width: 0; color: var(--fg); overflow-wrap: anywhere; }
+.foot .sstate { font-variant-numeric: tabular-nums; }
+.foot .ok { color: var(--tag-intern-fg); }
+.foot .fail { color: var(--err-fg); }
+.foot .note { margin-top: 8px; color: var(--faint); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+[hidden] { display: none !important; }
 @media (max-width: 480px) {
-  .job-row { grid-template-columns: minmax(0, 1fr); }
-  .job-side { flex-direction: row; flex-wrap: wrap; align-items: center; }
-  #main { padding: 10px 10px 40px; }
-  .week-cell { font-size: 11px; padding: 5px 2px; }
+  .wrap { padding: 14px 12px 32px; }
+  .item .title { font-size: 14px; }
+  .search { flex-basis: 100%; }
 }
 </style>
 </head>
 <body>
-
-<aside id="sidebar">
-  <div class="side-title">每日情报站</div>
-  <nav>
-    <a class="nav-item" data-route="glance" href="#/glance">今日速览</a>
-    <a class="nav-item" data-route="capture" href="#/capture">每日采集</a>
-    <a class="nav-item" data-route="week" href="#/week">打卡周视图</a>
-    <a class="nav-item" data-route="jobs" href="#/jobs">岗位库</a>
-    <a class="nav-item" data-route="knowledge" href="#/knowledge">知识库</a>
-    <a class="nav-item" data-route="policy" href="#/policy">政策库</a>
-    <a class="nav-item" data-route="news" href="#/news">新闻与动向</a>
-    <a class="nav-item" data-route="report" href="#/report">周报与备份</a>
-    <a class="nav-item" data-route="settings" href="#/settings">设置</a>
-  </nav>
-  <div class="side-foot">每天 7 条：岗位 2 · 知识 1 · 政策 1 · 新闻 2 · 动向 1</div>
-</aside>
-
-<header id="topbar">
-  <div id="topbar-inner">
-    <span id="app-title">每日情报站</span>
-    <nav id="topnav" class="topnav" aria-label="主导航">
-      <a class="nav-item" data-route="glance" href="#/glance">今日速览</a>
-      <a class="nav-item" data-route="capture" href="#/capture">每日采集</a>
-      <a class="nav-item" data-route="week" href="#/week">打卡周视图</a>
-      <a class="nav-item" data-route="jobs" href="#/jobs">岗位库</a>
-      <a class="nav-item" data-route="knowledge" href="#/knowledge">知识库</a>
-      <a class="nav-item" data-route="policy" href="#/policy">政策库</a>
-      <a class="nav-item" data-route="news" href="#/news">新闻与动向</a>
-      <a class="nav-item" data-route="report" href="#/report">周报与备份</a>
-      <a class="nav-item" data-route="settings" href="#/settings">设置</a>
-    </nav>
-    <div id="timer-wrap">
-      <span id="timer-value">00:00</span>
-      <button id="timer-btn" type="button">开始计时</button>
+<noscript><p class="empty">此页面需要启用 JavaScript 才能显示内容。</p></noscript>
+<main class="wrap">
+  <header>
+    <div class="head">
+      <h1>每日情报站</h1>
+      <span class="updated">数据更新时间 <strong id="updated">—</strong></span>
     </div>
+    <div class="controls">
+      <div class="toggles" role="group" aria-label="类别筛选">
+        <button type="button" class="toggle" data-type="intern" role="switch" aria-checked="true">实习 <span class="dot" aria-hidden="true"></span><span class="cnt" data-cnt="intern">0</span></button>
+        <button type="button" class="toggle" data-type="job" role="switch" aria-checked="true">正式工 <span class="dot" aria-hidden="true"></span><span class="cnt" data-cnt="job">0</span></button>
+        <button type="button" class="toggle" data-type="news" role="switch" aria-checked="true">新闻 <span class="dot" aria-hidden="true"></span><span class="cnt" data-cnt="news">0</span></button>
+      </div>
+      <label class="search">
+        <span class="sr-only">搜索标题或来源</span>
+        <input id="q" type="search" placeholder="搜索标题或来源" autocomplete="off" enterkeyhint="search">
+      </label>
+      <button type="button" id="favonly" class="favonly" aria-pressed="false">只看收藏</button>
+    </div>
+  </header>
+
+  <p id="banner" class="banner" role="status" hidden></p>
+
+  <div id="loading" aria-busy="true" aria-label="正在加载">
+    <div class="sk-row"><span class="sk sk-tag"></span><span class="sk sk-title"></span><span class="sk sk-sub"></span></div>
+    <div class="sk-row"><span class="sk sk-tag"></span><span class="sk sk-title"></span><span class="sk sk-sub"></span></div>
+    <div class="sk-row"><span class="sk sk-tag"></span><span class="sk sk-title"></span><span class="sk sk-sub"></span></div>
+    <div class="sk-row"><span class="sk sk-tag"></span><span class="sk sk-title"></span><span class="sk sk-sub"></span></div>
+    <div class="sk-row"><span class="sk sk-tag"></span><span class="sk sk-title"></span><span class="sk sk-sub"></span></div>
+    <div class="sk-row"><span class="sk sk-tag"></span><span class="sk sk-title"></span><span class="sk sk-sub"></span></div>
   </div>
-</header>
 
-<main id="main">
+  <div id="error" class="error" role="alert" hidden>
+    <h2>数据加载失败</h2>
+    <p id="errmsg">无法获取 data.json。请检查网络连接后重试。</p>
+    <button type="button" id="retry">重试</button>
+  </div>
 
-  <section class="page" data-page="glance">
-    <div class="today-head">
-      <span id="today-date" class="d"></span>
-      <span id="today-weekday"></span>
-      <span id="done-count"></span>
-      <span id="estimate" class="muted"></span>
-      <span id="complete-badge" style="display:none"></span>
-    </div>
-    <div id="glance-list"></div>
-    <div class="glance-foot">
-      <span id="week-progress"></span>
-      <span id="streak"></span>
-    </div>
-  </section>
+  <p id="empty" class="empty" role="status" hidden></p>
 
-  <section class="page" data-page="capture">
-    <div class="page-head"><h2>每日采集</h2><span class="muted small" id="cap-summary"></span></div>
-    <div class="cap-types" id="cap-types">
-      <button type="button" data-cap-type="job">新岗位</button>
-      <button type="button" data-cap-type="knowledge">新知识</button>
-      <button type="button" data-cap-type="policy">新政策</button>
-      <button type="button" data-cap-type="news">新闻</button>
-      <button type="button" data-cap-type="trend">行业动向</button>
-    </div>
-    <div class="cap-status" id="cap-status">
-      <span id="cap-count">今日 0/2</span>
-      <span class="check" id="cap-check" aria-hidden="true"></span>
-    </div>
-    <form id="entry-form" class="card" novalidate>
-      <div class="form-grid">
-        <label class="field wide"><span>标题</span><input name="title" type="text" autocomplete="off" required></label>
-        <label class="field wide"><span>来源链接（http/https）</span><input name="link" type="url" autocomplete="off" placeholder="https://"></label>
-        <label class="field"><span>来源</span><input name="source" type="text" autocomplete="off"></label>
-        <label class="field"><span id="published-label">发布日期</span><input name="published" type="datetime-local"></label>
-        <label class="field wide"><span id="summary-label">一句话摘要</span><textarea name="summary" rows="2"></textarea></label>
+  <ul id="list" class="list" hidden></ul>
 
-        <div class="field wide" id="recent-sources-wrap"><span>最近来源</span><div class="chips" id="recent-sources"></div></div>
-
-        <div class="form-grid wide hidden" id="job-fields" style="grid-column:1/-1">
-          <label class="field"><span>公司</span><input name="company" type="text"></label>
-          <label class="field"><span>地点</span><input name="location" type="text"></label>
-          <label class="field"><span>学历要求</span><input name="eduReq" type="text"></label>
-          <label class="field"><span>专业要求</span><input name="majorReq" type="text"></label>
-          <label class="field"><span>薪资范围</span><input name="salary" type="text"></label>
-          <label class="field"><span>截止日期</span><input name="deadline" type="date"></label>
-          <label class="field"><span>匹配度</span>
-            <select name="match">
-              <option value="1">1 星</option><option value="2">2 星</option><option value="3" selected>3 星</option>
-              <option value="4">4 星</option><option value="5">5 星</option>
-            </select>
-          </label>
-        </div>
-
-        <div class="form-grid wide hidden" id="policy-fields" style="grid-column:1/-1">
-          <label class="field"><span>发文机关</span><input name="org" type="text"></label>
-          <label class="field"><span>文号</span><input name="docNo" type="text"></label>
-          <label class="field"><span>生效日期</span><input name="effective" type="date"></label>
-        </div>
-
-        <div class="form-grid wide hidden" id="news-fields" style="grid-column:1/-1">
-          <div class="field"><span>影响判断</span>
-            <div class="checks">
-              <label class="chip"><input type="radio" name="impact" value="good"> 利好</label>
-              <label class="chip"><input type="radio" name="impact" value="bad"> 利空</label>
-              <label class="chip"><input type="radio" name="impact" value="neutral" checked> 中性</label>
-            </div>
-          </div>
-          <label class="field"><span>影响理由</span><input name="impactReason" type="text"></label>
-        </div>
-
-        <div class="form-grid wide hidden" id="knowledge-fields" style="grid-column:1/-1">
-          <div class="field wide"><span>标签</span><div class="chips" id="tag-presets"></div><input name="tags" type="text" placeholder="预设标签点选，逗号分隔自定义"></div>
-          <label class="field wide"><span>我的批注</span><textarea name="note" rows="2"></textarea></label>
-        </div>
-
-        <label class="field"><span>日期</span><input name="date" id="cap-date" type="date"></label>
-        <div class="field wide">
-          <label class="chip"><input type="checkbox" id="no-update" name="no-update"> 今日无新增</label>
-        </div>
-      </div>
-      <div id="form-error" role="alert"></div>
-      <div class="form-foot">
-        <button type="submit" id="save-entry" class="primary">保存</button>
-        <span class="hint" id="cap-hint"></span>
-      </div>
-    </form>
-  </section>
-
-  <section class="page" data-page="week">
-    <div class="page-head">
-      <h2>打卡周视图</h2>
-      <span id="week-label" class="muted"></span>
-      <span class="spacer"></span>
-      <button type="button" id="week-prev">上一周</button>
-      <button type="button" id="week-next">下一周</button>
-      <button type="button" id="week-archive" title="把已放弃和已过期岗位归档（不删除，可恢复）">归档清理</button>
-    </div>
-    <div class="card" id="week-grid"></div>
-    <div class="card stack" id="week-day-view" style="margin-top:8px"></div>
-  </section>
-
-  <section class="page" data-page="jobs">
-    <div class="page-head">
-      <h2>岗位库</h2><span id="jobs-count" class="muted small"></span>
-    </div>
-    <div class="filters">
-      <select id="job-status-filter">
-        <option value="all">全部状态</option>
-        <option value="star">收藏</option>
-        <option value="applied">已投</option>
-        <option value="interview">面试中</option>
-        <option value="drop">已放弃</option>
-        <option value="archived">已归档</option>
-      </select>
-      <select id="job-city-filter"><option value="all">全部城市</option></select>
-      <label class="chip"><input type="checkbox" id="jobs-show-archived"> 显示已归档</label>
-    </div>
-    <div id="jobs-list" class="card"></div>
-  </section>
-
-  <section class="page" data-page="knowledge">
-    <div class="page-head"><h2>知识库</h2><span id="kb-count" class="muted small"></span></div>
-    <div class="filters">
-      <input id="kb-search" type="search" placeholder="搜索标题、摘要、批注、标签">
-      <select id="kb-tag-filter"><option value="all">全部标签</option></select>
-    </div>
-    <div id="kb-list"></div>
-  </section>
-
-  <section class="page" data-page="policy">
-    <div class="page-head"><h2>政策库</h2><span id="policy-count" class="muted small"></span></div>
-    <div class="filters">
-      <label class="chip"><input type="checkbox" id="policy-relevant"> 仅看与我相关</label>
-    </div>
-    <div id="policy-list" class="card"></div>
-  </section>
-
-  <section class="page" data-page="news">
-    <div class="page-head"><h2>新闻与行业动向</h2></div>
-    <h3 class="muted" style="margin:4px 0 6px">新闻</h3>
-    <div id="news-list" class="card"></div>
-    <h3 class="muted" style="margin:14px 0 6px">行业动向</h3>
-    <div id="trend-list" class="card"></div>
-  </section>
-
-  <section class="page" data-page="report">
-    <div class="page-head">
-      <h2>周报与备份</h2>
-      <span id="report-week-label" class="muted"></span>
-      <span class="spacer"></span>
-      <button type="button" id="report-prev">上一周</button>
-      <button type="button" id="report-next">下一周</button>
-    </div>
-    <div class="card">
-      <div class="row" style="margin-bottom:8px">
-        <button type="button" id="copy-report">复制周报</button>
-        <span class="hint">共 <span id="report-count">0</span> 条</span>
-      </div>
-      <textarea id="report-text" readonly spellcheck="false"></textarea>
-      <div style="margin-top:8px">
-        <div class="lbl small muted" style="margin-bottom:4px">最值得跟进（点击切换，最多 3 条；默认自动挑选）</div>
-        <div class="stack" id="report-picks"></div>
-      </div>
-    </div>
-    <div class="card import-box" style="margin-top:8px">
-      <div class="row">
-        <button type="button" id="export-json">导出 JSON</button>
-        <label class="small">导入文件 <input type="file" id="import-file" accept=".json,application/json"></label>
-      </div>
-      <div style="margin-top:8px">
-        <textarea id="import-text" rows="4" placeholder="或粘贴备份 JSON 内容"></textarea>
-        <div class="row" style="margin-top:6px">
-          <button type="button" id="import-text-btn">从文本导入</button>
-          <button type="button" id="undo-import" class="danger">撤销上次导入</button>
-        </div>
-      </div>
-      <p class="hint" id="backup-hint" style="margin-top:8px">建议每周导出一次备份；导入前会自动备份当前数据，可撤销。</p>
-    </div>
-  </section>
-
-  <section class="page" data-page="settings">
-    <div class="page-head"><h2>设置</h2></div>
-    <form id="settings-form" class="card" novalidate>
-      <div class="ob-grid">
-        <label class="field"><span>身份</span>
-          <select name="identity">
-            <option value="student">在校生</option>
-            <option value="fresh">应届</option>
-            <option value="employed">在职</option>
-          </select>
-        </label>
-        <label class="field"><span>专业</span><input name="major" type="text" autocomplete="off"></label>
-        <label class="field"><span>学历</span><input name="degree" type="text" autocomplete="off" placeholder="本科 / 硕士"></label>
-        <label class="field"><span>每天可投入</span>
-          <select name="dailyMinutes">
-            <option value="15">15 分钟</option><option value="30">30 分钟</option><option value="45">45 分钟</option>
-          </select>
-        </label>
-      </div>
-      <div class="ob-section" data-ob="roles"><span class="lbl">目标岗位方向（多选）</span><div class="chips" data-role-chips></div></div>
-      <div class="ob-section"><label class="lbl" for="set-cities">目标城市（逗号分隔）</label><input name="cities" id="set-cities" type="text"></div>
-      <div class="ob-section" data-ob="tracks"><span class="lbl">关注赛道（多选）</span><div class="chips" data-track-chips></div></div>
-      <div class="ob-section" data-ob="fields"><span class="lbl">关注知识领域（多选）</span><div class="chips" data-field-chips></div></div>
-      <div class="form-foot">
-        <button type="submit" id="settings-save" class="primary">保存设置</button>
-        <span class="hint">保存后全站立即生效</span>
-      </div>
-    </form>
-  </section>
-
+  <footer class="foot">
+    <details>
+      <summary>数据源状态</summary>
+      <ul id="sources"></ul>
+      <p class="note" id="footnote"></p>
+    </details>
+  </footer>
 </main>
-
-<dialog id="dup-dialog">
-  <h3>发现同名条目</h3>
-  <p class="small">已有条目：<a id="dup-existing" href="#"></a></p>
-  <p class="small muted" id="dup-where"></p>
-  <p class="small">链接不同。可以更新已有条目（不占配额），也可以仍然新增。</p>
-  <div class="dialog-actions">
-    <button type="button" id="dup-update" class="primary">更新已有条目</button>
-    <button type="button" id="dup-add">仍然新增</button>
-    <button type="button" id="dup-cancel">取消</button>
-  </div>
-</dialog>
-
-<div id="onboard" hidden>
-  <div class="onboard-card" role="dialog" aria-modal="true" aria-labelledby="ob-title">
-    <h2 id="ob-title">开始使用每日情报站</h2>
-    <p class="small muted">先填基础数据，岗位、政策、速览会按它排序筛选。之后可在「设置」里修改。</p>
-    <div class="ob-grid">
-      <label class="field"><span>身份</span>
-        <select id="ob-identity">
-          <option value="student">在校生</option>
-          <option value="fresh">应届</option>
-          <option value="employed">在职</option>
-        </select>
-      </label>
-      <label class="field"><span>专业</span><input id="ob-major" type="text" autocomplete="off"></label>
-      <label class="field"><span>学历</span><input id="ob-degree" type="text" autocomplete="off" placeholder="本科 / 硕士"></label>
-      <label class="field"><span>每天可投入</span>
-        <select id="ob-minutes">
-          <option value="15">15 分钟</option><option value="30" selected>30 分钟</option><option value="45">45 分钟</option>
-        </select>
-      </label>
-    </div>
-    <div class="ob-section" data-ob="roles"><span class="lbl">目标岗位方向（多选）</span><div class="chips" data-role-chips></div></div>
-    <div class="ob-section"><label class="lbl" for="ob-cities">目标城市（逗号分隔）</label><input id="ob-cities" type="text" placeholder="北京, 上海"></div>
-    <div class="ob-section" data-ob="tracks"><span class="lbl">关注赛道（多选）</span><div class="chips" data-track-chips></div></div>
-    <div class="ob-section" data-ob="fields"><span class="lbl">关注知识领域（多选）</span><div class="chips" data-field-chips></div></div>
-    <div class="form-foot">
-      <button type="button" id="ob-save" class="primary">开始使用</button>
-    </div>
-  </div>
-</div>
-
-<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function () {
-/*__CORE_START__*/
-/* 每日情报站 核心纯逻辑。无 DOM / localStorage / Date.now 依赖（uid 可注入 rnd）。
-   浏览器内经 build.mjs 内联到 index.html 的 CORE 区；Node 下 import 直接测试。 */
-'use strict';
+  'use strict';
 
-const QUOTA = { job: 2, knowledge: 1, policy: 1, news: 2, trend: 1 };
-const TYPE_LABEL = { job: '新岗位', knowledge: '新知识', policy: '新政策', news: '新闻', trend: '行业动向' };
-const TYPE_ORDER = ['job', 'knowledge', 'policy', 'news', 'trend'];
-const ROLES = ['HR实习', '校招', '教研', '产品', '运营'];
-const TRACKS = ['教育科技', '新能源', '互联网', '国企央企'];
-const FIELDS = ['教育心理学', '心理测量', 'AI工具', '办公技能'];
-const SCHEMA = 2;
-
-/* ---------- 日期 ---------- */
-function pad2(n) { return (n < 10 ? '0' : '') + n; }
-
-function toDateStr(d) {
-  if (!(d instanceof Date) || isNaN(d)) throw new Error('toDateStr: invalid date');
-  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
-}
-
-function parseDate(s) {
-  if (typeof s !== 'string') return null;
-  const m = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(s.trim());
-  if (!m) return null;
-  const d = new Date(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0));
-  return isNaN(d) ? null : d;
-}
-
-function isDateStr(s) {
-  if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$/.test(s)) return false;
-  const d = parseDate(s);
-  return !!d && toDateStr(d) === s.slice(0, 10);
-}
-
-function addDays(dateStr, n) {
-  const d = parseDate(dateStr);
-  if (!d) return dateStr;
-  d.setDate(d.getDate() + n);
-  return toDateStr(d);
-}
-
-function startOfWeek(dateStr) {
-  const d = parseDate(dateStr);
-  if (!d) return dateStr;
-  const dow = d.getDay(); // 0=Sun
-  const back = (dow + 6) % 7; // 周一=0
-  d.setDate(d.getDate() - back);
-  return toDateStr(d);
-}
-
-function weekDates(dateStr) {
-  const s = startOfWeek(dateStr);
-  const out = [];
-  for (let i = 0; i < 7; i++) out.push(addDays(s, i));
-  return out;
-}
-
-const WEEKDAY_CN = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
-const WEEKDAY_S = ['日', '一', '二', '三', '四', '五', '六'];
-function weekdayCn(dateStr, short) {
-  const d = parseDate(dateStr);
-  if (!d) return '';
-  return short ? WEEKDAY_S[d.getDay()] : WEEKDAY_CN[d.getDay()];
-}
-
-function fmtCn(dateStr) {
-  const d = parseDate(dateStr);
-  if (!d) return '';
-  return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日';
-}
-
-function fmtShort(dateStr) {
-  const d = parseDate(dateStr);
-  if (!d) return '';
-  return pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
-}
-
-function fmtTime(ms) {
-  const d = new Date(ms);
-  return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
-}
-
-function dayDiff(a, b) { // b - a 的天数
-  const da = parseDate(a), db = parseDate(b);
-  if (!da || !db) return NaN;
-  const ua = Date.UTC(da.getFullYear(), da.getMonth(), da.getDate());
-  const ub = Date.UTC(db.getFullYear(), db.getMonth(), db.getDate());
-  return Math.round((ub - ua) / 86400000);
-}
-
-/* ---------- 杂项 ---------- */
-let _uidCounter = 0;
-function uid(rnd) {
-  const r = typeof rnd === 'function' ? rnd() : Math.random();
-  _uidCounter = (_uidCounter + 1) % 100000;
-  return 'e' + Date.now().toString(36) + Math.floor(r * 1e6).toString(36) + _uidCounter.toString(36);
-}
-
-function trimBlank(s) { return (s == null ? '' : String(s)).trim(); }
-
-function isHttpUrl(s) {
-  if (typeof s !== 'string') return false;
-  const t = s.trim();
-  if (!/^https?:\/\//i.test(t)) return false;
-  try { const u = new URL(t); return (u.protocol === 'http:' || u.protocol === 'https:') && !!u.hostname; }
-  catch (e) { return false; }
-}
-
-function normalizeLink(s) {
-  if (typeof s !== 'string') return '';
-  let t = s.trim().replace(/#.*$/, '');
-  try {
-    const u = new URL(t);
-    u.hostname = u.hostname.toLowerCase();
-    let out = u.toString();
-    if (out.endsWith('?')) out = out.slice(0, -1);
-    return out;
-  } catch (e) { return t.toLowerCase(); }
-}
-
-function normTitle(s) { return trimBlank(s).replace(/\s+/g, ' ').toLowerCase(); }
-
-/* ---------- 配额 ---------- */
-function sameDay(e, d) { return e.date === d; }
-function realEntries(entries) { return (entries || []).filter(e => e && !e.noUpdate); }
-
-function typeCount(entries, type, dateStr) {
-  return realEntries(entries).filter(e => e.type === type && sameDay(e, dateStr)).length;
-}
-
-function hasNoUpdate(entries, type, dateStr) {
-  return (entries || []).some(e => e.noUpdate && e.type === type && sameDay(e, dateStr));
-}
-
-function slotFilled(entries, type, dateStr) { return typeCount(entries, type, dateStr) >= QUOTA[type]; }
-
-function typeFilled(entries, type, dateStr) {
-  return slotFilled(entries, type, dateStr) || hasNoUpdate(entries, type, dateStr);
-}
-
-function doneCount(entries, dateStr) {
-  let n = 0;
-  for (const t of TYPE_ORDER) n += Math.min(QUOTA[t], typeCount(entries, t, dateStr));
-  return n;
-}
-
-function isDayComplete(entries, dateStr) {
-  return TYPE_ORDER.every(t => typeFilled(entries, t, dateStr));
-}
-
-function missingSlots(entries, dateStr) {
-  const out = {};
-  for (const t of TYPE_ORDER) out[t] = Math.max(0, QUOTA[t] - typeCount(entries, t, dateStr));
-  return out;
-}
-
-function remainingSlots(entries, dateStr) {
-  const m = missingSlots(entries, dateStr);
-  return TYPE_ORDER.reduce((s, t) => s + (typeFilled(entries, t, dateStr) ? 0 : m[t]), 0);
-}
-
-function estimatedMinutes(entries, dateStr, dailyMinutes) {
-  const total = 7;
-  const done = doneCount(entries, dateStr);
-  if (done >= total) return 0;
-  const mins = dailyMinutes || 30;
-  const per = mins / total;
-  return Math.max(1, Math.ceil(per * (total - done) - 1e-9));
-}
-
-/* 某类配额状态（采集页计数用） */
-function quotaStatus(entries, type, dateStr) {
-  const n = typeCount(entries, type, dateStr);
-  const q = QUOTA[type];
-  const noUp = hasNoUpdate(entries, type, dateStr);
-  return { count: n, quota: q, filled: n >= q || noUp, noUpdate: noUp, text: '今日 ' + Math.min(n, q) + '/' + q };
-}
-
-/* 完成时间：当天最早达到 7/7 的条目 (按 createdAt)；无法还原则 null */
-function completionTime(entries, dateStr) {
-  if (!isDayComplete(entries, dateStr)) return null;
-  const list = realEntries(entries).filter(e => e.date === dateStr && typeof e.createdAt === 'number').sort((a, b) => a.createdAt - b.createdAt);
-  // 模拟逐条添加，找到达到 7 的那条
-  const acc = [];
-  for (const e of list) {
-    acc.push(e);
-    if (isDayComplete(acc, dateStr)) return e.createdAt;
-  }
-  const noUp = (entries || []).filter(e => e.noUpdate && e.date === dateStr && typeof e.createdAt === 'number');
-  if (noUp.length) return Math.max.apply(null, noUp.map(e => e.createdAt));
-  return null;
-}
-
-/* ---------- 校验 ---------- */
-function validateEntry(raw) {
-  const missing = [];
-  const r = raw || {};
-  if (!trimBlank(r.title)) missing.push('title');
-  if (!isHttpUrl(r.link)) missing.push('link');
-  if (!r.published || !parseDate(r.published)) missing.push('published');
-  if (!r.date || !isDateStr(r.date)) missing.push('date');
-  if (!TYPE_ORDER.includes(r.type)) missing.push('type');
-  if (!missing.length) return { ok: true };
-  const NAMES = { title: '标题', link: '来源链接（http/https）', published: '发布日期', date: '日期', type: '类型' };
-  return { ok: false, missing, msg: '缺少：' + missing.map(k => NAMES[k]).join('、') };
-}
-
-/* ---------- 去重 ---------- */
-function findDup(entries, raw, excludeId) {
-  if (!raw || raw.noUpdate) return null;
-  const list = realEntries(entries).filter(e => e.id !== excludeId && e.type === raw.type);
-  const nl = normalizeLink(raw.link || '');
-  const nt = normTitle(raw.title || '');
-  let linkHit = null, titleHit = null;
-  // 同日优先
-  const same = list.filter(e => e.date === raw.date);
-  const order = same.concat(list.filter(e => e.date !== raw.date));
-  for (const e of order) {
-    if (nl && normalizeLink(e.link) === nl) { linkHit = e; break; }
-    if (nt && normTitle(e.title) === nt && !titleHit) titleHit = e;
-  }
-  if (linkHit) return { kind: 'link', entry: linkHit };
-  if (titleHit) return { kind: 'title', entry: titleHit };
-  return null;
-}
-
-function makeEntry(raw, now, rnd) {
-  const nowMs = typeof now === 'number' ? now : Date.now();
-  return Object.assign({}, raw, {
-    id: raw.id || uid(rnd),
-    title: trimBlank(raw.title),
-    link: trimBlank(raw.link),
-    source: trimBlank(raw.source),
-    summary: trimBlank(raw.summary),
-    createdAt: raw.createdAt || nowMs,
-    updatedAt: nowMs,
-  });
-}
-
-function upsertEntry(entries, raw, now, rnd) {
-  const list = (entries || []).slice();
-  if (raw && raw.id) {
-    const i = list.findIndex(e => e.id === raw.id);
-    if (i >= 0) {
-      const merged = Object.assign({}, list[i], raw, { id: list[i].id, createdAt: list[i].createdAt || raw.createdAt, updatedAt: typeof now === 'number' ? now : Date.now() });
-      list[i] = merged;
-      return { entries: list, action: 'updated', entry: merged, index: i };
-    }
-  }
-  const e = makeEntry(raw, now, rnd);
-  list.push(e);
-  return { entries: list, action: 'added', entry: e };
-}
-
-/* ---------- 速览 ---------- */
-function settingsOf(settings) {
-  const s = settings || {};
-  return {
-    roles: s.roles || [], cities: s.cities || [], tracks: s.tracks || [], fields: s.fields || [],
-    dailyMinutes: s.dailyMinutes || 30,
+  var TYPES = ['intern', 'job', 'news'];
+  var TYPE_LABEL = { intern: '实习', job: '正式', news: '新闻' };
+  var READ_CAP = 5000;
+  var storageKeys = {
+    toggles: 'di_toggles',
+    read: 'di_read',
+    fav: 'di_fav',
+    search: 'di_search',
+    favOnly: 'di_favOnly'
   };
-}
 
-function keywordHit(text, words) {
-  if (!text || !words || !words.length) return false;
-  const t = String(text).toLowerCase();
-  return words.some(w => w && t.indexOf(String(w).toLowerCase()) >= 0);
-}
-
-function relevanceScore(type, e, settings) {
-  const s = settingsOf(settings);
-  let score = 0;
-  const hay = [e.title, e.summary, e.org, e.company, e.tags && e.tags.join(' ')].join(' ');
-  if (type === 'job') {
-    if (keywordHit(hay, s.roles)) score += 2;
-    if (e.location && s.cities.length && keywordHit(e.location, s.cities)) score += 2;
-  } else if (type === 'knowledge') {
-    if (keywordHit(hay, s.fields)) score += 2;
-    if (keywordHit(hay, s.tracks)) score += 1;
-  } else if (type === 'policy') {
-    if (keywordHit([e.org, e.summary, e.title].join(' '), s.tracks)) score += 2;
-    if (keywordHit([e.org, e.summary, e.title].join(' '), s.roles)) score += 1;
-  } else {
-    if (keywordHit(hay, s.tracks)) score += 2;
-    if (keywordHit(hay, s.fields)) score += 1;
+  /* ---------- storage helpers (never throw) ---------- */
+  function safeGet(storage, key) {
+    try {
+      if (!storage) return null;
+      var v = storage.getItem(key);
+      return v == null ? null : JSON.parse(v);
+    } catch (e) { return null; }
   }
-  return score;
-}
-
-/* 每类最近真实条 + 今日无新增标记；按相关性排序（稳定） */
-function sortGlanceItems(entries, settings, todayStr) {
-  const items = [];
-  for (const type of TYPE_ORDER) {
-    const list = realEntries(entries).filter(e => e.type === type)
-      .sort((a, b) => cmpStr(b.date, a.date) || cmpNum(b.createdAt, a.createdAt));
-    const latest = list[0] || null;
-    const noUp = todayStr ? (hasNoUpdate(entries, type, todayStr) && !(latest && latest.date === todayStr)) : false;
-    items.push({ type, entry: latest, noUpdate: noUp, latestDate: latest ? latest.date : null, score: latest ? relevanceScore(type, latest, settings) : 0 });
-  }
-  const idx = new Map(TYPE_ORDER.map((t, i) => [t, i]));
-  items.sort((a, b) => (b.score - a.score) || (idx.get(a.type) - idx.get(b.type)));
-  return items;
-}
-
-function relatedPolicy(entry, settings) {
-  const s = settingsOf(settings);
-  const hay = [entry.org, entry.summary, entry.title, (entry.tags || []).join(' ')].join(' ');
-  return keywordHit(hay, s.tracks) || keywordHit(hay, s.roles);
-}
-
-/* ---------- 排序工具 ---------- */
-function cmpStr(a, b) { const x = a || '', y = b || ''; return x < y ? -1 : x > y ? 1 : 0; }
-function cmpNum(a, b) { const x = typeof a === 'number' ? a : 0, y = typeof b === 'number' ? b : 0; return x - y; }
-
-/* ---------- 周报 ---------- */
-function weekSummary(entries, weekStart, settings) {
-  const days = weekDates(weekStart).map(d => {
-    const byType = {};
-    for (const t of TYPE_ORDER) byType[t] = typeCount(entries, t, d);
-    return { date: d, count: doneCount(entries, d), byType };
-  });
-  const total = days.reduce((s, d) => s + d.count, 0);
-  return { days, total, weekStart: typeof weekStart === 'string' ? startOfWeek(weekStart) : weekStart };
-}
-
-function inWeek(e, weekStart) {
-  return typeof e.date === 'string' && typeof weekStart === 'string' && e.date >= weekStart && e.date <= addDays(weekStart, 6);
-}
-
-function ddayGap(e, today) {
-  if (!e.deadline || !today) return Infinity;
-  const g = dayDiff(today, e.deadline);
-  return isNaN(g) ? Infinity : g;
-}
-
-/* 自动挑“本周最值得跟进”：排序
-   - 岗位：临近截止(≤7天) 优先，其次匹配度
-   - 新闻/动向：利好/利空 > 中性
-   - 政策：与我相关优先
-   综合打分，返回最多 3 个 entry（按分数降序） */
-function followUps(entries, weekStart, settings, todayStr) {
-  const wk = typeof weekStart === 'string' ? startOfWeek(weekStart) : weekStart;
-  const today = todayStr || wk;
-  const list = realEntries(entries).filter(e => inWeek(e, wk));
-  const scored = list.map(e => ({ e, s: followScore(e, settings, today) }))
-    .sort((a, b) => b.s - a.s || cmpNum(b.e.createdAt, a.e.createdAt));
-  return scored.slice(0, 3).map(x => x.e);
-}
-
-function followScore(e, settings, today) {
-  let s = 0;
-  if (e.type === 'job') {
-    const g = ddayGap(e, today);
-    if (g >= 0 && g <= 7) s += 40 - g * 2;
-    s += (e.match || 3) * 3;
-    if (e.status === 'applied' || e.status === 'interview') s += 2;
-  } else if (e.type === 'news' || e.type === 'trend') {
-    s += e.impact === 'good' || e.impact === 'bad' ? 12 : 3;
-  } else if (e.type === 'policy') {
-    if (relatedPolicy(e, settings)) s += 14;
-  } else if (e.type === 'knowledge') {
-    s += 5;
-  }
-  s += relevanceScore(e.type, e, settings);
-  return s;
-}
-
-function reportText(entries, weekStart, settings, picks) {
-  const wk = typeof weekStart === 'string' ? startOfWeek(weekStart) : weekStart;
-  const sum = weekSummary(entries, wk, settings);
-  const L = [];
-  L.push('每日情报站 · 周报（' + fmtShort(sum.days[0].date) + ' - ' + fmtShort(sum.days[6].date) + '）');
-  L.push('');
-  L.push('【逐天条数】');
-  for (const d of sum.days) {
-    L.push(fmtShort(d.date) + ' ' + weekdayCn(d.date) + '  ' + d.count + '/7  ' +
-      TYPE_ORDER.map(t => TYPE_LABEL[t] + ' ' + d.byType[t]).join(' / '));
-  }
-  L.push('总计：' + sum.total + ' 条');
-  L.push('');
-  const top = Array.isArray(picks) && picks.length ? picks : followUps(entries, wk, settings, sum.days[6].date);
-  L.push('【本周最值得跟进】');
-  if (!top.length) L.push('（本周暂无条目）');
-  top.forEach((e, i) => {
-    if (!e) return;
-    L.push((i + 1) + '. [' + TYPE_LABEL[e.type] + '] ' + e.title + ' — ' + (e.source || '') + ' ' + (e.link || ''));
-  });
-  L.push('');
-  L.push('【全部条目】');
-  for (const t of TYPE_ORDER) {
-    const list = realEntries(entries).filter(e => e.type === t && inWeek(e, wk))
-      .sort((a, b) => cmpStr(a.date, b.date) || cmpNum(a.createdAt, b.createdAt));
-    L.push('■ ' + TYPE_LABEL[t] + '（' + list.length + '）');
-    if (!list.length) L.push('  —');
-    for (const e of list) {
-      L.push('  · ' + fmtShort(e.date) + ' ' + e.title + ' | ' + (e.source || '-') + ' | ' + (e.summary || '-') + ' | ' + e.link);
-    }
-  }
-  return L.join('\n');
-}
-
-function reportForWeek(entries, weekStart, settings, picks) {
-  const wk = typeof weekStart === 'string' ? startOfWeek(weekStart) : weekStart;
-  const sum = weekSummary(entries, wk, settings);
-  const top = Array.isArray(picks) && picks.length ? picks : followUps(entries, wk, settings, sum.days[6].date);
-  return { days: sum.days, total: sum.total, picks: top, text: reportText(entries, wk, settings, top) };
-}
-
-/* ---------- 导入导出 ---------- */
-function blankStore() {
-  return { schema: SCHEMA, entries: [], settings: null, meta: { todayStart: {}, reportPick: [], recentSources: [] } };
-}
-
-function exportJSON(store) {
-  return JSON.stringify(store || blankStore(), null, 1);
-}
-
-const ENTRY_REQUIRED = ['id', 'type', 'date', 'title', 'link'];
-
-function validateStore(obj) {
-  const errs = [];
-  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return { ok: false, error: '不是 JSON 对象' };
-  if (obj.schema != null && typeof obj.schema !== 'number') errs.push('schema 必须是数字');
-  if (obj.schema != null && obj.schema > SCHEMA) errs.push('数据版本 ' + obj.schema + ' 高于本应用支持的 ' + SCHEMA);
-  if (!Array.isArray(obj.entries)) errs.push('缺少 entries 数组');
-  else {
-    obj.entries.forEach((e, i) => {
-      if (!e || typeof e !== 'object') { errs.push('第 ' + (i + 1) + ' 条不是对象'); return; }
-      for (const k of ENTRY_REQUIRED) {
-        if (e[k] == null || e[k] === '') { errs.push('第 ' + (i + 1) + ' 条缺少 ' + k); return; }
-      }
-      if (!TYPE_ORDER.includes(e.type)) errs.push('第 ' + (i + 1) + ' 条类型非法');
-      if (!isDateStr(String(e.date))) errs.push('第 ' + (i + 1) + ' 条日期非法');
-      if (!isHttpUrl(String(e.link))) errs.push('第 ' + (i + 1) + ' 条链接不是 http/https');
-    });
-  }
-  if (obj.settings != null && typeof obj.settings !== 'object') errs.push('settings 必须是对象或 null');
-  if (errs.length) return { ok: false, error: errs.slice(0, 5).join('；') + (errs.length > 5 ? ' …共 ' + errs.length + ' 处' : '') };
-  const st = { schema: SCHEMA, entries: obj.entries, settings: obj.settings || null, meta: Object.assign({ todayStart: {}, reportPick: [], recentSources: [] }, obj.meta || {}) };
-  return { ok: true, store: st };
-}
-
-function importJSON(text) {
-  if (typeof text !== 'string' || !text.trim()) return { ok: false, error: '内容为空' };
-  let obj;
-  try { obj = JSON.parse(text); } catch (e) { return { ok: false, error: 'JSON 解析失败：' + e.message }; }
-  return validateStore(obj);
-}
-
-/* 周日归档：已放弃 + 已过期岗位 → archived（不删） */
-function sanitizeReport(store, todayStr) {
-  const s = JSON.parse(JSON.stringify(store || blankStore()));
-  const today = todayStr || toDateStr(new Date());
-  let n = 0;
-  for (const e of s.entries) {
-    if (e.type !== 'job') continue;
-    if (e.status === 'archived') continue;
-    const expired = e.deadline && parseDate(e.deadline) && dayDiff(today, e.deadline) < 0;
-    if (e.status === 'drop' || expired) { e.archivedFrom = e.status; e.status = 'archived'; n++; }
-  }
-  return { store: s, archived: n };
-}
-
-function restoreArchived(store, id) {
-  const s = JSON.parse(JSON.stringify(store || blankStore()));
-  const e = s.entries.find(x => x.id === id);
-  if (!e) return s;
-  e.status = e.archivedFrom || 'star';
-  delete e.archivedFrom;
-  return s;
-}
-
-/* ---------- 打卡 / 周进度 / 计时 ---------- */
-function consecutiveStreak(entries, todayStr) {
-  if (!todayStr) return 0;
-  let n = 0;
-  let d = isDayComplete(entries, todayStr) ? todayStr : addDays(todayStr, -1);
-  while (isDayComplete(entries, d)) { n++; d = addDays(d, -1); }
-  return n;
-}
-
-function weekProgress(entries, todayStr) {
-  const ws = startOfWeek(todayStr);
-  const days = weekDates(ws);
-  let done = 0;
-  for (const d of days) if (d <= todayStr && isDayComplete(entries, d)) done++;
-  return { done, total: 7, weekStart: ws };
-}
-
-function weekCellLit(entries, dateStr) { return doneCount(entries, dateStr) >= 7; }
-
-function elapsedInfo(meta, nowMs) {
-  const info = { startedAt: null, ms: 0, overtime: false };
-  if (!meta || !meta.startedAt) return info;
-  info.startedAt = meta.startedAt;
-  info.ms = Math.max(0, nowMs - meta.startedAt - (meta.pausedMs || 0));
-  info.overtime = info.ms > 60 * 60 * 1000;
-  return info;
-}
-
-function fmtDuration(ms) {
-  const s = Math.floor(Math.max(0, ms) / 1000);
-  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
-  return (h ? h + ':' : '') + pad2(m) + ':' + pad2(sec);
-}
-
-/* ---------- 排序（岗位库） ---------- */
-function deadlineState(e, today) {
-  if (!e.deadline || !parseDate(e.deadline)) return 'none';
-  const g = dayDiff(today, e.deadline);
-  if (g < 0) return 'expired';
-  if (g <= 3) return 'soon';
-  return 'ok';
-}
-
-function sortJobs(entries, opts) {
-  const o = opts || {};
-  const today = o.today || toDateStr(new Date());
-  let list = realEntries(entries).filter(e => e.type === 'job');
-  if (o.hideArchived !== false) list = list.filter(e => e.status !== 'archived');
-  if (o.status && o.status !== 'all') list = list.filter(e => e.status === o.status);
-  if (o.city && o.city !== 'all') list = list.filter(e => (e.location || '').indexOf(o.city) >= 0);
-  const rank = { expired: 2, none: 1, soon: 0, ok: 0 };
-  return list.slice().sort((a, b) => {
-    const sa = deadlineState(a, today), sb = deadlineState(b, today);
-    // 有效期内按截止日期升序；过期垫底按日期降序
-    if (sa === 'expired' && sb !== 'expired') return 1;
-    if (sb === 'expired' && sa !== 'expired') return -1;
-    if (sa === 'expired' && sb === 'expired') return cmpStr(b.deadline, a.deadline);
-    return cmpStr(a.deadline || '9999-12-31', b.deadline || '9999-12-31');
-  });
-}
-
-function jobCities(entries) {
-  const set = new Set();
-  for (const e of realEntries(entries)) if (e.type === 'job' && e.location) set.add(e.location);
-  return Array.from(set).sort();
-}
-
-/* ---------- 来源最近 ---------- */
-function pushRecentSource(list, source, max) {
-  const s = trimBlank(source);
-  if (!s) return (list || []).slice();
-  const out = [s].concat((list || []).filter(x => x !== s));
-  return out.slice(0, max || 8);
-}
-
-const CORE = {
-  QUOTA, TYPE_LABEL, TYPE_ORDER, ROLES, TRACKS, FIELDS, SCHEMA,
-  toDateStr, parseDate, isDateStr, addDays, startOfWeek, weekDates, weekdayCn, fmtCn, fmtShort, fmtTime, dayDiff,
-  uid, trimBlank, isHttpUrl, normalizeLink, normTitle,
-  typeCount, hasNoUpdate, slotFilled, typeFilled, doneCount, isDayComplete, missingSlots, remainingSlots,
-  estimatedMinutes, quotaStatus, completionTime,
-  validateEntry, findDup, makeEntry, upsertEntry,
-  settingsOf, relevanceScore, sortGlanceItems, relatedPolicy, keywordHit,
-  weekSummary, followUps, followScore, reportText, reportForWeek,
-  blankStore, exportJSON, validateStore, importJSON, sanitizeReport, restoreArchived,
-  consecutiveStreak, weekProgress, weekCellLit, elapsedInfo, fmtDuration,
-  deadlineState, sortJobs, jobCities, pushRecentSource,
-};
-
-if (typeof window !== 'undefined') window.DI_CORE = CORE;
-/*__CORE_END__*/
-
-/* ================= APP（UI） ================= */
-var C = window.DI_CORE;
-
-var ROUTES = ['glance', 'capture', 'week', 'jobs', 'knowledge', 'policy', 'news', 'report', 'settings'];
-var PAGE_TITLE = { glance: '今日速览', capture: '每日采集', week: '打卡周视图', jobs: '岗位库', knowledge: '知识库', policy: '政策库', news: '新闻与动向', report: '周报与备份', settings: '设置' };
-var STATUS_LABEL = { star: '收藏', applied: '已投', interview: '面试中', drop: '已放弃', archived: '已归档' };
-var STATUS_ORDER = ['star', 'applied', 'interview', 'drop'];
-var IMPACT_LABEL = { good: '利好', bad: '利空', neutral: '中性' };
-var IDENTITY_LABEL = { student: '在校生', fresh: '应届', employed: '在职' };
-
-var ui = {
-  route: 'glance',
-  capType: 'job',
-  weekAnchor: null,
-  dayView: null,
-  reportAnchor: null,
-  jobStatus: 'all',
-  jobCity: 'all',
-  showArchived: false,
-  kbSearch: '',
-  kbTag: 'all',
-  policyRelevant: false,
-  draft: {}
-};
-
-var store = null;
-var _todayOverride = null;
-var timerId = null;
-var toastId = null;
-
-/* ---------- 存储 ---------- */
-function loadStore() {
-  var raw = null;
-  try { raw = localStorage.getItem('di.store'); } catch (e) { raw = null; }
-  if (!raw) return C.blankStore();
-  try {
-    var r = C.importJSON(raw);
-    if (r.ok) return r.store;
-  } catch (e) { /* fall through */ }
-  return C.blankStore();
-}
-
-function save() {
-  try { localStorage.setItem('di.store', JSON.stringify(store)); } catch (e) { toast('保存失败：浏览器存储不可用或已满'); }
-}
-
-function today() { return window.__today ? window.__today() : ''; }
-
-function nowMs() { return Date.now(); }
-
-function meta() {
-  if (!store.meta) store.meta = {};
-  var m = store.meta;
-  if (!m.todayStart || typeof m.todayStart !== 'object') m.todayStart = {};
-  if (!Array.isArray(m.reportPick)) m.reportPick = [];
-  if (!Array.isArray(m.recentSources)) m.recentSources = [];
-  return m;
-}
-
-function todayStartEntry() {
-  var m = meta();
-  var d = today();
-  if (!m.todayStart[d] || typeof m.todayStart[d] !== 'object') m.todayStart[d] = { startedAt: null, pausedMs: 0, running: false };
-  return m.todayStart[d];
-}
-
-/* ---------- 工具 ---------- */
-function $(id) { return document.getElementById(id); }
-function el(tag, cls, text) {
-  var n = document.createElement(tag);
-  if (cls) n.className = cls;
-  if (text != null) n.textContent = String(text);
-  return n;
-}
-function clear(n) { while (n && n.firstChild) n.removeChild(n.firstChild); }
-function safeHref(a, url) {
-  if (!C.isHttpUrl(url)) return false;
-  a.setAttribute('href', url);
-  a.setAttribute('target', '_blank');
-  a.setAttribute('rel', 'noopener noreferrer');
-  return true;
-}
-function linkEl(url, text, cls) {
-  if (!url || !C.isHttpUrl(url)) return el('span', (cls || '') + ' muted', text || '');
-  var a = el('a', cls || '', text || url);
-  safeHref(a, url);
-  return a;
-}
-function toast(msg) {
-  var t = $('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  if (toastId) clearTimeout(toastId);
-  toastId = setTimeout(function () { t.classList.remove('show'); }, 2600);
-}
-
-function addDaysN(n) { return C.addDays(today(), n); }
-
-function currentWeekStart() {
-  return C.startOfWeek(ui.weekAnchor || today());
-}
-function reportWeekStart() {
-  return C.startOfWeek(ui.reportAnchor || today());
-}
-
-function joinField(v) { return Array.isArray(v) ? v.join(', ') : ''; }
-function splitField(s) {
-  return String(s || '').split(/[,，、;；\n]+/).map(function (x) { return x.trim(); }).filter(Boolean);
-}
-
-/* ---------- 路由 ---------- */
-function routeFromHash() {
-  var h = String(location.hash || '').replace(/^#\/?/, '').split('?')[0];
-  return ROUTES.indexOf(h) >= 0 ? h : 'glance';
-}
-
-function navTo(r) {
-  if (location.hash !== '#/' + r) location.hash = '#/' + r;
-  else setRoute(r);
-}
-
-function setRoute(r) {
-  ui.route = r;
-  var pages = document.querySelectorAll('section.page');
-  for (var i = 0; i < pages.length; i++) pages[i].classList.toggle('active', pages[i].getAttribute('data-page') === r);
-  var items = document.querySelectorAll('.nav-item');
-  for (var j = 0; j < items.length; j++) items[j].classList.toggle('active', items[j].getAttribute('data-route') === r);
-  var main = $('main');
-  if (main) main.scrollTop = 0;
-  renderPage(r);
-  updateTimerUI();
-  renderNavTitle();
-}
-
-var RENDER = {};
-function renderPage(r) { var fn = RENDER[r]; if (fn) fn(); }
-
-/* ================= 速览 ================= */
-RENDER.glance = function () {
-  var d = today();
-  $('today-date').textContent = C.fmtCn(d);
-  $('today-weekday').textContent = C.weekdayCn(d);
-  var done = C.doneCount(store.entries, d);
-  $('done-count').textContent = '已完成 ' + done + ' / 共 7';
-  var mins = C.estimatedMinutes(store.entries, d, store.settings && store.settings.dailyMinutes);
-  $('estimate').textContent = C.isDayComplete(store.entries, d) ? '今日配额已完成' : '预计还需 ' + mins + ' 分钟';
-  var badge = $('complete-badge');
-  if (C.isDayComplete(store.entries, d)) {
-    var ct = C.completionTime(store.entries, d);
-    badge.style.display = '';
-    badge.textContent = '今日已完成' + (ct ? ' · ' + C.fmtTime(ct) : '');
-  } else {
-    badge.style.display = 'none';
-    badge.textContent = '';
+  function safeSet(storage, key, val) {
+    try {
+      if (!storage) return false;
+      storage.setItem(key, JSON.stringify(val));
+      return true;
+    } catch (e) { return false; }
   }
 
-  var list = $('glance-list');
-  clear(list);
-  var items = C.sortGlanceItems(store.entries, store.settings, d);
-  items.forEach(function (it) {
-    var card = el('div', 'glance-card');
-    card.setAttribute('data-type', it.type);
-    var e = it.entry;
-    if (e) {
-      card.appendChild(el('div', 'card-eyebrow', C.TYPE_LABEL[it.type] + ' · ' + (e.source || '未注明来源') + ' · ' + (e.published ? e.published.slice(0, 10) : e.date)));
-      card.appendChild(el('div', 'card-title', e.title));
-      if (e.summary) card.appendChild(el('div', 'card-summary', e.summary));
-      card.appendChild(linkEl(e.link, '打开原文', 'card-link'));
-      if (it.noUpdate) card.appendChild(el('div', 'card-note', '今日无新增（上方为 ' + C.fmtShort(e.date) + ' 的内容）'));
-    } else {
-      var minsN = C.estimatedMinutes(store.entries, d, store.settings && store.settings.dailyMinutes);
-      var per = Math.max(1, Math.ceil((store.settings && store.settings.dailyMinutes || 30) / 7 * C.QUOTA[it.type]));
-      card.appendChild(el('div', 'card-eyebrow', C.TYPE_LABEL[it.type]));
-      card.appendChild(el('div', 'card-empty', '今天还没采，预计 ' + per + ' 分钟'));
-      var b = el('button', 'go-capture', '去录入');
-      b.type = 'button';
-      b.setAttribute('data-goto-type', it.type);
-      b.addEventListener('click', function () {
-        ui.capType = it.type;
-        navTo('capture');
-      });
-      card.appendChild(b);
-    }
-    list.appendChild(card);
-  });
-
-  var wp = C.weekProgress(store.entries, d);
-  $('week-progress').textContent = '本周采集 ' + wp.done + '/' + wp.total + ' 天';
-  $('streak').textContent = '连续打卡 ' + C.consecutiveStreak(store.entries, d) + ' 天';
-};
-
-/* ================= 采集 ================= */
-function quotaCountText(type, d) {
-  var n = C.typeCount(store.entries, type, d);
-  var q = C.QUOTA[type];
-  return '今日 ' + Math.min(n, q) + '/' + q;
-}
-
-function renderCapture() {
-  var d = today();
-  var types = document.querySelectorAll('[data-cap-type]');
-  for (var i = 0; i < types.length; i++) types[i].classList.toggle('active', types[i].getAttribute('data-cap-type') === ui.capType);
-  var q = C.QUOTA[ui.capType];
-  var n = C.typeCount(store.entries, ui.capType, d);
-  var noUp = C.hasNoUpdate(store.entries, ui.capType, d);
-  var filled = n >= q || noUp;
-  var status = $('cap-status');
-  status.classList.toggle('complete', filled);
-  $('cap-count').textContent = '今日 ' + Math.min(n, q) + '/' + q;
-  $('cap-check').textContent = filled ? '✓' : '';
-  $('cap-summary').textContent = '今日 ' + C.doneCount(store.entries, d) + '/7';
-
-  var dateIn = $('cap-date');
-  if (!dateIn.value) dateIn.value = ui.draft.date || d;
-
-  $('job-fields').classList.toggle('hidden', ui.capType !== 'job');
-  $('policy-fields').classList.toggle('hidden', ui.capType !== 'policy');
-  $('news-fields').classList.toggle('hidden', ui.capType !== 'news' && ui.capType !== 'trend');
-  $('knowledge-fields').classList.toggle('hidden', ui.capType !== 'knowledge');
-  $('published-label').textContent = isJob ? '发布或截止日期' : '发布日期';
-  $('summary-label').textContent = ui.capType === 'knowledge' ? '一句话解释（≤60 字）' : (ui.capType === 'policy' ? '与我相关的条款摘录' : '一句话摘要');
-  $('cap-hint').textContent = filled ? '该类今日已满' : '还需 ' + Math.max(0, q - n) + ' 条';
-
-  renderRecentSources();
-  renderTagPresets();
-}
-
-function renderRecentSources() {
-  var box = $('recent-sources');
-  clear(box);
-  var list = meta().recentSources || [];
-  list.slice(0, 6).forEach(function (s) {
-    var b = el('button', 'chip-btn', s);
-    b.type = 'button';
-    b.addEventListener('click', function () {
-      var inp = $('entry-form').elements.source;
-      inp.value = s;
-    });
-    box.appendChild(b);
-  });
-}
-
-function renderTagPresets() {
-  var box = $('tag-presets');
-  clear(box);
-  var used = {};
-  store.entries.forEach(function (e) { if (e.type === 'knowledge' && Array.isArray(e.tags)) e.tags.forEach(function (t) { used[t] = 1; }); });
-  var tags = (C.FIELDS || []).slice();
-  Object.keys(used).forEach(function (t) { if (tags.indexOf(t) < 0) tags.push(t); });
-  tags.forEach(function (t) {
-    var b = el('button', 'chip-btn', t);
-    b.type = 'button';
-    b.addEventListener('click', function () {
-      var inp = $('entry-form').elements.tags;
-      var cur = splitField(inp.value);
-      var at = cur.indexOf(t);
-      if (at >= 0) cur.splice(at, 1); else cur.push(t);
-      inp.value = cur.join(', ');
-      b.classList.toggle('on', at < 0);
-    });
-    box.appendChild(b);
-  });
-}
-
-function fillDraft() {
-  var f = $('entry-form');
-  f.reset();
-  ui.draft = { type: ui.capType, date: $('cap-date').value || today() };
-  $('cap-date').value = ui.draft.date;
-  $('form-error').textContent = '';
-  syncNoUpdateState();
-}
-
-function readForm() {
-  var f = $('entry-form');
-  var g = function (n) { var x = f.elements[n]; return x ? String(x.value || '').trim() : ''; };
-  var type = ui.capType;
-  var raw = {
-    type: type,
-    date: g('date') || today(),
-    title: g('title'),
-    link: g('link'),
-    source: g('source'),
-    published: g('published'),
-    summary: g('summary')
-  };
-  if (type === 'job') {
-    raw.company = g('company'); raw.location = g('location'); raw.eduReq = g('eduReq'); raw.majorReq = g('majorReq');
-    raw.salary = g('salary'); raw.deadline = g('deadline');
-    raw.match = Math.min(5, Math.max(1, parseInt(g('match'), 10) || 3));
-    raw.status = 'star';
-  } else if (type === 'policy') {
-    raw.org = g('org'); raw.docNo = g('docNo'); raw.effective = g('effective');
-  } else if (type === 'news' || type === 'trend') {
-    var imp = 'neutral';
-    var radios = f.querySelectorAll('input[name="impact"]');
-    for (var i = 0; i < radios.length; i++) if (radios[i].checked) imp = radios[i].value;
-    raw.impact = imp; raw.impactReason = g('impactReason');
-  } else if (type === 'knowledge') {
-    raw.tags = splitField(g('tags')); raw.note = g('note');
-  }
-  return raw;
-}
-
-function syncNoUpdateState() {
-  var f = $('entry-form');
-  var on = f.elements['no-update'] && f.elements['no-update'].checked;
-  var need = ['title', 'link', 'source', 'published', 'summary'];
-  need.forEach(function (n) { if (f.elements[n]) f.elements[n].disabled = !!on; });
-}
-
-function ensureTimerStarted() {
-  var t = todayStartEntry();
-  if (!t.startedAt && !t.running) {
-    t.startedAt = nowMs();
-    t.pausedMs = 0;
-    t.running = true;
-    save();
-  }
-  updateTimerUI();
-}
-
-function commitEntry(raw) {
-  var res = C.upsertEntry(store.entries, raw, nowMs());
-  store.entries = res.entries;
-  if (res.action === 'added') {
-    meta().recentSources = C.pushRecentSource(meta().recentSources, raw.source, 8);
-    ensureTimerStarted();
-  }
-  save();
-  return res;
-}
-
-function submitEntry() {
-  var f = $('entry-form');
-  var errBox = $('form-error');
-  errBox.textContent = '';
-  var noUp = f.elements['no-update'].checked;
-  var d0 = today();
-  var date = f.elements.date.value || d0;
-
-  if (noUp) {
-    var q = C.QUOTA[ui.capType];
-    var n = C.typeCount(store.entries, ui.capType, date);
-    if (C.hasNoUpdate(store.entries, ui.capType, date)) { errBox.textContent = '该日该类已记为「今日无新增」'; return; }
-    if (n >= q) { errBox.textContent = '该类已采满，无需标记无新增'; return; }
-    var placeholder = {
-      type: ui.capType, date: date,
-      title: '今日无新增（' + C.TYPE_LABEL[ui.capType] + '）',
-      link: 'https://example.invalid/di-no-update',
-      source: '', summary: '今日无新增', published: date, noUpdate: true,
-      createdAt: nowMs(), updatedAt: nowMs()
+  /* ---------- pure state helpers ---------- */
+  function normState(input) {
+    var s = input || {};
+    var t = s.toggles || {};
+    var toggles = {};
+    TYPES.forEach(function (k) { toggles[k] = t[k] === undefined ? true : !!t[k]; });
+    var read = Array.isArray(s.read)
+      ? s.read.filter(function (x) { return typeof x === 'string'; }).slice(-READ_CAP)
+      : [];
+    var fav = Array.isArray(s.fav) ? s.fav.filter(function (x) { return typeof x === 'string'; }) : [];
+    return {
+      toggles: toggles,
+      search: typeof s.search === 'string' ? s.search : '',
+      favOnly: !!s.favOnly,
+      read: read,
+      fav: fav
     };
-    var r0 = C.upsertEntry(store.entries, placeholder, nowMs());
-    store.entries = r0.entries;
-    save();
-    ui.draft = {};
-    fillDraft();
-    renderCapture();
-    renderGlanceIfActive();
-    toast('已记录：今日无新增（' + C.TYPE_LABEL[ui.capType] + '）');
-    return;
   }
 
-  var raw = readForm();
-  var v = C.validateEntry(raw);
-  if (!v.ok) { errBox.textContent = v.msg; return; }
-
-  var dup = C.findDup(store.entries, raw);
-  if (dup && dup.kind === 'link') {
-    errBox.textContent = '该链接已存在（' + dup.entry.title + '），不计入配额';
-    toast('重复链接，已拦截');
-    return;
+  function loadState(storage) {
+    return normState({
+      toggles: safeGet(storage, storageKeys.toggles) || {},
+      read: safeGet(storage, storageKeys.read),
+      fav: safeGet(storage, storageKeys.fav),
+      search: safeGet(storage, storageKeys.search),
+      favOnly: safeGet(storage, storageKeys.favOnly) === true
+    });
   }
-  if (dup && dup.kind === 'title') {
-    openDupDialog(raw, dup.entry);
-    return;
+
+  function persistState(storage, state) {
+    safeSet(storage, storageKeys.toggles, state.toggles);
+    safeSet(storage, storageKeys.read, state.read);
+    safeSet(storage, storageKeys.fav, state.fav);
+    safeSet(storage, storageKeys.search, state.search);
+    safeSet(storage, storageKeys.favOnly, state.favOnly);
   }
-  finishSave(raw);
-}
 
-var _pending = null;
-function openDupDialog(raw, existing) {
-  _pending = { raw: raw, existing: existing };
-  var a = $('dup-existing');
-  a.textContent = existing.title;
-  safeHref(a, existing.link);
-  $('dup-where').textContent = C.fmtCn(existing.date) + ' · ' + C.TYPE_LABEL[existing.type] + (existing.source ? ' · ' + existing.source : '');
-  var dlg = $('dup-dialog');
-  if (dlg && dlg.showModal && !dlg.open) dlg.showModal();
-  else if (dlg) dlg.setAttribute('open', '');
-}
+  function toggleCategory(state, key) {
+    var s = normState(state);
+    if (TYPES.indexOf(key) === -1) return s;
+    s.toggles[key] = !s.toggles[key];
+    return s;
+  }
 
-function finishSave(raw, updateId) {
-  var target = updateId ? Object.assign({}, raw, { id: updateId }) : raw;
-  var res = commitEntry(target);
-  var dlg = $('dup-dialog');
-  if (dlg && dlg.open) dlg.close();
-  _pending = null;
-  ui.draft = {};
-  fillDraft();
-  renderCapture();
-  renderGlanceIfActive();
-  toast(res.action === 'updated' ? '已更新已有条目' : '已保存：' + C.TYPE_LABEL[raw.type] + ' ' + raw.title);
-}
+  function toggleFav(state, id) {
+    var s = normState(state);
+    var i = s.fav.indexOf(id);
+    if (i === -1) s.fav.push(id); else s.fav.splice(i, 1);
+    return s;
+  }
 
-function renderGlanceIfActive() {
-  renderPage('glance');
-  if (ui.route !== 'glance') return;
-}
+  function markRead(state, id) {
+    var s = normState(state);
+    var i = s.read.indexOf(id);
+    if (i !== -1) s.read.splice(i, 1); /* move to end: keep most recent reads */
+    s.read.push(id);
+    if (s.read.length > READ_CAP) s.read = s.read.slice(s.read.length - READ_CAP);
+    return s;
+  }
 
-/* ================= 周视图 ================= */
-function renderWeek() {
-  var ws = currentWeekStart();
-  var days = C.weekDates(ws);
-  $('week-label').textContent = (C.parseDate(ws).getMonth() + 1) + '月' + C.parseDate(ws).getDate() + '日 - ' +
-    (C.parseDate(days[6]).getMonth() + 1) + '月' + C.parseDate(days[6]).getDate() + '日';
-  var grid = $('week-grid');
-  clear(grid);
-  var d0 = today();
-  days.forEach(function (dt) {
-    var cell = el('div', 'week-cell');
-    cell.setAttribute('data-date', dt);
-    cell.setAttribute('role', 'button');
-    cell.setAttribute('tabindex', '0');
-    var n = C.doneCount(store.entries, dt);
-    if (n >= 7) cell.classList.add('lit');
-    if (dt === d0) cell.classList.add('today');
-    var dow = C.parseDate(dt).getDay();
-    var top = el('div', 'wc-d', C.weekdayCn(dt, true) + ' ' + (C.parseDate(dt).getMonth() + 1) + '/' + C.parseDate(dt).getDate());
-    cell.appendChild(top);
-    var c = el('div', 'wc-n' + (n >= 7 ? ' full' : ''), n + '/7');
-    cell.appendChild(c);
-    if (dow === 6) cell.appendChild(el('span', 'weekly-tag', '周报'));
-    if (dow === 0) cell.appendChild(el('span', 'archive-tag', '归档'));
-    cell.addEventListener('click', function () { showDay(dt); });
-    cell.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); showDay(dt); } });
-    grid.appendChild(cell);
-  });
-  if (!ui.dayView || days.indexOf(ui.dayView) < 0) ui.dayView = (d0 >= days[0] && d0 <= days[6]) ? d0 : days[0];
-  showDay(ui.dayView);
-}
+  /* ---------- pure data helpers ---------- */
+  function filterItems(items, state) {
+    var s = normState(state);
+    var q = s.search.trim().toLowerCase();
+    var tokens = q ? q.split(/\s+/) : [];
+    var favSet = {};
+    s.fav.forEach(function (id) { favSet[id] = true; });
+    return (Array.isArray(items) ? items : []).filter(function (it) {
+      if (!it || typeof it !== 'object') return false;
+      if (!s.toggles[it.type]) return false;
+      if (s.favOnly && !favSet[it.id]) return false;
+      if (tokens.length) {
+        var hay = (String(it.title || '') + '\n' + String(it.source || '')).toLowerCase();
+        for (var i = 0; i < tokens.length; i++) {
+          if (hay.indexOf(tokens[i]) === -1) return false;
+        }
+      }
+      return true;
+    });
+  }
 
-function showDay(dateStr) {
-  ui.dayView = dateStr;
-  var box = $('week-day-view');
-  clear(box);
-  var head = el('div', 'row');
-  head.appendChild(el('h3', '', C.fmtCn(dateStr) + ' ' + C.weekdayCn(dateStr)));
-  head.appendChild(el('span', 'muted small', '已完成 ' + C.doneCount(store.entries, dateStr) + '/7'));
-  box.appendChild(head);
-  var list = store.entries.filter(function (e) { return e.date === dateStr; })
-    .sort(function (a, b) { return C.TYPE_ORDER.indexOf(a.type) - C.TYPE_ORDER.indexOf(b.type); });
-  if (!list.length) { box.appendChild(el('p', 'muted small', '这一天没有记录。')); return; }
-  list.forEach(function (e) {
-    var row = el('div', 'day-item');
-    row.appendChild(el('span', 'type-tag', C.TYPE_LABEL[e.type]));
-    if (e.noUpdate) { row.appendChild(el('span', 'muted', e.title)); }
-    else {
-      row.appendChild(el('strong', '', e.title + ' '));
-      row.appendChild(el('span', 'muted small', (e.source ? e.source + ' · ' : '') + (e.published ? e.published.slice(0, 10) : e.date) + ' '));
-      row.appendChild(linkEl(e.link, '链接'));
+  function scoreSort(items) {
+    return (Array.isArray(items) ? items : [])
+      .map(function (it, i) { return { it: it, i: i }; })
+      .sort(function (a, b) {
+        var d = (Number(b.it && b.it.score) || 0) - (Number(a.it && a.it.score) || 0);
+        return d !== 0 ? d : a.i - b.i;
+      })
+      .map(function (x) { return x.it; });
+  }
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+  function fmtDate(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso);
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) +
+      ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+
+  function fmtItemDate(date, approx) {
+    if (!date) return '';
+    var str = String(date);
+    var m = str.match(/^(\d{4}-\d{2}-\d{2})/);
+    var day = m ? m[1] : fmtDate(str).slice(0, 10);
+    return approx ? day + ' 约' : day;
+  }
+
+  function countByType(items) {
+    var c = { intern: 0, job: 0, news: 0 };
+    (Array.isArray(items) ? items : []).forEach(function (it) {
+      if (it && c[it.type] !== undefined) c[it.type] += 1;
+    });
+    return c;
+  }
+
+  function dataDate(data) {
+    if (!data) return '';
+    var max = '';
+    (data.items || []).forEach(function (it) {
+      var d = it && it.date ? String(it.date).slice(0, 10) : '';
+      if (/^\d{4}-\d{2}-\d{2}/.test(d) && d > max) max = d;
+    });
+    if (max) return max;
+    return data.updatedAt ? String(data.updatedAt).slice(0, 10) : '';
+  }
+
+  /* ---------- runtime state ---------- */
+  var DATA = null;
+  var S = normState(null);
+  var hasDom = typeof document !== 'undefined' && document && typeof document.addEventListener === 'function';
+  var el = {};
+  var loading = false;
+
+  function byId(id) { return hasDom ? document.getElementById(id) : null; }
+
+  function getStorage() {
+    try { return (typeof localStorage !== 'undefined') ? localStorage : null; } catch (e) { return null; }
+  }
+
+  function show(elx, yes) { if (elx) elx.hidden = !yes; }
+
+  function setStatus(msg) {
+    if (!el.empty) return;
+    el.empty.textContent = msg || '';
+    el.empty.hidden = !msg;
+  }
+
+  function itemRow(it, readSet, favSet) {
+    var li = document.createElement('li');
+    li.className = 'item';
+    li.setAttribute('data-type', it.type || '');
+    if (it.id) li.setAttribute('data-id', it.id);
+    if (readSet[it.id]) li.classList.add('is-read');
+
+    var meta = document.createElement('div');
+    meta.className = 'meta';
+    var tag = document.createElement('span');
+    tag.className = 'tag tag-' + (TYPE_LABEL[it.type] ? it.type : 'news');
+    tag.textContent = TYPE_LABEL[it.type] || String(it.type || '');
+    meta.appendChild(tag);
+    if (it.source) {
+      var src = document.createElement('span');
+      src.className = 'src';
+      src.textContent = it.source;
+      meta.appendChild(src);
+      meta.appendChild(document.createTextNode(' · '));
     }
-    box.appendChild(row);
-  });
-}
+    var dt = document.createElement('span');
+    dt.className = 'date';
+    dt.textContent = fmtItemDate(it.date, it.dateApprox);
+    meta.appendChild(dt);
+    li.appendChild(meta);
 
-function weekShift(n) {
-  ui.weekAnchor = C.addDays(currentWeekStart(), n * 7);
-  renderWeek();
-}
+    var row = document.createElement('div');
+    row.className = 'rowtitle';
+    var star = document.createElement('button');
+    star.type = 'button';
+    star.className = 'star';
+    star.setAttribute('aria-pressed', favSet[it.id] ? 'true' : 'false');
+    star.setAttribute('aria-label', favSet[it.id] ? '取消收藏' : '收藏');
+    star.title = favSet[it.id] ? '取消收藏' : '收藏';
+    star.textContent = favSet[it.id] ? '★' : '☆';
+    var a = document.createElement('a');
+    a.className = 'title';
+    a.href = it.url || '#';
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = it.title || '(无标题)';
+    a.addEventListener('click', function () {
+      S = markRead(S, it.id);
+      persistState(getStorage(), S);
+      li.classList.add('is-read');
+    });
+    star.addEventListener('click', function () {
+      S = toggleFav(S, it.id);
+      persistState(getStorage(), S);
+      var on = S.fav.indexOf(it.id) !== -1;
+      star.setAttribute('aria-pressed', on ? 'true' : 'false');
+      star.setAttribute('aria-label', on ? '取消收藏' : '收藏');
+      star.title = star.getAttribute('aria-label');
+      star.textContent = on ? '★' : '☆';
+      if (S.favOnly) render();
+    });
+    row.appendChild(star);
+    row.appendChild(a);
+    li.appendChild(row);
 
-function archiveRun() {
-  var r = C.sanitizeReport(store, today());
-  store = r.store;
-  save();
-  renderWeek();
-  renderJobsIfActive();
-  toast(r.archived ? '已归档 ' + r.archived + ' 个岗位（可在岗位库恢复）' : '没有需要归档的岗位');
-}
-
-function renderJobsIfActive() {
-  if (ui.route === 'jobs') RENDER.jobs();
-}
-
-/* ================= 岗位库 ================= */
-function starsEl(job) {
-  var wrap = el('div', 'match');
-  wrap.setAttribute('data-match', String(job.match || 3));
-  wrap.title = '匹配度：点击星星修改';
-  for (var i = 1; i <= 5; i++) {
-    var s = el('span', i <= (job.match || 3) ? 'on' : '', '★');
-    s.setAttribute('data-star', String(i));
-    s.style.cursor = 'pointer';
-    s.addEventListener('click', (function (v) {
-      return function () {
-        job.match = v;
-        job.updatedAt = nowMs();
-        save();
-        renderPage('jobs');
-        toast('匹配度已改为 ' + v + ' 星');
-      };
-    })(i));
-    wrap.appendChild(s);
+    if (it.summary) {
+      var p = document.createElement('p');
+      p.className = 'summary';
+      p.textContent = it.summary;
+      li.appendChild(p);
+    }
+    return li;
   }
-  return wrap;
-}
 
-function statusSelect(job) {
-  var sel = el('select', 'mini job-status-select');
-  ['star', 'applied', 'interview', 'drop'].forEach(function (s) {
-    var o = el('option', '', STATUS_LABEL[s]);
-    o.value = s;
-    sel.appendChild(o);
-  });
-  sel.value = STATUS_ORDER.indexOf(job.status) >= 0 ? job.status : 'star';
-  sel.addEventListener('change', function () {
-    job.status = sel.value;
-    job.updatedAt = nowMs();
-    save();
-    RENDER.jobs();
-    toast('状态已改为：' + STATUS_LABEL[job.status]);
-  });
-  return sel;
-}
-
-RENDER.jobs = function () {
-  var selCity = $('job-city-filter');
-  var cities = C.jobCities(store.entries);
-  var wanted = cities.slice();
-  (store.settings && store.settings.cities || []).forEach(function (c) { if (wanted.indexOf(c) < 0) wanted.push(c); });
-  var cur = selCity.value || ui.jobCity;
-  if (!selCity.getAttribute('data-init')) {
-    selCity.setAttribute('data-init', '1');
-    var s = store.settings || {};
-    if (s.cities && s.cities.length) {
-      var first = cities.filter(function (c) { return s.cities.some(function (x) { return c.indexOf(x) >= 0; }); })[0];
-      if (first) cur = first;
-    } else cur = 'all';
-  }
-  clear(selCity);
-  var oAll = el('option', '', '全部城市'); oAll.value = 'all'; selCity.appendChild(oAll);
-  wanted.forEach(function (c) { var o = el('option', '', c); o.value = c; selCity.appendChild(o); });
-  if (wanted.indexOf(cur) < 0) cur = 'all';
-  selCity.value = cur;
-  ui.jobCity = cur;
-
-  var stSel = $('job-status-filter');
-  if (stSel.value !== ui.jobStatus) stSel.value = ui.jobStatus;
-  var showArch = $('jobs-show-archived');
-  ui.showArchived = !!showArch.checked;
-
-  var list = C.sortJobs(store.entries, { today: today(), status: ui.jobStatus, city: ui.jobCity, hideArchived: !ui.showArchived });
-
-  $('jobs-count').textContent = '共 ' + list.length + ' 条';
-  var box = $('jobs-list');
-  clear(box);
-  if (!list.length) { box.appendChild(el('p', 'muted small', '没有符合条件的岗位。去「每日采集」录入。')); return; }
-  list.forEach(function (job) {
-    var st = C.deadlineState(job, today());
-    var row = el('div', 'job-row');
-    if (st === 'soon') row.classList.add('due-soon');
-    if (st === 'expired') row.classList.add('expired');
-    if (job.status === 'archived') row.classList.add('archived');
-    row.setAttribute('data-id', job.id);
-
-    var main = el('div', 'job-main');
-    main.appendChild(el('div', 'job-title', job.title));
-    main.appendChild(el('div', 'job-company', (job.company || '公司未填') + (job.location ? ' · ' + job.location : '')));
-    var metaT = [];
-    if (job.eduReq) metaT.push(job.eduReq);
-    if (job.majorReq) metaT.push(job.majorReq);
-    if (st === 'expired') metaT.push('已过期 ' + C.fmtShort(job.deadline));
-    else if (job.deadline) metaT.push((st === 'soon' ? '即将截止 ' : '截止 ') + C.fmtShort(job.deadline) + '（剩 ' + C.dayDiff(today(), job.deadline) + ' 天）');
-    if (metaT.length) main.appendChild(el('div', 'job-meta', metaT.join(' · ')));
-    var linkRow = el('div', 'job-meta');
-    linkRow.appendChild(linkEl(job.link, '查看原岗位', 'job-link'));
-    main.appendChild(linkRow);
-    row.appendChild(main);
-
-    var side = el('div', 'job-side');
-    side.appendChild(el('div', 'job-salary', job.salary || '薪资未填'));
-    side.appendChild(starsEl(job));
-    var stLine = el('div', 'row', '');
-    stLine.style.gap = '4px';
-    if (job.status === 'archived') {
-      var tag = el('span', 'job-status', '已归档');
-      stLine.appendChild(tag);
-      var rb = el('button', '', '恢复');
-      rb.type = 'button';
-      rb.className = 'mini restore-btn';
-      rb.addEventListener('click', function () {
-        store = C.restoreArchived(store, job.id);
-        save();
-        RENDER.jobs();
-        toast('已恢复为：' + (STATUS_LABEL[(job.archivedFrom || 'star')] || '收藏'));
+  function renderSources() {
+    if (!el.sources) return;
+    el.sources.textContent = '';
+    var meta = (DATA && DATA.meta) || {};
+    var sources = Array.isArray(meta.sources) ? meta.sources : [];
+    sources.forEach(function (s) {
+      if (!s) return;
+      var li = document.createElement('li');
+      var name = document.createElement('span');
+      name.className = 'sname';
+      name.textContent = s.name || s.id || s.source || '未知来源';
+      var st = document.createElement('span');
+      st.className = 'sstate ' + (s.ok ? 'ok' : 'fail');
+      if (s.ok) {
+        var n = (typeof s.count === 'number') ? s.count : (typeof s.items === 'number' ? s.items : null);
+        st.textContent = n === null ? '正常' : '正常 · ' + n + ' 条';
+      } else {
+        st.textContent = '失败';
+        if (s.error) st.title = String(s.error);
+      }
+      li.appendChild(name);
+      li.appendChild(st);
+      el.sources.appendChild(li);
+    });
+    var counts = meta.counts;
+    if (counts && typeof counts === 'object') {
+      Object.keys(counts).forEach(function (k) {
+        var li = document.createElement('li');
+        var name = document.createElement('span');
+        name.className = 'sname';
+        name.textContent = '计数 · ' + k;
+        var st = document.createElement('span');
+        st.className = 'sstate';
+        st.textContent = String(counts[k]);
+        li.appendChild(name);
+        li.appendChild(st);
+        el.sources.appendChild(li);
       });
-      stLine.appendChild(rb);
+    }
+    if (el.footnote) {
+      var total = DATA && Array.isArray(DATA.items) ? DATA.items.length : 0;
+      el.footnote.textContent = '共 ' + total + ' 条 · 每 12 小时自动更新';
+    }
+  }
+
+  function render() {
+    if (!hasDom || !DATA) return;
+    var counts = countByType(DATA.items);
+    TYPES.forEach(function (k) {
+      var b = el.toggles[k];
+      if (b) b.setAttribute('aria-checked', S.toggles[k] ? 'true' : 'false');
+      if (el.counts[k]) el.counts[k].textContent = String(counts[k]);
+    });
+    if (el.updated) el.updated.textContent = fmtDate(DATA.updatedAt) || '未知';
+
+    var items = filterItems(scoreSort(DATA.items), S);
+    var readSet = {};
+    S.read.forEach(function (id) { readSet[id] = true; });
+    var favSet = {};
+    S.fav.forEach(function (id) { favSet[id] = true; });
+
+    if (el.list) {
+      var frag = document.createDocumentFragment();
+      items.forEach(function (it) { frag.appendChild(itemRow(it, readSet, favSet)); });
+      el.list.textContent = '';
+      el.list.appendChild(frag);
+      el.list.hidden = items.length === 0;
+    }
+
+    var allOff = !S.toggles.intern && !S.toggles.job && !S.toggles.news;
+    if (allOff) setStatus('已隐藏全部类别');
+    else if (items.length === 0) setStatus('没有匹配的条目');
+    else setStatus('');
+
+    renderSources();
+  }
+
+  function showSkeleton() {
+    show(el.loading, true);
+    show(el.error, false);
+    show(el.list, false);
+    if (el.empty) el.empty.hidden = true;
+  }
+
+  function showBanner(msg) {
+    if (!el.banner) return;
+    el.banner.textContent = msg || '';
+    el.banner.hidden = !msg;
+  }
+
+  function showError(reason) {
+    show(el.loading, false);
+    show(el.list, false);
+    if (el.error) {
+      el.error.hidden = false;
+      if (el.errmsg) {
+        el.errmsg.textContent = '无法获取最新数据' + (reason ? '（' + reason + '）' : '') +
+          '。请检查网络连接后重试；若已离线，将尝试使用本地缓存。';
+      }
+    }
+  }
+
+  function validData(d) {
+    return !!(d && typeof d === 'object' && Array.isArray(d.items) && d.items.length > 0);
+  }
+
+  function readCached() {
+    var out = null;
+    try {
+      if (typeof caches !== 'undefined' && caches && typeof caches.match === 'function') {
+        out = caches.match('./data.json', { ignoreSearch: true });
+      }
+    } catch (e) { out = null; }
+    if (!out || typeof out.then !== 'function') return Promise.resolve(null);
+    return out
+      .then(function (res) { return res ? res.json() : null; })
+      .catch(function () { return null; });
+  }
+
+  function load() {
+    if (loading || !hasDom) return;
+    loading = true;
+    showSkeleton();
+    showBanner('');
+    fetch('./data.json', { cache: 'no-cache' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (!validData(data)) throw new Error('数据为空');
+        DATA = data;
+        loading = false;
+        show(el.loading, false);
+        show(el.error, false);
+        render();
+      })
+      .catch(function (err) {
+        return readCached().then(function (cached) {
+          loading = false;
+          show(el.loading, false);
+          if (validData(cached)) {
+            DATA = cached;
+            show(el.error, false);
+            render();
+            showBanner('离线缓存 · 数据日期 ' + (dataDate(cached) || '未知'));
+          } else {
+            DATA = null;
+            showBanner('');
+            showError(err && err.message ? err.message : '网络错误');
+          }
+        });
+      });
+  }
+
+  function init() {
+    el.updated = byId('updated');
+    el.list = byId('list');
+    el.loading = byId('loading');
+    el.error = byId('error');
+    el.errmsg = byId('errmsg');
+    el.empty = byId('empty');
+    el.banner = byId('banner');
+    el.sources = byId('sources');
+    el.footnote = byId('footnote');
+    el.q = byId('q');
+    el.favonly = byId('favonly');
+    el.toggles = {};
+    el.counts = {};
+    TYPES.forEach(function (k) {
+      el.toggles[k] = document.querySelector('.toggle[data-type="' + k + '"]');
+      el.counts[k] = document.querySelector('.cnt[data-cnt="' + k + '"]');
+    });
+
+    S = loadState(getStorage());
+
+    TYPES.forEach(function (k) {
+      var b = el.toggles[k];
+      if (!b) return;
+      b.addEventListener('click', function () {
+        S = toggleCategory(S, k);
+        persistState(getStorage(), S);
+        render();
+      });
+    });
+
+    if (el.q) {
+      el.q.value = S.search;
+      el.q.addEventListener('input', function () {
+        S.search = el.q.value;
+        persistState(getStorage(), S);
+        render();
+      });
+    }
+
+    if (el.favonly) {
+      el.favonly.setAttribute('aria-pressed', S.favOnly ? 'true' : 'false');
+      el.favonly.addEventListener('click', function () {
+        S.favOnly = !S.favOnly;
+        el.favonly.setAttribute('aria-pressed', S.favOnly ? 'true' : 'false');
+        persistState(getStorage(), S);
+        render();
+      });
+    }
+
+    var retry = byId('retry');
+    if (retry) retry.addEventListener('click', function () { load(); });
+
+    TYPES.forEach(function (k) {
+      if (el.toggles[k]) el.toggles[k].setAttribute('aria-checked', S.toggles[k] ? 'true' : 'false');
+    });
+
+    load();
+  }
+
+  /* ---------- exports for Node self-test ---------- */
+  var api = {
+    filterItems: filterItems,
+    scoreSort: scoreSort,
+    fmtDate: fmtDate,
+    toggleCategory: toggleCategory,
+    toggleFav: toggleFav,
+    markRead: markRead,
+    storageKeys: storageKeys
+  };
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = api;
+  }
+  if (typeof window !== 'undefined') {
+    window.__di = api;
+  }
+
+  if (hasDom) {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
     } else {
-      stLine.appendChild(statusSelect(job));
+      init();
     }
-    side.appendChild(stLine);
-    row.appendChild(side);
-    box.appendChild(row);
-  });
-};
+  }
 
-/* ================= 知识库 ================= */
-function knowledgeTags() {
-  var set = {};
-  (C.FIELDS || []).forEach(function (t) { set[t] = 1; });
-  store.entries.forEach(function (e) { if (e.type === 'knowledge' && Array.isArray(e.tags)) e.tags.forEach(function (t) { set[t] = 1; }); });
-  return Object.keys(set);
-}
-
-RENDER.knowledge = function () {
-  var sel = $('kb-tag-filter');
-  var tags = knowledgeTags();
-  var cur = sel.value || ui.kbTag;
-  clear(sel);
-  var oAll = el('option', '', '全部标签'); oAll.value = 'all'; sel.appendChild(oAll);
-  tags.forEach(function (t) { var o = el('option', '', t); o.value = t; sel.appendChild(o); });
-  if (tags.indexOf(cur) < 0) cur = 'all';
-  sel.value = cur;
-  ui.kbTag = cur;
-  $('kb-search').value = ui.kbSearch;
-
-  var q = ui.kbSearch.trim().toLowerCase();
-  var list = store.entries.filter(function (e) {
-    if (e.type !== 'knowledge' || e.noUpdate) return false;
-    if (ui.kbTag !== 'all' && !(e.tags || []).some(function (t) { return t === ui.kbTag; })) return false;
-    if (!q) return true;
-    return [e.title, e.summary, e.note, (e.tags || []).join(' '), e.source].join(' ').toLowerCase().indexOf(q) >= 0;
-  }).sort(function (a, b) { return C.parseDate(b.date) - C.parseDate(a.date); });
-  $('kb-count').textContent = '共 ' + list.length + ' 条';
-  var box = $('kb-list');
-  clear(box);
-  if (!list.length) { box.appendChild(el('p', 'muted small', '没有匹配的知识条目。')); return; }
-  list.forEach(function (e) {
-    var card = el('div', 'kb-card');
-    card.setAttribute('data-id', e.id);
-    card.appendChild(el('div', 'kb-title', e.title));
-    if (e.summary) card.appendChild(el('div', 'kb-summary', e.summary));
-    if (e.note) card.appendChild(el('div', 'kb-note', '批注：' + e.note));
-    var metaRow = el('div', 'row');
-    metaRow.appendChild(el('span', 'kb-source', (e.source || '来源未填') + ' · ' + C.fmtShort(e.date)));
-    metaRow.appendChild(linkEl(e.link, '原文', 'kb-link'));
-    card.appendChild(metaRow);
-    var tg = el('div', 'kb-tags');
-    (e.tags || []).forEach(function (t) { tg.appendChild(el('span', 'pill', t)); });
-    if (tg.childNodes.length) card.appendChild(tg);
-    box.appendChild(card);
-  });
-};
-
-/* ================= 政策库 ================= */
-RENDER.policy = function () {
-  $('policy-relevant').checked = ui.policyRelevant;
-  var list = store.entries.filter(function (e) { return e.type === 'policy' && !e.noUpdate; });
-  if (ui.policyRelevant) list = list.filter(function (e) { return C.relatedPolicy(e, store.settings); });
-  list.sort(function (a, b) { return String(b.published || b.date).localeCompare(String(a.published || a.date)); });
-  $('policy-count').textContent = '共 ' + list.length + ' 条';
-  var box = $('policy-list');
-  clear(box);
-  if (!list.length) { box.appendChild(el('p', 'muted small', ui.policyRelevant ? '没有与你关注赛道/岗位方向相关的政策。' : '政策库暂无条目。')); return; }
-  list.forEach(function (e) {
-    var row = el('div', 'policy-row');
-    var h = el('div', 'row');
-    h.appendChild(el('span', 'policy-org', e.org || '发文机关未填'));
-    if (e.docNo) h.appendChild(el('span', 'pill', e.docNo));
-    h.appendChild(el('span', 'policy-date', '发布 ' + (e.published ? e.published.slice(0, 10) : e.date) + (e.effective ? ' · 生效 ' + e.effective : '')));
-    row.appendChild(h);
-    row.appendChild(el('div', 'policy-summary', e.summary || e.title));
-    var lr = el('div', 'row');
-    lr.appendChild(el('span', 'policy-date', e.title));
-    lr.appendChild(linkEl(e.link, '原文', 'policy-link'));
-    row.appendChild(lr);
-    box.appendChild(row);
-  });
-};
-
-/* ================= 新闻 / 动向 ================= */
-function impactChip(e) {
-  var b = el('button', 'impact', IMPACT_LABEL[e.impact] || '中性');
-  b.type = 'button';
-  b.setAttribute('data-impact', e.impact || 'neutral');
-  b.title = '点击切换：利好 → 利空 → 中性';
-  b.addEventListener('click', function () {
-    var order = ['neutral', 'good', 'bad'];
-    var i = order.indexOf(e.impact || 'neutral');
-    e.impact = order[(i + 1) % 3];
-    e.updatedAt = nowMs();
-    save();
-    RENDER.news();
-    toast('影响判断：' + IMPACT_LABEL[e.impact]);
-  });
-  return b;
-}
-
-RENDER.news = function () {
-  [['news', 'news-list', 'news-row'], ['trend', 'trend-list', 'trend-row']].forEach(function (cfg) {
-    var box = $(cfg[1]);
-    clear(box);
-    var list = store.entries.filter(function (e) { return e.type === cfg[0] && !e.noUpdate; })
-      .sort(function (a, b) { return String(b.published || b.date).localeCompare(String(a.published || a.date)); });
-    if (!list.length) { box.appendChild(el('p', 'muted small', '暂无条目。')); return; }
-    list.forEach(function (e) {
-      var row = el('div', cfg[2]);
-      row.setAttribute('data-id', e.id);
-      var h = el('div', 'row');
-      h.appendChild(el('span', 'news-title', e.title));
-      row.appendChild(h);
-      var m = el('div', 'row');
-      m.appendChild(el('span', 'news-date', (e.source || '来源未填') + ' · ' + (e.published ? e.published.replace('T', ' ') : e.date)));
-      m.appendChild(impactChip(e));
-      if (e.impactReason) m.appendChild(el('span', 'impact-reason', e.impactReason));
-      row.appendChild(m);
-      if (e.summary) row.appendChild(el('div', 'news-summary', e.summary));
-      row.appendChild(linkEl(e.link, '原文', 'news-link'));
-      box.appendChild(row);
+  if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator &&
+      typeof location !== 'undefined' && location.protocol && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+    navigator.serviceWorker.addEventListener('message', function (e) {
+      var d = e && e.data;
+      if (d === 'DATA_UPDATED' || (d && d.type === 'DATA_UPDATED')) load();
     });
-  });
-};
-
-/* ================= 周报 ================= */
-RENDER.report = function () {
-  var ws = reportWeekStart();
-  var days = C.weekDates(ws);
-  $('report-week-label').textContent = (C.parseDate(ws).getMonth() + 1) + '月' + C.parseDate(ws).getDate() + '日 - ' +
-    (C.parseDate(days[6]).getMonth() + 1) + '月' + C.parseDate(days[6]).getDate() + '日';
-
-  var m = meta();
-  var picks = m.reportPick.map(function (id) { return store.entries.find(function (e) { return e.id === id; }); })
-    .filter(function (e) { return e && e.date >= days[0] && e.date <= days[6]; });
-  var r = C.reportForWeek(store.entries, ws, store.settings, picks.length ? picks : undefined);
-  $('report-text').value = r.text;
-  $('report-count').textContent = String(r.total);
-
-  var pickBox = $('report-picks');
-  clear(pickBox);
-  var inWeek = store.entries.filter(function (e) { return !e.noUpdate && e.date >= days[0] && e.date <= days[6]; })
-    .sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
-  var chosen = {};
-  r.picks.forEach(function (e) { if (e) chosen[e.id] = 1; });
-  if (!inWeek.length) { pickBox.appendChild(el('p', 'muted small', '本周暂无条目')); }
-  inWeek.forEach(function (e) {
-    var lab = el('label', 'chip');
-    lab.style.display = 'flex';
-    var cb = document.createElement('input');
-    cb.type = 'checkbox';
-    cb.setAttribute('data-pick-id', e.id);
-    var isChosen = !!chosen[e.id];
-    cb.checked = isChosen;
-    lab.style.opacity = cb.checked ? '1' : '.65';
-    cb.addEventListener('change', function () {
-      var picked = Array.prototype.slice.call(pickBox.querySelectorAll('input[data-pick-id]:checked')).map(function (x) { return x.getAttribute('data-pick-id'); });
-      if (picked.length > 3) { cb.checked = false; toast('最多选 3 条'); return; }
-      m.reportPick = picked;
-      save();
-      RENDER.report();
-    });
-    lab.appendChild(cb);
-    lab.appendChild(el('span', '', '[' + C.TYPE_LABEL[e.type] + '] ' + C.fmtShort(e.date) + ' ' + e.title + (isChosen ? ' ★' : '')));
-    pickBox.appendChild(lab);
-  });
-  $('undo-import').disabled = !localStorageItem('di.store.backup');
-};
-
-function localStorageItem(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-
-function copyReport() {
-  var ta = $('report-text');
-  ta.focus();
-  ta.select();
-  var done = function () { toast('周报已复制'); };
-  var manual = function () { toast('无法自动复制，已全选，请按 Ctrl/Cmd+C 手动复制'); };
-  try {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(ta.value).then(done, manual);
-    } else manual();
-  } catch (e) { manual(); }
-}
-
-function exportJSONFile() {
-  var text = C.exportJSON(store);
-  var blob = new Blob([text], { type: 'application/json' });
-  var url = URL.createObjectURL(blob);
-  var a = document.createElement('a');
-  a.href = url;
-  a.download = 'daily-intel-backup-' + today() + '.json';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
-  toast('已导出 JSON 备份');
-}
-
-function doImport(text) {
-  var r = C.importJSON(text);
-  if (!r.ok) { toast('导入失败：' + r.error); return; }
-  var count = r.store.entries.length;
-  if (!confirm('导入将覆盖当前数据（' + store.entries.length + ' 条 → ' + count + ' 条）。当前数据会自动备份，可撤销。继续？')) return;
-  try { localStorage.setItem('di.store.backup', JSON.stringify(store)); } catch (e) { /* ignore */ }
-  store = r.store;
-  save();
-  ui.draft = {};
-  $('import-text').value = '';
-  refreshAll();
-  navTo('glance');
-  toast('已导入 ' + count + ' 条数据');
-}
-
-function undoImport() {
-  var raw = localStorageItem('di.store.backup');
-  if (!raw) { toast('没有可撤销的导入'); return; }
-  var r = C.importJSON(raw);
-  if (!r.ok) { toast('备份数据损坏：' + r.error); return; }
-  store = r.store;
-  save();
-  try { localStorage.removeItem('di.store.backup'); } catch (e) { /* ignore */ }
-  refreshAll();
-  navTo('glance');
-  toast('已撤销导入，恢复导入前的数据');
-}
-
-/* ================= 设置 / 引导 ================= */
-function settingsFromForm(form, prefix) {
-  var id = prefix === 'ob' ? 'ob-identity' : 'set-identity';
-  var g = function (sel) { var n = form.querySelector(sel); return n ? n.value : ''; };
-  var roles = Array.prototype.slice.call(form.querySelectorAll('[data-role-chips] .chip-btn.on')).map(function (b) { return b.textContent; });
-  var tracks = Array.prototype.slice.call(form.querySelectorAll('[data-track-chips] .chip-btn.on')).map(function (b) { return b.textContent; });
-  var fields = Array.prototype.slice.call(form.querySelectorAll('[data-field-chips] .chip-btn.on')).map(function (b) { return b.textContent; });
-  var cities = splitField(g(prefix === 'ob' ? '#ob-cities' : 'input[name=cities]'));
-  var dailyMinutes = parseInt(g(prefix === 'ob' ? '#ob-minutes' : 'select[name=dailyMinutes]'), 10) || 30;
-  return {
-    identity: g('#' + id) || g('select[name=identity]') || g('#ob-identity') || 'student',
-    major: g(prefix === 'ob' ? '#ob-major' : 'input[name=major]').trim(),
-    degree: g(prefix === 'ob' ? '#ob-degree' : 'input[name=degree]').trim(),
-    roles: roles, cities: cities, tracks: tracks, fields: fields,
-    dailyMinutes: dailyMinutes
-  };
-}
-
-function buildChips(box, values, selected) {
-  clear(box);
-  values.forEach(function (v) {
-    var b = el('button', 'chip-btn' + (selected && selected.indexOf(v) >= 0 ? ' on' : ''), v);
-    b.type = 'button';
-    b.setAttribute('data-value', v);
-    b.setAttribute('aria-pressed', selected && selected.indexOf(v) >= 0 ? 'true' : 'false');
-    b.addEventListener('click', function () {
-      b.classList.toggle('on');
-      b.setAttribute('aria-pressed', b.classList.contains('on') ? 'true' : 'false');
-    });
-    box.appendChild(b);
-  });
-}
-
-function initChipGroups(root, s) {
-  root.querySelectorAll('[data-role-chips]').forEach(function (b) { buildChips(b, C.ROLES, s && s.roles); });
-  root.querySelectorAll('[data-track-chips]').forEach(function (b) { buildChips(b, C.TRACKS, s && s.tracks); });
-  root.querySelectorAll('[data-field-chips]').forEach(function (b) { buildChips(b, C.FIELDS, s && s.fields); });
-}
-
-function showOnboard() {
-  var on = $('onboard');
-  if (!on) return;
-  on.hidden = false;
-  initChipGroups(on, null);
-  $('ob-identity').value = 'student';
-  $('ob-minutes').value = '30';
-}
-
-function saveOnboard() {
-  var s = settingsFromForm($('onboard'), 'ob');
-  if (!s.cities.length && !s.roles.length && !s.tracks.length && !s.fields.length && !s.major) {
-    toast('至少填写一项：目标城市、岗位方向、赛道或专业');
-    return;
   }
-  store.settings = s;
-  save();
-  $('onboard').hidden = true;
-  refreshAll();
-  toast('设置已保存，开始使用');
-}
-
-RENDER.settings = function () {
-  var f = $('settings-form');
-  var s = store.settings || {};
-  f.querySelector('select[name=identity]').value = s.identity || 'student';
-  f.querySelector('input[name=major]').value = s.major || '';
-  f.querySelector('input[name=degree]').value = s.degree || '';
-  f.querySelector('select[name=dailyMinutes]').value = String(s.dailyMinutes || 30);
-  f.querySelector('input[name=cities]').value = joinField(s.cities);
-  initChipGroups(f, s);
-};
-
-function saveSettings() {
-  var s = settingsFromForm($('settings-form'), 'set');
-  store.settings = s;
-  save();
-  ui.jobCity = 'all';
-  $('job-city-filter').removeAttribute('data-init');
-  RENDER.settings();
-  renderPage('glance');
-  toast('设置已保存，全站已更新');
-}
-
-/* ================= 计时 ================= */
-function tick() {
-  var ts = store.meta.todayStart[today()];
-  var info = C.elapsedInfo(ts, nowMs());
-  var wrap = $('timer-wrap');
-  $('timer-value').textContent = C.fmtDuration(info.ms);
-  var running = !!(ts && ts.running);
-  wrap.classList.toggle('running', running);
-  wrap.classList.toggle('paused', !running && info.ms > 0);
-  wrap.classList.toggle('overtime', info.overtime);
-  $('timer-btn').textContent = running ? '暂停' : (info.ms > 0 ? '继续' : '开始计时');
-  $('timer-btn').setAttribute('aria-pressed', running ? 'true' : 'false');
-}
-
-function updateTimerUI() { tick(); }
-
-function toggleTimer() {
-  var ts = todayStartEntry();
-  if (ts.running) {
-    ts.pausedMs = (ts.pausedMs || 0) + Math.max(0, nowMs() - ts.startedAt);
-    ts.running = false;
-  } else {
-    ts.startedAt = nowMs();
-    ts.running = true;
-  }
-  save();
-  tick();
-  toast(ts.running ? '计时开始' : '计时已暂停');
-}
-
-/* ================= 全局渲染 ================= */
-function refreshAll() {
-  renderPage('glance');
-  if (ui.route !== 'glance') renderPage(ui.route);
-  if (ui.route === 'glance') renderPage('glance');
-  var items = document.querySelectorAll('.nav-item');
-  for (var j = 0; j < items.length; j++) items[j].classList.toggle('active', items[j].getAttribute('data-route') === ui.route);
-}
-
-function bank() { return window.DI_CORE || C; }
-
-function renderNavTitle() {
-  document.title = (PAGE_TITLE[ui.route] || '今日速览') + ' · 每日情报站';
-}
-
-/* ================= 绑定 ================= */
-function bind() {
-  window.addEventListener('hashchange', function () { setRoute(routeFromHash()); renderNavTitle(); });
-
-  document.querySelectorAll('[data-cap-type]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      ui.capType = b.getAttribute('data-cap-type');
-      fillDraft();
-      renderCapture();
-    });
-  });
-
-  $('entry-form').addEventListener('submit', function (ev) { ev.preventDefault(); submitEntry(); });
-  $('no-update').addEventListener('change', syncNoUpdateState);
-  $('cap-date').addEventListener('change', function () {
-    var f = $('entry-form');
-    var filled = f.elements.title.value || f.elements.link.value;
-    if (ui.draft && ui.draft.title === f.elements.title.value && ui.draft.link === f.elements.link.value && ui.draft.date) {
-      f.elements.date.value = ui.draft.date;
-      return;
-    }
-    if (ui.draft) ui.draft.date = f.elements.date.value;
-    renderCapture();
-  });
-  $('entry-form').addEventListener('input', snapshotDraft);
-
-  $('dup-update').addEventListener('click', function () {
-    if (!_pending) return;
-    finishSave(_pending.raw, _pending.existing.id);
-  });
-  $('dup-add').addEventListener('click', function () {
-    if (!_pending) return;
-    finishSave(_pending.raw);
-  });
-  $('dup-cancel').addEventListener('click', function () {
-    var dlg = $('dup-dialog');
-    if (dlg && dlg.open) dlg.close();
-    _pending = null;
-  });
-  $('dup-existing').addEventListener('click', function (ev) {
-    if (!C.isHttpUrl($('dup-existing').getAttribute('href'))) ev.preventDefault();
-  });
-
-  $('week-prev').addEventListener('click', function () { weekShift(-1); });
-  $('week-next').addEventListener('click', function () { weekShift(1); });
-  $('week-archive').addEventListener('click', archiveRun);
-
-  $('job-status-filter').addEventListener('change', function () { ui.jobStatus = this.value; RENDER.jobs(); });
-  $('job-city-filter').addEventListener('change', function () { ui.jobCity = this.value; RENDER.jobs(); });
-  $('jobs-show-archived').addEventListener('change', function () { ui.showArchived = this.checked; RENDER.jobs(); });
-
-  $('kb-search').addEventListener('input', function () { ui.kbSearch = this.value; RENDER.knowledge(); });
-  $('kb-tag-filter').addEventListener('change', function () { ui.kbTag = this.value; RENDER.knowledge(); });
-
-  $('policy-relevant').addEventListener('change', function () { ui.policyRelevant = this.checked; RENDER.policy(); });
-
-  $('copy-report').addEventListener('click', copyReport);
-  $('report-prev').addEventListener('click', function () { ui.reportAnchor = C.addDays(reportWeekStart(), -7); RENDER.report(); });
-  $('report-next').addEventListener('click', function () { ui.reportAnchor = C.addDays(reportWeekStart(), 7); RENDER.report(); });
-  $('export-json').addEventListener('click', exportJSONFile);
-  $('import-file').addEventListener('change', function () {
-    var f = this.files && this.files[0];
-    if (!f) return;
-    var reader = new FileReader();
-    reader.onload = function () { doImport(String(reader.result || '')); };
-    reader.onerror = function () { toast('读取文件失败'); };
-    reader.readAsText(f);
-    this.value = '';
-  });
-  $('import-text-btn').addEventListener('click', function () {
-    var t = $('import-text').value;
-    if (!t.trim()) { toast('请先粘贴备份 JSON'); return; }
-    doImport(t);
-  });
-  $('undo-import').addEventListener('click', undoImport);
-
-  $('settings-form').addEventListener('submit', function (ev) { ev.preventDefault(); saveSettings(); });
-  $('ob-save').addEventListener('click', saveOnboard);
-
-  $('onboard').addEventListener('keydown', function (ev) {
-    if (ev.key === 'Enter' && ev.target && ev.target.id !== 'ob-cities') { ev.preventDefault(); saveOnboard(); }
-  });
-
-  $('timer-btn').addEventListener('click', toggleTimer);
-
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) tick(); });
-}
-
-function snapshotDraft() {
-  var f = $('entry-form');
-  ui.draft = {
-    type: ui.capType,
-    date: f.elements.date.value,
-    title: f.elements.title.value,
-    link: f.elements.link.value
-  };
-}
-
-/* ================= 启动 ================= */
-function start(initialStore, storage) {
-  store = initialStore || loadStore();
-  if (!store.meta) meta();
-  meta();
-
-  if (!ui.capType) ui.capType = 'job';
-  initChipGroups(document.querySelector('section[data-page="settings"]'), store.settings);
-
-  bind();
-
-  var r = routeFromHash();
-  if (!location.hash) { try { history.replaceState(null, '', '#/' + r); } catch (e) { /* file:// */ } }
-  setRoute(r);
-  renderNavTitle();
-  fillDraft();
-
-  if (!store.settings) showOnboard();
-
-  tick();
-  if (timerId) clearInterval(timerId);
-  timerId = setInterval(tick, 1000);
-
-  if (location.protocol === 'http:' || location.protocol === 'https:') {
-    try {
-      if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
-    } catch (e) { /* ignore */ }
-  }
-}
-
-window.__today = function () {
-  if (_todayOverride == null) {
-    var o = null;
-    try { o = localStorage.getItem('di.today.override'); } catch (e) { o = null; }
-    _todayOverride = (o && /^\d{4}-\d{2}-\d{2}$/.test(o.trim())) ? o.trim() : C.toDateStr(new Date());
-  }
-  return _todayOverride;
-};
-
-window.DI_APP = function (initialStore, storage) {
-  // 允许测试脚本传入自定义存储：{ getItem, setItem }
-  if (storage && typeof storage.getItem === 'function' && typeof storage.setItem === 'function') {
-    var real = { g: localStorage.getItem.bind(localStorage), s: localStorage.setItem.bind(localStorage), r: localStorage.removeItem.bind(localStorage) };
-    try {
-      localStorage.getItem = function (k) { return storage.getItem(k); };
-      localStorage.setItem = function (k, v) { storage.setItem(k, v); };
-      localStorage.removeItem = function (k) { storage.removeItem(k); };
-    } catch (e) { /* ignore */ }
-  }
-  start(initialStore || null, storage);
-};
-
-/* 立即持有稳定引用的 localStorage 方法，供模块内使用 */
-window.__DI_START = function () {
-  start(null, null);
-};
-
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', function () { window.__DI_START(); });
-} else {
-  window.__DI_START();
-}
-
 })();
 </script>
 </body>
