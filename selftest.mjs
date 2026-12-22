@@ -65,6 +65,7 @@ async function waitForData() {
 /* ---------------- 工具 ---------------- */
 function daysBetween(a, b) { return Math.abs(a - b) / 86400000; }
 function normTitle(s) { return String(s || '').replace(/\s+/g, '').replace(/[|｜\-—–·…]+$/g, '').toLowerCase(); }
+function normCompany(s) { return String(s || '').replace(/\s+/g, '').toLowerCase(); }
 function parseDateItem(s) {
   const d = new Date(String(s || '').replace(/\./g, '-').replace(/\//g, '-'));
   return isNaN(d.getTime()) ? null : d;
@@ -255,15 +256,23 @@ async function main() {
     assert(!dup.length, '重复 url: ' + dup.slice(0, 5).join(', '));
   });
 
-  await run('a5 规范化标题唯一', () => {
+  await run('a5 同标题+同公司唯一（同名不同公司保留）', () => {
     const seen = new Set();
     const dup = [];
+    const titleCompanies = new Map();
     for (const it of items) {
-      const k = normTitle(it.title);
-      if (seen.has(k)) dup.push(it.title);
+      const tk = normTitle(it.title);
+      const ck = normCompany(it.company || '');
+      const k = tk + '|' + ck;
+      if (seen.has(k)) dup.push(it.title + (it.company ? ' @ ' + it.company : ''));
       seen.add(k);
+      if (!titleCompanies.has(tk)) titleCompanies.set(tk, new Set());
+      titleCompanies.get(tk).add(ck);
     }
-    assert(!dup.length, '重复标题: ' + dup.slice(0, 5).join(' | '));
+    let multiCompany = 0;
+    for (const cs of titleCompanies.values()) if (cs.size > 1) multiCompany += 1;
+    console.log('      同名不同公司保留：' + multiCompany + ' 组');
+    assert(!dup.length, '重复标题+同公司: ' + dup.slice(0, 5).join(' | '));
   });
 
   await run('a6 日期在 14 天内', () => {
@@ -312,6 +321,27 @@ async function main() {
     const missing = Object.entries(counts).filter(([, n]) => n < 1).map(([t]) => t);
     assert(!missing.length,
       '缺类别: ' + missing.join(', ') + (blocked.length ? '；失败/被拦源: ' + blocked.join(', ') : ''));
+  });
+
+  await run('a12 新闻严选零分=0', () => {
+    const news = items.filter((it) => it.type === 'news');
+    const zero = news.filter((it) => !(Number(it.score) > 0));
+    console.log('      新闻零分=' + zero.length + '（新闻共 ' + news.length + ' 条）');
+    assert(news.length > 0, '无新闻条目');
+    assert(!zero.length, '零分新闻: ' + zero.slice(0, 5).map((x) => x.title).join(' | '));
+  });
+
+  await run('a13 教育类岗位占比 ≤30%（实习/正式分别）', () => {
+    const EDU_RE = /教育|教师|教研|学校|培训机构|培训学校|学院|大学(?!生)|中学|小学|幼儿园|学前|讲师|助教|教务|班主任|课程顾问|早教|托育|书院|辅导|校区/;
+    const stats = [];
+    for (const type of ['intern', 'job']) {
+      const ofType = items.filter((it) => it.type === type);
+      const edu = ofType.filter((it) => EDU_RE.test(String(it.title || ''))).length;
+      const ratio = ofType.length ? edu / ofType.length : 0;
+      stats.push(type + '=' + edu + '/' + ofType.length + ' (' + (ratio * 100).toFixed(1) + '%)');
+      assert(ratio <= 0.3 + 1e-9, type + ' 教育类占比 ' + (ratio * 100).toFixed(1) + '% > 30%');
+    }
+    console.log('      教育占比：' + stats.join('，'));
   });
 
   /* ---------- b. 前端逻辑 ---------- */

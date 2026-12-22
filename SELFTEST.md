@@ -1,129 +1,161 @@
-# 每日情报站 v2 — SELFTEST 验收记录
+# 每日情报站 v2（v3 口径）— SELFTEST 验收记录
 
 日期：2026-12-22（北京时间）
-环境：Node v24.22.1（脚本只用 Node 20 内置 API：`fetch`、`AbortController`、`node:crypto` 等，零第三方依赖）
+环境：Node v24.22.1（脚本只用 Node 20 内置 API，零第三方依赖）
 目录：`/home/hatch/workspace/daily-intel/v2`
 
-## 0. 已有文件核对与最小修正
+## 0. 本轮修复内容（v3 续跑）
 
-逐项对照 `../TASK2.md`：
-
-| 交付物 | 状态 | 核对结论 |
+| 项 | 修改 | 说明 |
 |---|---|---|
-| index.html | 已有，最小修正 1 处 | 三开关/搜索/收藏/已读/时间与计数/错误与离线提示/深色/375px 均符合；SW 注册条件补 `location.protocol &&` 判空（见下） |
-| selftest.mjs | 已有 | 与规格一致，未改 |
-| sw.js | 已有 | 外壳 cache-first + 后台再验证，data.json network-first（`cache:'no-store'`），离线回退缓存，未改 |
-| manifest.webmanifest | 已有 | 相对路径、standalone、any+maskable 图标，未改 |
-| icon-192.png / icon-512.png | 已有 | 与 `assets/` 原件逐字节一致（`cmp` 通过） |
-| .github/workflows/fetch.yml | 已有 | cron `0 23,11 * * *`、workflow_dispatch、contents: write、bot 身份提交、fetch.mjs --verbose、artifact，未改 |
-| fetch.mjs | 本次新建 | Node 无依赖；6 源独立容错；合并旧数据 14 天窗口；打分/去重/2MB 新闻截断；全失败不覆盖旧 data.json |
-| data.json | 本次实跑生成 | 114 条（intern 25 / job 23 / news 66），40,195 字节 |
-| SELFTEST.md | 本次新建 | 本文 |
+| 新闻源 1：中国政府网 | `sourceGov` 同时解析 `ZUIXINZHENGCE.json` 与 `/zhengce/` 频道页 | JSON 结构为数组 `{TITLE, SUB_TITLE, URL, DOCRELPUBTIME}`，解析正常（1121 条）；但该 JSON 实测更新停在 2026-12-15，14 天窗口内仅 2 条且均零关键词命中（被严选丢弃）。`/zhengce/` 页为服务端渲染，含 `li`（`h5>a` 标题 + `p` 摘要 + `span` 日期）的政策解读条目，补足窗口内命中项；两处按链接去重（1121 + 6 = 1127 条） |
+| 新闻源 2：新华网教育 | 列表 URL 改为 `https://education.news.cn/` | 原 `http://www.news.cn/edu/` 的 index.html 是陈旧缓存页（链接停在 2022–2025 年，窗口内 0 条）；`education.news.cn` 为当前列表（2026-12-12 ~ 2026-12-22），解析 57 条 |
+| 新闻源 3：教育部 | 保留 20s 超时 + 重试容错，未改解析 | 本轮在线抓取重试后成功（29.5s，解析 52 条）；超时失败时只记入 `meta.sources`，不拖垮整体 |
+| 新闻严选 | 口径不变：必须命中就业/政策/教育等关键词，零命中直接丢弃 | 本轮合并后丢弃零命中新闻 24 条；最终 16 条新闻全部 `score > 0` |
+| 去重 | 改为「同链接，或同标题+同公司」才算重复 | `company` 从实习僧公司锚点 / ncss `corpName` 提取并写入条目（旧数据合并时从摘要首段回填）；同名不同公司保留（本轮 3 组：HR实习生 16 家公司、人力资源实习生 29 家、人力资源 2 家），同标题同公司合并（如 Halma HR实习生 成都/广州 只留一条）；新闻无 company，按标题去重 |
+| 实习僧列表 | 增加第 3 页（`keyword=人力资源&page=2`） | 去重口径收紧后仍有足量实习条目（本轮 intern 68），仍在规格「每个源每天列表页 1-3 页」内 |
+| selftest.mjs | 更新 a5 断言，新增 a12/a13 | a5 改为「同标题+同公司唯一（同名不同公司保留）」；a12 新闻零分=0；a13 教育类岗位占比 ≤30%（实习/正式分别），并输出真实统计 |
+| 离线样本 | 更新/新增 `samples/xinhua_edu.html`、`samples/gov_zhengce.html`、`samples/shixiseng_hr_p2.html` | 与线上页面一致，供离线解析复现 |
 
-最小修正：首轮 `node selftest.mjs` 的 `b0` 失败——`selftest.mjs` 的 vm 沙箱里 `location` 对象没有 `protocol` 字段，`index.html` 末尾 `location.protocol.indexOf('http')` 抛错，导致导出捕获中断。在 `index.html` 中改为 `location.protocol && location.protocol.indexOf('http') === 0`（一行判空）后 `b0` 通过，真实浏览器行为不变。
-
-另：为离线验证 ncss 的 JSONP 接口解析，把 2026-12-22 实时抓到的两份真实接口响应保存为 `samples/ncss_uptodatejobs.json`、`samples/ncss_internships.json`（各 10 条）。
+交付文件：index.html、fetch.mjs、data.json、manifest.webmanifest、sw.js、icon-192.png、icon-512.png、.github/workflows/fetch.yml、SELFTEST.md。
 
 ## 1. 本地实跑 `node fetch.mjs --verbose`（真实网络，生成 data.json）
-
-说明：本地网络 2026-12-22 实测 5 个可用源均可达（实习僧/国家大学生就业服务平台/北京市人社局/中国政府网/新华网）；国聘仅为 1.5KB SPA 壳，探测 `/api/jobs/v3/list` 返回 403（需鉴权），按 TASK2「找不到公开 JSON API 就放弃，不要硬爬」记为失败源，不硬爬。各源每天请求：实习僧 1 页、ncss 首页+2 个列表接口共 3 次、人社局 2 页、中国政府网 2 次（列表页+JSON）、新华网 1 页、国聘 1 页，请求间隔 ≥1.1s、浏览器 UA。
-
-真实输出：
 
 ```text
 $ node fetch.mjs --verbose
 [fetch] 模式=online 文件=/home/hatch/workspace/daily-intel/v2/data.json 今天(北京)=2026-12-22 窗口>=2026-12-08
-[1/6] 实习僧: OK 15 条 (2450ms)
-        示例: 视频审核实习生(A102882) | 2026-12-22 | https://www.shixiseng.com/intern/inn_iq2sfdc5j9ga
-[2/6] 国家大学生就业服务平台: OK 20 条 (3237ms)
+[1/7] 实习僧: OK 60 条 (7821ms)
+        示例: 人力资源实习生 | 2026-12-22 | https://www.shixiseng.com/intern/inn_uqrkra7mvoua
+[2/7] 国家大学生就业服务平台: OK 20 条 (4534ms)
         示例: 中央纪委国家监委机关直属单位2027年度公开招聘工作人员公告 | 2026-12-22 | https://www.ncss.cn/student/jobs/GFZLhC5aMdjn2KbSEUJjTX/detail.html
-[3/6] 北京市人社局: OK 22 条 (2864ms)
+[3/7] 北京市人社局: OK 22 条 (3420ms)
         示例: 首都医科大学附属北京妇产医院面向2027年应届毕业生（含社会人员）公开招聘公告 | 2026-12-22 | https://rsj.beijing.gov.cn/xxgk/gkzp/202612/t20261222_5010316.html
-[4/6] 中国政府网: OK 1121 条 (2219ms)
+[4/7] 中国政府网: OK 1127 条 (2517ms)
         示例: 国务院关于《国家重要江河（太湖）流域防洪规划》的批复 | 2026-12-15 | https://www.gov.cn/zhengce/content/202612/content_7089018.htm
-[5/6] 新华网: OK 80 条 (966ms)
-        示例: 今日主角 | “敬二舅”刷屏：平凡之光，大有力量 | 2022-07-28 | http://www.news.cn/comments/20220728/b8859a78ad1743aeba8fdeadff3651bb/c.html
-[6/6] 国聘: FAIL 仅 SPA 壳（1203 字节），公开 JSON API 需鉴权（403），按规格放弃
-[合并] 旧数据 114 条参与合并（14 天窗口内保留）
-[汇总] 抓取源: 5/6 成功；合并前 1372 条；窗口内去重后 114 条
-[写入] /home/hatch/workspace/daily-intel/v2/data.json: 114 条 (intern=25 job=23 news=66) 39.3 KB
-[完成] 用时 13.6s updatedAt=2026-12-22T10:22:44.862Z
+[5/7] 新华网教育: OK 57 条 (666ms)
+        示例: 2026年“最美教师”先进事迹 | 2026-09-14 | https://education.news.cn/20260914/816040d3bf2d4ef1b76ae856f540d69d/c.html
+[6/7] 教育部: OK 52 条 (29500ms)
+        示例: 微言教育 | 2013-01-29 | http://www.moe.gov.cn/jyb_sy/sy_wb/201301/t20130129_147290.html
+[7/7] 国聘: FAIL 仅 SPA 壳（1203 字节），公开 JSON API 需鉴权（403），按规格放弃
+[合并] 旧数据 68 条参与合并（14 天窗口内保留）
+[新闻筛选] 零命中就业/政策/教育关键词丢弃 24 条
+[汇总] 抓取源: 6/7 成功；合并前 1406 条；窗口内去重/筛选后 107 条
+[教育上限] intern: 教育类 0/68 (0.0%) -> 0/68 (0.0%)，截断 0 条
+[教育上限] job: 教育类 10/23 (43.5%) -> 5/18 (27.8%)，截断 5 条
+[写入] /home/hatch/workspace/daily-intel/v2/data.json: 102 条 (intern=68 job=18 news=16) 40.0 KB
+[完成] 用时 49.7s updatedAt=2026-12-22T11:10:07.008Z
 ```
 
-注：日志中的「OK N 条」是该源解析到的原始条数（人社局 22、中国政府网 1121、新华网 80），随后按「最近 14 天」窗口过滤并去重；`data.json` 的 `meta.sources[].count` 记录的是最终保留条数（15/20/13/2/64/0，相加 = 114）。
+注：日志「OK N 条」是该源解析到的原始条数，随后按 14 天窗口、严选与去重过滤；`meta.sources[].count` 是最终保留条数。
 
-### data.json 条数统计
+### data.json 真实统计
 
 ```text
-size_bytes   : 40195  (39.3 KB，< 2MB)
-updatedAt    : 2026-12-22T10:22:44.862Z
-total        : 114
-types        : intern=25  job=23  news=66
-sources(kept): 实习僧=15  国家大学生就业服务平台=20  北京市人社局=13  中国政府网=2  新华网=64
-sources(meta): 实习僧 ok 15 | 国家大学生就业服务平台 ok 20 | 北京市人社局 ok 13 |
-               中国政府网 ok 2 | 新华网 ok 64 | 国聘 fail 0 (SPA 壳，公开 API 403)
-date range   : 2026-12-09 ~ 2026-12-22
-dateApprox   : 35 条（实习僧 + ncss 列表无发布日期，标 dateApprox:true）
-有 summary   : 48 条
-id           : 链接 sha256 前 16 位；规范化 URL 与规范化标题均唯一
+size_bytes   : 40911  (40.0 KB，< 2MB)
+updatedAt    : 2026-12-22T11:10:07.008Z
+total        : 102
+三类条数     : intern=68  job=18  news=16
+sources(kept): 实习僧=58  国家大学生就业服务平台=18  北京市人社局=10
+               中国政府网=2  新华网教育=5  教育部=9  国聘 fail 0
+新闻按来源   : 中国政府网=2  新华网教育=5  教育部=9
+新闻零分     : 0（16 条新闻 score 全部 >0）
+教育占比     : intern=0/68 (0.0%)；job=5/18 (27.8%)（截断前 10/23=43.5%，按分数截断 5 条低分教育类）
+去重         : 同名不同公司保留 3 组（HR实习生 16 家、人力资源实习生 29 家、人力资源 2 家）；
+               同标题同公司重复已合并（如 Halma HR实习生 成都/广州 留 1 条）
+date range   : 2026-12-11 ~ 2026-12-22
+dateApprox   : 76 条（实习僧 + ncss 列表无发布日期，标 dateApprox:true）
+新闻条目     :
+  中国政府网 2026-12-12 score=33 聚焦中央经济工作会议 | 宏观政策取向中首次单独强调“就业优先”
+  中国政府网 2026-12-16 score=21 新华时评：宏观政策有为，治理效能向优
+  教育部     2026-12-18 score=20 努力培养合格的社会主义建设者和接班人——习近平总书记对高校思想政治工作作出的重要指示激励教育战线广大干部砥砺奋进
+  新华网教育 2026-12-22 score=18 全国大中小学劳动教育现场推进会召开
+  教育部     2026-12-21 score=18 深耕劳动沃土 培育时代新人——二〇一八年全国教育大会以来大中小学劳动教育发展综述
+  新华网教育 2026-12-21 score=10 2026高校科技成果交易会开幕
+  教育部     2026-12-21 score=10 以实干实绩把立德树人根本任务落到实处——习近平总书记对高校思想政治工作作出的重要指示鼓舞高校干部师生笃行担当
+  教育部     2026-12-21 score=10 固本提能，建强高校思想政治工作队伍
+  新华网教育 2026-12-18 score=10 2027研考准备就绪！教育部提醒广大考生诚信考试
+  教育部     2026-12-18 score=10 铸魂固本，开创高校立德树人工作新局面
+  新华网教育 2026-12-17 score=10 教育部公布2027年全国硕士研究生招生考试违法违规行为举报电话
+  教育部     2026-12-17 score=10 任友群会见佛得角教育部长阿纳尔多·布里托
+  教育部     2026-12-14 score=10 2026年全国中小学科学教育工作推进会召开
+  新华网教育 2026-12-12 score=10 《家庭教育发展“十五五”规划》
+  教育部     2026-12-11 score=10 教育部党组学习贯彻中央经济工作会议精神
+  教育部     2026-12-11 score=10 中国教育科学论坛（2026）召开
 ```
 
-## 2. 离线样本解析验证（samples/）
+### 新闻三源逐个验证
 
-`node fetch.mjs --offline --out dev/offline-test.json --verbose` 用 `samples/` 中保存的源站样本走同一套解析/打分/去重/窗口逻辑（不发网络请求）：
+- 中国政府网：JSON 数组 1121 条可正常解析（字段 `TITLE/SUB_TITLE/URL/DOCRELPUBTIME`）；其中 14 天窗口内仅 2 条（均为 12-15，标题不含任何严选关键词，按零命中丢弃）。补充解析 `/zhengce/` 频道页 14 个 `li` 条目（其中 8 条与 JSON 重叠，6 条政策解读为新条目），窗口内命中 2 条（12-12「就业优先」、12-16「宏观政策」），最终保留 2 条。
+- 新华网教育：`https://education.news.cn/` 列表解析 57 条（相对/绝对链接均可解析为 `https://education.news.cn/YYYYMMDD/<hash>/c.html` 或 `www.news.cn` 同格式）；窗口内命中 5 条，最终保留 5 条。
+- 教育部：`http://www.moe.gov.cn/jyb_xwfb/` 本轮在线重试后成功，解析 52 条，窗口内命中 9 条，最终保留 9 条；若本地超时仍按容错跳过并记入 `meta.sources`（不拖垮其余源）。
+- 严选口径未改：零命中关键词的新闻一律丢弃（本轮丢弃 24 条，最终新闻零分=0）。
+
+## 2. 离线样本解析验证
+
+`node fetch.mjs --offline --out dev/offline-test.json --verbose`（与线上同一套解析/打分/去重/窗口逻辑，不发网络请求）：
 
 ```text
 [fetch] 模式=offline(/home/hatch/workspace/daily-intel/v2/samples) 文件=/home/hatch/workspace/daily-intel/v2/dev/offline-test.json 今天(北京)=2026-12-22 窗口>=2026-12-08
-[1/6] 实习僧: OK 15 条 (23ms)
-        示例: OGV用户产品实习生 | 2026-12-22 | https://www.shixiseng.com/intern/inn_2bxvg7pglawy
-[2/6] 国家大学生就业服务平台: OK 20 条 (1ms)
+[1/7] 实习僧: OK 60 条 (23ms)
+        示例: 人力资源实习生 | 2026-12-22 | https://www.shixiseng.com/intern/inn_uqrkra7mvoua
+[2/7] 国家大学生就业服务平台: OK 20 条 (2ms)
         示例: 中央纪委国家监委机关直属单位2027年度公开招聘工作人员公告 | 2026-12-22 | https://www.ncss.cn/student/jobs/GFZLhC5aMdjn2KbSEUJjTX/detail.html
-[3/6] 北京市人社局: OK 10 条 (7ms)
+[3/7] 北京市人社局: OK 10 条 (7ms)
         示例: 北京市人力资源和社会保障局关于2026年公开遴选公务员拟遴选人... | 2026-12-18 | https://rsj.beijing.gov.cn/xxgk/tzgg/202612/t20261218_5001420.html
-[4/6] 中国政府网: OK 1121 条 (16ms)
+[4/7] 中国政府网: OK 1127 条 (28ms)
         示例: 国务院关于《国家重要江河（太湖）流域防洪规划》的批复 | 2026-12-15 | https://www.gov.cn/zhengce/content/202612/content_7089018.htm
-[5/6] 新华网: OK 80 条 (3ms)
-        示例: 今日主角 | “敬二舅”刷屏：平凡之光，大有力量 | 2022-07-28 | http://www.news.cn/comments/20220728/b8859a78ad1743aeba8fdeadff3651bb/c.html
-[6/6] 国聘: FAIL 仅 SPA 壳（1203 字节），公开 JSON API 需鉴权（403），按规格放弃
-[汇总] 抓取源: 5/6 成功；合并前 1246 条；窗口内去重后 110 条
-[写入] /home/hatch/workspace/daily-intel/v2/dev/offline-test.json: 110 条 (intern=25 job=19 news=66) 37.6 KB
-[完成] 用时 0.1s updatedAt=2026-12-22T10:22:44.989Z
+[5/7] 新华网教育: OK 57 条 (3ms)
+        示例: 2026年“最美教师”先进事迹 | 2026-09-14 | https://education.news.cn/20260914/816040d3bf2d4ef1b76ae856f540d69d/c.html
+[6/7] 教育部: OK 52 条 (2ms)
+        示例: 微言教育 | 2013-01-29 | http://www.moe.gov.cn/jyb_sy/sy_wb/201301/t20130129_147290.html
+[7/7] 国聘: FAIL 仅 SPA 壳（1203 字节），公开 JSON API 需鉴权（403），按规格放弃
+[新闻筛选] 零命中就业/政策/教育关键词丢弃 24 条
+[汇总] 抓取源: 6/7 成功；合并前 1326 条；窗口内去重/筛选后 103 条
+[教育上限] intern: 教育类 0/68 (0.0%) -> 0/68 (0.0%)，截断 0 条
+[教育上限] job: 教育类 8/19 (42.1%) -> 4/15 (26.7%)，截断 4 条
+[写入] /home/hatch/workspace/daily-intel/v2/dev/offline-test.json: 99 条 (intern=68 job=15 news=16) 38.9 KB
+[完成] 用时 0.1s updatedAt=2026-12-22T11:10:22.544Z
 ```
 
-离线与在线的差异符合预期：离线样本中人社局首页样本只有 10 条招聘相关链接（在线多抓了 `xxgk/gkzp/` 列表页，共 22 条），因此离线 job=19（在线 job=23）。
+离线与在线差异：离线人社局样本只有 10 条招聘相关链接（在线多抓了 `xxgk/gkzp/` 列表页，最终 job=18），故离线 job=15。
 
 ### 容错：全部源失败时不写文件
 
 ```text
-$ node fetch.mjs --offline --samples /tmp/empty-samples --out /tmp/should-not-exist.json
-[1/6] 实习僧: FAIL 离线样本缺失: shixiseng.html
-[2/6] 国家大学生就业服务平台: FAIL 离线样本缺失: ncss_uptodatejobs.json
-[3/6] 北京市人社局: FAIL 离线样本缺失: rsj.html
-[4/6] 中国政府网: FAIL 离线样本缺失: gov.json
-[5/6] 新华网: FAIL 离线样本缺失: news.html
-[6/6] 国聘: FAIL 仅 SPA 壳（1203 字节），公开 JSON API 需鉴权（403），按规格放弃
-[汇总] 抓取源: 0/6 成功；合并前 0 条；窗口内去重后 0 条
+$ node fetch.mjs --offline --samples /tmp/tmp.jaFjJP2TqM --out /tmp/should-not-exist-v3.json
+[1/7] 实习僧: FAIL 离线样本缺失: shixiseng.html
+[2/7] 国家大学生就业服务平台: FAIL 离线样本缺失: ncss_uptodatejobs.json
+[3/7] 北京市人社局: FAIL 离线样本缺失: rsj.html
+[4/7] 中国政府网: FAIL 离线样本缺失: gov.json
+[5/7] 新华网教育: FAIL 离线样本缺失: xinhua_edu.html
+[6/7] 教育部: FAIL 离线样本缺失: moe.html
+[7/7] 国聘: FAIL 离线样本缺失: iguopin.html
+[汇总] 抓取源: 0/7 成功；合并前 0 条；窗口内去重/筛选后 0 条
 [fetch] 全部数据源失败或过滤后 0 条，保留旧 data.json，不写入任何文件。
 exit=1
-$ ls /tmp/should-not-exist.json
-ls: cannot access '/tmp/should-not-exist.json': No such file or directory
+未生成 /tmp/should-not-exist-v3.json
 ```
 
-## 3. `node selftest.mjs` 真实输出（25/25 通过）
+## 3. `node selftest.mjs` 真实输出（27/27 通过）
 
 ```text
 PASS a1 data.json updatedAt 可解析
 PASS a2 每条字段齐全且类型合法
 PASS a3 id 唯一
 PASS a4 url 唯一
-PASS a5 规范化标题唯一
+      同名不同公司保留：3 组
+PASS a5 同标题+同公司唯一（同名不同公司保留）
 PASS a6 日期在 14 天内
 PASS a7 单文件 < 2MB
 PASS a8 meta.sources 结构
 PASS a9 至少 3 个成功源
-      条数：intern=25 job=23 news=66 合计=114
+      条数：intern=68 job=18 news=16 合计=102
 PASS a10 至少 10 条
 PASS a11 三类各 ≥1
+      新闻零分=0（新闻共 16 条）
+PASS a12 新闻严选零分=0
+      教育占比：intern=0/68 (0.0%)，job=5/18 (27.8%)
+PASS a13 教育类岗位占比 ≤30%（实习/正式分别）
 PASS b0 index.html 逻辑可加载
 PASS b1 三类开关全关 → 0 条
 PASS b2 关闭实习 → 无 intern
@@ -139,67 +171,20 @@ PASS e3 双图标 PNG 魔数
 PASS f workflow 关键项
 PASS g fetch.mjs --offline 产出 ≥3 成功源
 
-SELFTEST: 25/25 passed
+SELFTEST: 27/27 passed
 ```
 
-## 4. 前端逻辑 Node 自测（`dev/frontend-test.mjs`，63/63 通过）
+## 4. 前端与 DOM 自测
 
-覆盖三开关、搜索（标题/来源、大小写）、收藏过滤、已读、localStorage 键名、日期格式化、稳定排序，外加对真实 `data.json` 的烟雾断言（d1–d11）：
-
-```text
-PASS b1 intern off → 0 intern
-PASS b2 only intern → 2
-PASS b3 search 北京 matches titles (2)
-PASS b4 search by source works
-PASS b5 search case-insensitive
-PASS b6 favorites filter works
-PASS b7 toggle + search combine
-PASS b8 no match → empty array
-PASS b9 toggleCategory flips intern
-PASS b10 toggleCategory defaults others to on
-PASS b11 toggleCategory ignores unknown key
-PASS b12 toggleFav add then remove
-PASS b13 toggleFav does not mutate input
-PASS b14 markRead adds id
-PASS b15 markRead idempotent (single entry)
-PASS b16 markRead caps at 5000
-PASS b17 storageKeys names
-PASS b18 fmtDate YYYY-MM-DD HH:mm
-PASS b19 fmtDate empty → empty
-PASS b20 scoreSort desc + stable
-PASS d1 data.json parses
-PASS d2 data.json has items
-PASS d3 filterItems(all on) renders all items
-PASS d4 all three types present
-PASS d5 intern off on real data → 0 intern
-PASS d6 search 北京 on real data
-PASS d7 ids unique
-PASS d8 favorites on real data
-PASS d9 markRead on real id
-PASS d10 scoreSort returns same length / same set
-PASS d11 updatedAt formatted
-FRONTEND-TEST: 63/63 passed
-```
-
-DOM 烟雾测试（`node dev/dom-smoke.mjs`，固定夹具）确认开关/搜索/收藏/已读/离线缓存回退行为：
-
-```text
-ok-mode rows: 3 | updated: 2026-12-22 17:05 | counts: 1 1 1 | sources rows: 5
-row meta: 实习 实习僧  ·  2026-12-21 || 正式 rsj  ·  2026-12-20 约 || 新闻 gov  ·  2026-12-19
-intern off → rows: 2 aria-checked: false
-search 北京 → rows: 1 empty: "" hidden: true
-no match → rows: 0 empty: "没有匹配的条目" hidden: false
-all off → rows: 0 empty: "已隐藏全部类别"
-star pressed: true ★
-favOnly → rows: 1
-after open → row is-read: true
-fail, no cache → error hidden: false banner hidden: true | msg: 无法获取最新数据（network down）。请
-fail, cache hit → rows: 2 banner hidden: false | banner: 离线缓存 · 数据日期 2026-12-21
-```
+- `node dev/frontend-test.mjs`：**63/63 passed**（含真实 data.json 烟雾断言 d1–d11：三类齐全、开关过滤、搜索北京、id 唯一、收藏/已读、排序、updatedAt 格式化）。
+- `node dev/dom-smoke.mjs`：开关/搜索/收藏/已读/离线缓存回退行为全部符合预期（固定夹具，`ok-mode rows: 3 | counts: 1 1 1 | sources rows: 5`）。
 
 ## 5. 说明与限制
 
-- 本地网络与 GitHub Actions 出口不同：本次本地 5 个可用源全部 200 并有数据；Actions 上若某源网络失败，fetch.mjs 会跳过该源并写入 `meta.sources`（ok:false + error），其余源照常产出；若全部失败则退出码 1 且不覆盖旧 `data.json`（workflow 的提交步骤随之跳过）。
-- 国聘仅有 SPA 壳，公开 `/api/jobs/v3/list` 探测返回 403（账号/权限），按规格放弃、不硬爬。
-- 实习僧与 ncss 接口不返回发布日期，按规格使用抓取日期并标 `dateApprox:true`；其余来源日期取自 URL/页面（人社局 `tYYYYMMDD_*.html`、新华网 `/YYYYMMDD/`、中国政府网 `DOCRELPUBTIME`）。
-- 单文件 2MB 上限：超出时按分数从低到高批量截断 `news`，岗位/实习不截断（本次 39.3KB，未触发）。
+- 本地网络与 GitHub Actions 出口不同：本地 6 个可用源均成功；Actions 上若某源网络失败，fetch.mjs 会跳过该源并写入 `meta.sources`（ok:false + error），其余源照常产出；若全部失败则退出码 1 且不覆盖旧 `data.json`。
+- 中国政府网 `ZUIXINZHENGCE.json` 本地实测更新停在 2026-12-15（14 天窗口内仅 2 条且零关键词命中），因此同源补充 `/zhengce/` 频道页服务端渲染列表；两处均按 1-3 页/源限速抓取，不绕过任何登录或反爬。
+- 新华网教育使用 `https://education.news.cn/`（`www.news.cn/edu/` 的 index.html 为陈旧缓存页，链接停在 2025 年）。
+- 教育部本地本轮重试后成功（29.5s）；超时仍保留容错，不会阻断其余源出数。
+- 国聘仅有 SPA 壳，公开 `/api/jobs/v3/list` 返回 403（需鉴权），按规格放弃、不硬爬。
+- 实习僧与 ncss 列表不返回发布日期，使用抓取日期并标 `dateApprox:true`；其余来源日期取自 URL/页面/JSON。
+- 单文件 2MB 上限：超出时按分数从低到高批量截断 `news`，岗位/实习不截断（本次 40.0KB，未触发）。

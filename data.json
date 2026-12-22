@@ -1,36 +1,42 @@
 {
- "updatedAt": "2026-12-22T10:24:12.831Z",
+ "updatedAt": "2026-12-22T11:10:07.008Z",
  "meta": {
   "sources": [
    {
     "name": "实习僧",
-    "url": "https://www.shixiseng.com/",
+    "url": "https://www.shixiseng.com/interns?keyword=人力资源",
     "ok": true,
-    "count": 15
+    "count": 58
    },
    {
     "name": "国家大学生就业服务平台",
     "url": "https://www.ncss.cn/",
     "ok": true,
-    "count": 20
+    "count": 18
    },
    {
     "name": "北京市人社局",
     "url": "https://rsj.beijing.gov.cn/",
     "ok": true,
-    "count": 13
+    "count": 10
    },
    {
     "name": "中国政府网",
-    "url": "https://www.gov.cn/zhengce/zuixin/",
+    "url": "https://www.gov.cn/zhengce/zuixin/ZUIXINZHENGCE.json",
     "ok": true,
     "count": 2
    },
    {
-    "name": "新华网",
-    "url": "http://www.news.cn/politics/",
+    "name": "新华网教育",
+    "url": "https://education.news.cn/",
     "ok": true,
-    "count": 64
+    "count": 5
+   },
+   {
+    "name": "教育部",
+    "url": "http://www.moe.gov.cn/jyb_xwfb/",
+    "ok": true,
+    "count": 9
    },
    {
     "name": "国聘",
@@ -41,14 +47,26 @@
    }
   ],
   "counts": {
-   "intern": 25,
-   "job": 23,
-   "news": 66
+   "intern": 68,
+   "job": 18,
+   "news": 16
   },
-  "total": 114,
+  "total": 102,
   "windowDays": 14
  },
  "items": [
+  {
+   "id": "f8978ae557a9beb8",
+   "type": "intern",
+   "title": "人力资源实习生-员工关系方向 HR Intern（Operation）",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "罗德传播集团 · 上海 · 120/天 · 留学生实习、4A、接受大一大二、五百强、美资外企、实习三个月、地铁周边",
+   "url": "https://www.shixiseng.com/intern/inn_sfrtrpcm1fah",
+   "company": "罗德传播集团",
+   "dateApprox": true,
+   "score": 85
+  },
   {
    "id": "a33c7e62ec2b4328",
    "type": "job",
@@ -57,7 +75,43 @@
    "date": "2026-12-17",
    "summary": "事业单位公开招聘公告",
    "url": "https://rsj.beijing.gov.cn/xxgk/gkzp/202612/t20261217_4997882.html",
-   "score": 39
+   "score": 64
+  },
+  {
+   "id": "67687fd0a378bb41",
+   "type": "intern",
+   "title": "人力资源薪酬社保服务实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "ADP · 无锡 · 120-150/天 · 实习津贴、不打卡、接受大一大二、零基础实习、不加班",
+   "url": "https://www.shixiseng.com/intern/inn_cjgjfx1tubbp",
+   "company": "ADP",
+   "dateApprox": true,
+   "score": 61
+  },
+  {
+   "id": "73243f66e82ffed5",
+   "type": "intern",
+   "title": "人力资源实习生 HR Intern",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "海拉 · 上海 · 150-180/天 · 实习津贴、免费班车、周末双休",
+   "url": "https://www.shixiseng.com/intern/inn_n1vfvnxalech",
+   "company": "海拉",
+   "dateApprox": true,
+   "score": 61
+  },
+  {
+   "id": "9220dacf595795a0",
+   "type": "intern",
+   "title": "HR实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "大湾区中心 · 广州 · 120-150/天 · 可转正实习、招聘、企业文化、培训",
+   "url": "https://www.shixiseng.com/intern/inn_6uq0ywafzhp3",
+   "company": "大湾区中心",
+   "dateApprox": true,
+   "score": 61
   },
   {
    "id": "21904157f216ff04",
@@ -67,7 +121,7 @@
    "date": "2026-12-22",
    "summary": "事业单位公开招聘公告",
    "url": "https://rsj.beijing.gov.cn/xxgk/gkzp/202612/t20261222_5010316.html",
-   "score": 33
+   "score": 58
   },
   {
    "id": "b33c3a692558f8f6",
@@ -77,7 +131,7 @@
    "date": "2026-12-22",
    "summary": "事业单位公开招聘公告",
    "url": "https://rsj.beijing.gov.cn/xxgk/gkzp/202612/t20261222_5010284.html",
-   "score": 33
+   "score": 58
   },
   {
    "id": "4d43cf3dc07173b6",
@@ -87,7 +141,7 @@
    "date": "2026-12-22",
    "summary": "事业单位公开招聘公告",
    "url": "https://rsj.beijing.gov.cn/xxgk/gkzp/202612/t20261222_5010226.html",
-   "score": 33
+   "score": 58
   },
   {
    "id": "580b4d639807be34",
@@ -97,7 +151,7 @@
    "date": "2026-12-22",
    "summary": "事业单位公开招聘公告",
    "url": "https://rsj.beijing.gov.cn/xxgk/gkzp/202612/t20261222_5010177.html",
-   "score": 33
+   "score": 58
   },
   {
    "id": "13759e0d960ced4b",
@@ -107,7 +161,7 @@
    "date": "2026-12-18",
    "summary": "事业单位公开招聘公告",
    "url": "https://rsj.beijing.gov.cn/xxgk/gkzp/202612/t20261218_5000312.html",
-   "score": 33
+   "score": 58
   },
   {
    "id": "0c7dc86f359c96f0",
@@ -117,7 +171,7 @@
    "date": "2026-12-18",
    "summary": "事业单位公开招聘公告",
    "url": "https://rsj.beijing.gov.cn/xxgk/gkzp/202612/t20261218_5000286.html",
-   "score": 33
+   "score": 58
   },
   {
    "id": "cd1a94912c44ed50",
@@ -127,7 +181,7 @@
    "date": "2026-12-16",
    "summary": "事业单位公开招聘公告",
    "url": "https://rsj.beijing.gov.cn/xxgk/gkzp/202612/t20261216_4995475.html",
-   "score": 33
+   "score": 58
   },
   {
    "id": "eb45f11bffb57fc0",
@@ -137,124 +191,79 @@
    "date": "2026-12-14",
    "summary": "事业单位公开招聘公告",
    "url": "https://rsj.beijing.gov.cn/xxgk/gkzp/202612/t20261214_4990846.html",
-   "score": 33
+   "score": 58
   },
   {
-   "id": "06bc205a925a45df",
-   "type": "job",
-   "title": "首都医科大学附属北京中医医院面向2027年度应届毕业生（含社会人员）公开招聘公告",
-   "source": "北京市人社局",
-   "date": "2026-12-14",
-   "summary": "事业单位公开招聘公告",
-   "url": "https://rsj.beijing.gov.cn/xxgk/gkzp/202612/t20261214_4989950.html",
-   "score": 33
-  },
-  {
-   "id": "d5e77dbc76644f0b",
+   "id": "dbd1ecef228b6de6",
    "type": "intern",
-   "title": "广告策略产品实习生（CPL新产品）-【商业化】（北京）",
+   "title": "人力资源实习生（员工关系方向）",
    "source": "实习僧",
    "date": "2026-12-22",
-   "summary": "快手 · 北京 · 181-272/天 · 5天/周 / 3个月 · 发展空间大、免费健身房、房补餐补",
-   "url": "https://www.shixiseng.com/intern/inn_vrnnymwrw23x",
-   "score": 29,
-   "dateApprox": true
+   "summary": "希捷科技 · 无锡 · 250/天 · 周末双休、免费班车、免费食堂",
+   "url": "https://www.shixiseng.com/intern/inn_tvquvauu8tvb",
+   "company": "希捷科技",
+   "dateApprox": true,
+   "score": 57
   },
   {
-   "id": "109ba6585a96d215",
-   "type": "job",
-   "title": "北京市人力资源和社会保障局关于2026年公开遴选公务员拟遴选人...",
-   "source": "北京市人社局",
-   "date": "2026-12-18",
-   "summary": "公示公告",
-   "url": "https://rsj.beijing.gov.cn/xxgk/tzgg/202612/t20261218_5001420.html",
-   "score": 29
-  },
-  {
-   "id": "f0592b279dcd395c",
-   "type": "job",
-   "title": "首都医科大学脑重大疾病研究中心（北京脑重大疾病研究院）2026年度公开招聘公告（...",
-   "source": "北京市人社局",
-   "date": "2026-12-11",
-   "summary": "事业单位公开招聘公告",
-   "url": "https://rsj.beijing.gov.cn/xxgk/gkzp/202612/t20261211_4984130.html",
-   "score": 27
-  },
-  {
-   "id": "61e89b5b8d807aa7",
-   "type": "job",
-   "title": "首都儿科研究所、首都医科大学附属首都儿童医学中心面向2027年应届毕业生公开招聘公告",
-   "source": "北京市人社局",
-   "date": "2026-12-21",
-   "summary": "事业单位公开招聘公告",
-   "url": "https://rsj.beijing.gov.cn/xxgk/gkzp/202612/t20261221_5007366.html",
-   "score": 21
-  },
-  {
-   "id": "c7e7603ffc923e2a",
+   "id": "266f796a56d21e66",
    "type": "intern",
-   "title": "客服实习生（无销售性质）",
-   "source": "国家大学生就业服务平台",
-   "date": "2026-12-22",
-   "summary": "北京核桃星球教育科技有限公司 · 四川 · 专科及以上 · 民营企业",
-   "url": "https://www.ncss.cn/student/jobs/Bzf4U8kX45PhszHsHGAFri/detail.html",
-   "score": 20,
-   "dateApprox": true
-  },
-  {
-   "id": "759b68af9b8aafa2",
-   "type": "intern",
-   "title": "需求分析实习生岗位",
+   "title": "HR实习生",
    "source": "实习僧",
    "date": "2026-12-22",
-   "summary": "埃森哲 · 上海 · 100-150/天 · 3天/周 / 3个月 · 可转正实习",
-   "url": "https://www.shixiseng.com/intern/inn_jdvhluwzuxhv",
-   "score": 18,
-   "dateApprox": true
+   "summary": "直观复星 · 上海 · 200/天 · 医疗机器人、达芬奇机器人、Ion机器人、招聘模块、人力资源、带教机制、不打卡",
+   "url": "https://www.shixiseng.com/intern/inn_vydatdwo1k59",
+   "company": "直观复星",
+   "dateApprox": true,
+   "score": 57
   },
   {
-   "id": "1ac5897255b6a0c4",
-   "type": "job",
-   "title": "基础教育招聘丨2026年辽阳市教育系统公开招聘",
-   "source": "国家大学生就业服务平台",
-   "date": "2026-12-22",
-   "summary": "辽阳市教育局 · 辽宁省沈阳市 · 硕士及以上 · 机关/事业单位/非营利机构",
-   "url": "https://www.ncss.cn/student/jobs/GWeS6uw9GiMnMoLHPTsoqw/detail.html",
-   "score": 18,
-   "dateApprox": true
-  },
-  {
-   "id": "3e012214b0107920",
+   "id": "9f0039aab7e2cc79",
    "type": "intern",
-   "title": "策略产品实习生(J106845)",
+   "title": "KPMG员工关系方向人力资源实习生（深圳）",
    "source": "实习僧",
    "date": "2026-12-22",
-   "summary": "百度 · 北京 · 150-300/天 · 5天/周 / 6个月 · 提供餐补",
-   "url": "https://www.shixiseng.com/intern/inn_6gdwtna1hoh4",
-   "score": 17,
-   "dateApprox": true
+   "summary": "毕马威中国 · 深圳 · 150/天 · 四大、双休",
+   "url": "https://www.shixiseng.com/intern/inn_dppqmzmukibr",
+   "company": "毕马威中国",
+   "dateApprox": true,
+   "score": 57
   },
   {
-   "id": "02e199162cc920cd",
+   "id": "51d941907d4870e4",
    "type": "intern",
-   "title": "品牌市场部 - 内容营销实习生",
+   "title": "人力资源实习生-北京",
    "source": "实习僧",
    "date": "2026-12-22",
-   "summary": "天弘基金 · 北京 · 150/天 · 5天/周 / 3个月 · 不加班、周末双休、一对一导师、···",
-   "url": "https://www.shixiseng.com/intern/inn_qzqo6whgobnq",
-   "score": 17,
-   "dateApprox": true
+   "summary": "TESLA-特斯拉 · 北京 · 180-200/天 · 团队氛围好、实习",
+   "url": "https://www.shixiseng.com/intern/inn_q1kq3jmd5jhp",
+   "company": "TESLA-特斯拉",
+   "dateApprox": true,
+   "score": 52
   },
   {
-   "id": "a4ac348b876c42e7",
-   "type": "job",
-   "title": "中央纪委国家监委机关直属单位2027年度公开招聘工作人员公告",
-   "source": "国家大学生就业服务平台",
+   "id": "3865d5895c53bc9d",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
    "date": "2026-12-22",
-   "summary": "中央纪委国家监委组织部 · 北京市市辖区 · 本科及以上 · 机关/事业单位/非营利机构",
-   "url": "https://www.ncss.cn/student/jobs/GFZLhC5aMdjn2KbSEUJjTX/detail.html",
-   "score": 17,
-   "dateApprox": true
+   "summary": "聚一体育 · 青岛 · 100-180/天 · 可转正实习、地铁周边、弹性工作、生日福利、绩效奖金",
+   "url": "https://www.shixiseng.com/intern/inn_klgejrkdoxq2",
+   "company": "聚一体育",
+   "dateApprox": true,
+   "score": 49
+  },
+  {
+   "id": "6a820f24f628dd05",
+   "type": "intern",
+   "title": "HR实习生-【HR for HR】（北京）",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "快手 · 北京 · 136-181/天 · 发展空间大",
+   "url": "https://www.shixiseng.com/intern/inn_kgvxibhe8vke",
+   "company": "快手",
+   "dateApprox": true,
+   "score": 48
   },
   {
    "id": "f1d33e9479293535",
@@ -264,161 +273,617 @@
    "date": "2026-12-22",
    "summary": "应急管理部人事司 · 北京市西城区 · 硕士及以上 · 机关/事业单位/非营利机构",
    "url": "https://www.ncss.cn/student/jobs/EH7d4LwG5rM2e41q1DDGzt/detail.html",
-   "score": 17,
-   "dateApprox": true
+   "company": "应急管理部人事司",
+   "dateApprox": true,
+   "score": 46
   },
   {
-   "id": "8cd1cb7d0a9bf2cd",
+   "id": "2bdbf49b36ccfd25",
    "type": "intern",
-   "title": "视频审核实习生(A102882)",
+   "title": "HR实习生",
    "source": "实习僧",
    "date": "2026-12-22",
-   "summary": "爱奇艺 · 重庆 · 80-100/天 · 5天/周 / 3个月 · 实习证明",
-   "url": "https://www.shixiseng.com/intern/inn_iq2sfdc5j9ga",
-   "score": 16,
-   "dateApprox": true
+   "summary": "微幕光影 · 杭州 · 120-180/天 · 带教、周末双休、绩效奖金",
+   "url": "https://www.shixiseng.com/intern/inn_qgqwlsimr8rr",
+   "company": "微幕光影",
+   "dateApprox": true,
+   "score": 45
   },
   {
-   "id": "bf1a29d42f32282b",
+   "id": "439d08c52c1c12db",
    "type": "intern",
-   "title": "电商运营日常实习生(J10031)",
+   "title": "人力资源实习生",
    "source": "实习僧",
    "date": "2026-12-22",
-   "summary": "长城基金 · 深圳 · 80-120/天 · 3天/周 / 3个月 · 实习补贴、导师带教、餐补、···",
-   "url": "https://www.shixiseng.com/intern/inn_n8dpgwmsfdjx",
-   "score": 16,
-   "dateApprox": true
+   "summary": "新希望六和 · 成都 · 100-180/天 · 有绩效",
+   "url": "https://www.shixiseng.com/intern/inn_2e2ortvbnecf",
+   "company": "新希望六和",
+   "dateApprox": true,
+   "score": 45
   },
   {
-   "id": "e0cd703531d5e4fd",
+   "id": "4536b84ab80c0ba3",
    "type": "intern",
-   "title": "创意设计实习生",
+   "title": "HR实习生",
    "source": "实习僧",
    "date": "2026-12-22",
-   "summary": "网易 · 广州 · 150-250/天 · 5天/周 / 3个月 · 一对一导师、周末双休、实习津贴、···",
-   "url": "https://www.shixiseng.com/intern/inn_egyeylwumhyp",
-   "score": 16,
-   "dateApprox": true
+   "summary": "老虎国际 · 北京 · 200-250/天 · 周末双休、零基础实习",
+   "url": "https://www.shixiseng.com/intern/inn_6juatld6ppk1",
+   "company": "老虎国际",
+   "dateApprox": true,
+   "score": 42
   },
   {
-   "id": "fae19db99f5b8f1f",
+   "id": "0c641cdcbdeed8f5",
    "type": "intern",
-   "title": "地产数据管理实习生-深圳",
+   "title": "HR实习生",
    "source": "实习僧",
    "date": "2026-12-22",
-   "summary": "DHL · 深圳 · 150/天 · 5天/周 / 6个月 · 不加班、零基础实习、地铁周边",
-   "url": "https://www.shixiseng.com/intern/inn_jc8zsx3oxsuu",
-   "score": 16,
-   "dateApprox": true
+   "summary": "益普索 · 北京 · 120/天 · 实习津贴、一对一导师",
+   "url": "https://www.shixiseng.com/intern/inn_igv4tyxynxlo",
+   "company": "益普索",
+   "dateApprox": true,
+   "score": 42
   },
   {
-   "id": "94c8ccfca01db6c0",
+   "id": "29ed80db83820d36",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "Online创客 · 北京 · 80-120/天 · 远程实习",
+   "url": "https://www.shixiseng.com/intern/inn_aa877g9gsklp",
+   "company": "Online创客",
+   "dateApprox": true,
+   "score": 42
+  },
+  {
+   "id": "855ea75595f6b526",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "贝塔斯曼 · 北京 · 150-200/天 · 周末双休、地铁周边、实习津贴",
+   "url": "https://www.shixiseng.com/intern/inn_z4kby3jg5iaq",
+   "company": "贝塔斯曼",
+   "dateApprox": true,
+   "score": 42
+  },
+  {
+   "id": "3cd0f9c0698f9aec",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "同道猎聘集团 · 北京 · 120-150/天 · 可转正实习",
+   "url": "https://www.shixiseng.com/intern/inn_jf01a1xykddw",
+   "company": "同道猎聘集团",
+   "dateApprox": true,
+   "score": 42
+  },
+  {
+   "id": "109ba6585a96d215",
+   "type": "job",
+   "title": "北京市人力资源和社会保障局关于2026年公开遴选公务员拟遴选人...",
+   "source": "北京市人社局",
+   "date": "2026-12-18",
+   "summary": "公示公告",
+   "url": "https://rsj.beijing.gov.cn/xxgk/tzgg/202612/t20261218_5001420.html",
+   "score": 41
+  },
+  {
+   "id": "84db27b8757361e2",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "offer先生 · 北京 · 100-120/天 · 一对一导师、不加班",
+   "url": "https://www.shixiseng.com/intern/inn_uqrkra7mvoua",
+   "company": "offer先生",
+   "dateApprox": true,
+   "score": 38
+  },
+  {
+   "id": "db70e897ee3811b3",
+   "type": "intern",
+   "title": "HR实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "亿滋 · 北京 · 薪资面议 · 周末双休",
+   "url": "https://www.shixiseng.com/intern/inn_flhunjsasfy2",
+   "company": "亿滋",
+   "dateApprox": true,
+   "score": 38
+  },
+  {
+   "id": "d332b529092a23cb",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "百度 · 北京 · 100-150/天 · 周末双休、餐补",
+   "url": "https://www.shixiseng.com/intern/inn_ttrar4bbohxh",
+   "company": "百度",
+   "dateApprox": true,
+   "score": 38
+  },
+  {
+   "id": "09b84686da3c9500",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "巨星永磁材料 · 绵阳 · 120-150/天 · 可转正实习、零基础实习、实习证明、提供食宿",
+   "url": "https://www.shixiseng.com/intern/inn_pgog6esevkth",
+   "company": "巨星永磁材料",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "5a8ba87f610672b4",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "佰思特集团 · 保定 · 80-100/天 · 实习津贴、零基础实习",
+   "url": "https://www.shixiseng.com/intern/inn_ecq8e4zddlwp",
+   "company": "佰思特集团",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "f1aa27929abc4984",
+   "type": "intern",
+   "title": "人力资源实习生（ssc）",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "非夕机器人 · 上海 · 200-300/天 · 可转正实习、周末双休、免费班车、节日福利",
+   "url": "https://www.shixiseng.com/intern/inn_re6q9s7mmvgw",
+   "company": "非夕机器人",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "dded5ec241d47ce1",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "民生证券 · 上海 · 100/天 · 餐补、实习津贴、周末双休、不加班",
+   "url": "https://www.shixiseng.com/intern/inn_2p3x9f5bgobb",
+   "company": "民生证券",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "730bd537e474ddca",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "天津长护养老服务有限公司 · 天津 · 100-150/天 · 可转正实习、零基础实习、全勤奖、不加班、实习证明",
+   "url": "https://www.shixiseng.com/intern/inn_eetsisnxdaf3",
+   "company": "天津长护养老服务有限公司",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "5b64e6a96b930760",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "碧桂园 · 惠州 · 150-200/天 · 暑期实习、接受大一大二、零基础实习、房补、实习津贴",
+   "url": "https://www.shixiseng.com/intern/inn_zzncmmg5fcvz",
+   "company": "碧桂园",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "5af35031f5857f72",
+   "type": "intern",
+   "title": "Human Resources Intern 人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "MHD 酩悦轩尼诗 · 上海 · 150/天 · 留学生实习、周末双休、LVMH集团、奢侈品洋酒行业",
+   "url": "https://www.shixiseng.com/intern/inn_navxv7pnkp5x",
+   "company": "MHD 酩悦轩尼诗",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "5abec8a7c941290f",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "外企德科信息科技 · 苏州 · 120-150/天 · 零基础实习",
+   "url": "https://www.shixiseng.com/intern/inn_xumwpva0qatf",
+   "company": "外企德科信息科技",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "eccd2dcb80bd634e",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "铁姆肯成都工厂 · 成都 · 120/天 · 周末双休、实习证明、包午餐、接受大三",
+   "url": "https://www.shixiseng.com/intern/inn_ecopwayvdkpp",
+   "company": "铁姆肯成都工厂",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "329a25f692cbcdfc",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "武汉楚兴 · 武汉 · 150-250/天 · 免费公寓、免费咖啡、零基础实习",
+   "url": "https://www.shixiseng.com/intern/inn_a0rhzxpdn03e",
+   "company": "武汉楚兴",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "b27e33b5feceb4c0",
+   "type": "intern",
+   "title": "HR实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "Halma · 成都 · 150/天 · 地铁周边、零基础实习",
+   "url": "https://www.shixiseng.com/intern/inn_tsre22me8nna",
+   "company": "Halma",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "0d652c1251fbe7ba",
+   "type": "intern",
+   "title": "HR实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "亚萨合莱 (ASSA ABLOY) · 上海 · 180-250/天 · 周末双休、地铁周边、实习津贴、不打卡",
+   "url": "https://www.shixiseng.com/intern/inn_dmzhleraoxnm",
+   "company": "亚萨合莱 (ASSA ABLOY)",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "fbfcea8e39935785",
+   "type": "intern",
+   "title": "HR实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "法雷奥 · 上海 · 150-200/天 · 周末双休、不加班、实习津贴、地铁周边",
+   "url": "https://www.shixiseng.com/intern/inn_yrfqlgpmile5",
+   "company": "法雷奥",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "3a51417fe54bc0af",
+   "type": "intern",
+   "title": "HR实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "菲特中国 · 南京 · 100-150/天 · 实习津贴、全资德企、双语环境、免费午餐、朝九晚五、不加班、周末双休",
+   "url": "https://www.shixiseng.com/intern/inn_wbru38huj205",
+   "company": "菲特中国",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "232f8c5f01b5911f",
+   "type": "intern",
+   "title": "HR实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "芯原 · 成都 · 150-180/天 · 周末双休、不打卡、可转正实习、节日福利",
+   "url": "https://www.shixiseng.com/intern/inn_l5axbafljdtq",
+   "company": "芯原",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "4aba8e28531c7f19",
+   "type": "intern",
+   "title": "HR实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "KornFerry 光辉国际 · 上海 · 120-150/天 · 可转正实习、周末双休、留学生实习、不加班",
+   "url": "https://www.shixiseng.com/intern/inn_sphkhev7wyya",
+   "company": "KornFerry 光辉国际",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "76435be614f39bd7",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "观察合创 · 成都 · 50/天 · 弹性工作、地铁周边、实习津贴",
+   "url": "https://www.shixiseng.com/intern/inn_72gdubxscibb",
+   "company": "观察合创",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "e1bb1ae4a307c6f1",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "万集苏州 · 苏州 · 150-200/天 · 可转正实习、寒假实习、零基础实习、地铁周边、周末双休",
+   "url": "https://www.shixiseng.com/intern/inn_co5rote75wca",
+   "company": "万集苏州",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "14330a74eab66a94",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "新绿色药业 · 成都 · 100-150/天 · 零基础实习、实习津贴",
+   "url": "https://www.shixiseng.com/intern/inn_sylxlcn5nfdb",
+   "company": "新绿色药业",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "0b60cfc0d34347c0",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "泰康之家·吴园 · 苏州 · 120-150/天 · 可转正实习、零基础实习、不加班、实习津贴",
+   "url": "https://www.shixiseng.com/intern/inn_rrpiyq6jpcdh",
+   "company": "泰康之家·吴园",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "2f40ec2ea9fa744b",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "福富信息 · 福州 · 80-100/天 · 零基础实习",
+   "url": "https://www.shixiseng.com/intern/inn_k5jtv6pzn41d",
+   "company": "福富信息",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "1745a891d264b7b2",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "丽人丽妆 · 上海 · 150-200/天 · 可转正实习、接受大一大二、零基础实习",
+   "url": "https://www.shixiseng.com/intern/inn_ommoknbogpim",
+   "company": "丽人丽妆",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "dbf2d2f48a783656",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "腾讯 · 成都 · 200-250/天 · 可转正实习、接受大一大二、周末双休",
+   "url": "https://www.shixiseng.com/intern/inn_gxljirvrjfn1",
+   "company": "腾讯",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "480c05ac3ca1f341",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "和嘉创新 · 厦门 · 100/天 · 周末双休、一对一导师、不加班、远程实习",
+   "url": "https://www.shixiseng.com/intern/inn_h7uayjdj1gmi",
+   "company": "和嘉创新",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "413c59d439afe1e4",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "前程无忧 · 青岛 · 120-150/天 · 零基础实习、节日福利、可转正实习、一对一导师、不打卡",
+   "url": "https://www.shixiseng.com/intern/inn_mme3ghawdsz8",
+   "company": "前程无忧",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "8fa0c0a905373e8e",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "金开瑞生物 · 武汉 · 150-200/天 · 可转正实习、餐补、节日福利",
+   "url": "https://www.shixiseng.com/intern/inn_hex68xvrmnqi",
+   "company": "金开瑞生物",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "427ff5d683a8c5c2",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "富士胶片商业创新 · 广州 · 120-150/天 · 零基础实习、寒假实习、留学生实习",
+   "url": "https://www.shixiseng.com/intern/inn_5enxlxq57kog",
+   "company": "富士胶片商业创新",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "4e1cbb58551a846a",
+   "type": "intern",
+   "title": "人力资源",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "泰康之家北京分公司 · 北京 · 120-200/天 · 接受大一大二、周末双休、餐补、实习津贴",
+   "url": "https://www.shixiseng.com/intern/inn_gtjpmxq6b3sa",
+   "company": "泰康之家北京分公司",
+   "dateApprox": true,
+   "score": 34
+  },
+  {
+   "id": "a4ac348b876c42e7",
+   "type": "job",
+   "title": "中央纪委国家监委机关直属单位2027年度公开招聘工作人员公告",
+   "source": "国家大学生就业服务平台",
+   "date": "2026-12-22",
+   "summary": "中央纪委国家监委组织部 · 北京市市辖区 · 本科及以上 · 机关/事业单位/非营利机构",
+   "url": "https://www.ncss.cn/student/jobs/GFZLhC5aMdjn2KbSEUJjTX/detail.html",
+   "company": "中央纪委国家监委组织部",
+   "dateApprox": true,
+   "score": 34
+  },
+  {
+   "id": "4a042cb16bde9117",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "腾讯集团子公司-云雀 · 天津 · 150-200/天 · 周末双休",
+   "url": "https://www.shixiseng.com/intern/inn_fhmmfcvntzpk",
+   "company": "腾讯集团子公司-云雀",
+   "dateApprox": true,
+   "score": 33
+  },
+  {
+   "id": "c1bab7696f60c63d",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "科锐国际 · 上海 · 150/天 · 周末双休",
+   "url": "https://www.shixiseng.com/intern/inn_5unvejq6d46b",
+   "company": "科锐国际",
+   "dateApprox": true,
+   "score": 33
+  },
+  {
+   "id": "3ccc575d4ea3106a",
+   "type": "intern",
+   "title": "HR实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "埃维能 · 上海 · 150-180/天 · 不加班、免费班车、不打卡、节日福利、餐补",
+   "url": "https://www.shixiseng.com/intern/inn_xdlpv3ypgu8x",
+   "company": "埃维能",
+   "dateApprox": true,
+   "score": 33
+  },
+  {
+   "id": "5be75c391ed906eb",
+   "type": "intern",
+   "title": "HR实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "神州信息 · 西安 · 100-150/天 · 上市集团",
+   "url": "https://www.shixiseng.com/intern/inn_pulntj2gbttg",
+   "company": "神州信息",
+   "dateApprox": true,
+   "score": 33
+  },
+  {
+   "id": "2a2d6b91d64ec16c",
+   "type": "intern",
+   "title": "hr实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "道通智能航空 · 西安 · 200-250/天 · 不加班、下午茶",
+   "url": "https://www.shixiseng.com/intern/inn_4bi5kueeirgt",
+   "company": "道通智能航空",
+   "dateApprox": true,
+   "score": 33
+  },
+  {
+   "id": "d40ef2230323450f",
+   "type": "intern",
+   "title": "HR实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "KUKA · 苏州 · 150-180/天 · 免费班车、餐补、一对一导师",
+   "url": "https://www.shixiseng.com/intern/inn_mvjbqkgrda1x",
+   "company": "KUKA",
+   "dateApprox": true,
+   "score": 33
+  },
+  {
+   "id": "be6d0b8187dcfd12",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-22",
+   "summary": "小米 · 深圳 · 200/天 · 大平台",
+   "url": "https://www.shixiseng.com/intern/inn_izleduwe3yb8",
+   "company": "小米",
+   "dateApprox": true,
+   "score": 33
+  },
+  {
+   "id": "b7d1ad870c527bf3",
    "type": "news",
-   "title": "北京市第十六届人大城市建设环境保护委员会原委员贺江川受贿案一审宣判",
-   "source": "新华网",
-   "date": "2026-12-16",
-   "summary": "",
-   "url": "https://www.news.cn/legal/20261216/71188e95f48340f2a4f2bbaf50b80a63/c.html",
-   "score": 12
+   "title": "聚焦中央经济工作会议 | 宏观政策取向中首次单独强调“就业优先”",
+   "source": "中国政府网",
+   "date": "2026-12-12",
+   "summary": "日前举行的2026年中央经济工作会议提出“要强化就业优先政策”。这是中央经济工作会议首次在财政政策、货币政策后单独强调就业优先政策。",
+   "url": "https://www.gov.cn/zhengce/202612/content_7088533.htm",
+   "score": 33
   },
   {
-   "id": "967534ca8b561315",
+   "id": "ce352308260c7541",
    "type": "intern",
-   "title": "项目实习生-海外多资产交易组(J20038)",
+   "title": "人力资源",
    "source": "实习僧",
    "date": "2026-12-22",
-   "summary": "中金公司 · 香港 · 薪资面议 · 4天/周 / 3个月 · 固定收益",
-   "url": "https://www.shixiseng.com/intern/inn_fbmghjzdeit1",
-   "score": 11,
-   "dateApprox": true
+   "summary": "同道猎聘集团 · 杭州 · 100-120/天 · 周末双休、法定休息、接受小白、支持实习",
+   "url": "https://www.shixiseng.com/intern/inn_vyn45diflzfn",
+   "company": "同道猎聘集团",
+   "dateApprox": true,
+   "score": 29
   },
   {
-   "id": "b1ae3458fd94cc41",
+   "id": "4abc982e7a18d31e",
    "type": "intern",
-   "title": "【泰语】德勤咨询实习生",
+   "title": "HR助理/HR专员",
    "source": "实习僧",
    "date": "2026-12-22",
-   "summary": "德勤中国 · 上海 · 120-150/天 · 5天/周 / 6个月 · 不打卡、周末双休",
-   "url": "https://www.shixiseng.com/intern/inn_cwzkf0f3ydeh",
-   "score": 11,
-   "dateApprox": true
+   "summary": "EFC Link · 上海 · 180-200/天 · 可转正实习",
+   "url": "https://www.shixiseng.com/intern/inn_j1zzrcmlgoax",
+   "company": "EFC Link",
+   "dateApprox": true,
+   "score": 29
   },
   {
-   "id": "cf824b575645f63e",
+   "id": "cea82bf660484aae",
    "type": "intern",
-   "title": "日语语音数据与视频译制评测实习生",
+   "title": "HR&Admin",
    "source": "实习僧",
    "date": "2026-12-22",
-   "summary": "哔哩哔哩 · 上海 · 200-250/天 · 4天/周 / 4个月 · 上市公司",
-   "url": "https://www.shixiseng.com/intern/inn_qlbo90x5lx5x",
-   "score": 11,
-   "dateApprox": true
-  },
-  {
-   "id": "f099fd6d859f86f0",
-   "type": "intern",
-   "title": "视觉设计实习生（平面物料）",
-   "source": "实习僧",
-   "date": "2026-12-22",
-   "summary": "芒果TV · 长沙 · 薪资面议 · 5天/周 / 3个月 · 周末双休",
-   "url": "https://www.shixiseng.com/intern/inn_hnsouugqrrja",
-   "score": 11,
-   "dateApprox": true
-  },
-  {
-   "id": "e16a69a4e09927fc",
-   "type": "intern",
-   "title": "日常实习—策略运营实习生—网约车平台公司【MJ021092】",
-   "source": "实习僧",
-   "date": "2026-12-22",
-   "summary": "滴滴 · 上海 · 150-200/天 · 4天/周 / 6个月 · 晚餐补贴",
-   "url": "https://www.shixiseng.com/intern/inn_en1wdgkhdt5q",
-   "score": 11,
-   "dateApprox": true
-  },
-  {
-   "id": "81d604da85649293",
-   "type": "intern",
-   "title": "门店实习生（可转正）",
-   "source": "国家大学生就业服务平台",
-   "date": "2026-12-22",
-   "summary": "武汉朴朴网络科技有限公司 · 湖北 · 不限 · 民营企业",
-   "url": "https://www.ncss.cn/student/jobs/KsEZE4g8kB54gVRc9onsYi/detail.html",
-   "score": 11,
-   "dateApprox": true
-  },
-  {
-   "id": "0224f003f0a26413",
-   "type": "intern",
-   "title": "大龙街团工委基层团务实习",
-   "source": "国家大学生就业服务平台",
-   "date": "2026-12-22",
-   "summary": "中国共产主义青年团广州市番禺区大龙街工作委员会 · 广东 · 不限",
-   "url": "https://www.ncss.cn/student/jobs/2THxJCMUVjPP8zK7VbP13Q/detail.html",
-   "score": 11,
-   "dateApprox": true
-  },
-  {
-   "id": "dff2f6847f00ca05",
-   "type": "intern",
-   "title": "新媒体实习生",
-   "source": "国家大学生就业服务平台",
-   "date": "2026-12-22",
-   "summary": "高州镇根子镇人民政府 · 广东 · 专科及以上",
-   "url": "https://www.ncss.cn/student/jobs/3QcPRoQ84DwLhqA6MpYd9C/detail.html",
-   "score": 11,
-   "dateApprox": true
-  },
-  {
-   "id": "4ee5597ec5abe3ab",
-   "type": "intern",
-   "title": "广宁县人大机关信息中心寒假实习生",
-   "source": "国家大学生就业服务平台",
-   "date": "2026-12-22",
-   "summary": "广宁县人民代表大会常务委员会办公室 · 广东 · 本科及以上",
-   "url": "https://www.ncss.cn/student/jobs/6uzEazwkutQG7mMZZEk2Nu/detail.html",
-   "score": 11,
-   "dateApprox": true
+   "summary": "上海博科Leadin · 上海 · 150-200/天 · 地铁周边、下午茶、周末双休、young有态度、500强客户群体、转正房补交通补、高提成、提升空间大、大牛带教",
+   "url": "https://www.shixiseng.com/intern/inn_fwppbpafuei3",
+   "company": "上海博科Leadin",
+   "dateApprox": true,
+   "score": 25
   },
   {
    "id": "41878f6804481e39",
@@ -428,61 +893,219 @@
    "date": "2026-12-22",
    "summary": "江苏实干家生物科技有限公司 · 江苏省宿迁市 · 本科及以上 · 民营企业",
    "url": "https://www.ncss.cn/student/jobs/12KgciXSzRxoXhhpee8zje/detail.html",
-   "score": 10,
-   "dateApprox": true
+   "company": "江苏实干家生物科技有限公司",
+   "dateApprox": true,
+   "score": 24
   },
   {
-   "id": "afad955cefeef877",
-   "type": "job",
-   "title": "衢州学院2026年度高层次人才招聘公告",
+   "id": "91f36a9de7739e27",
+   "type": "news",
+   "title": "新华时评：宏观政策有为，治理效能向优",
+   "source": "中国政府网",
+   "date": "2026-12-16",
+   "summary": "日前召开的中央经济工作会议部署明年经济工作，明确“实施积极有为的宏观政策”，并对财政、货币、就业等政策作出系统部署。",
+   "url": "https://www.gov.cn/zhengce/202612/content_7089097.htm",
+   "score": 21
+  },
+  {
+   "id": "b6a9e0bec88ad81a",
+   "type": "news",
+   "title": "努力培养合格的社会主义建设者和接班人——习近平总书记对高校思想政治工作作出的重要指示激励教育战线广大干部砥砺奋进",
+   "source": "教育部",
+   "date": "2026-12-18",
+   "summary": "",
+   "url": "http://www.moe.gov.cn/jyb_xwfb/s5147/202612/t20261218_1462878.html",
+   "score": 20
+  },
+  {
+   "id": "062ef2ea3ba9ac40",
+   "type": "news",
+   "title": "全国大中小学劳动教育现场推进会召开",
+   "source": "新华网教育",
+   "date": "2026-12-22",
+   "summary": "",
+   "url": "https://education.news.cn/20261222/2c52ee7f264941269efdbe8c950d574c/c.html",
+   "score": 18
+  },
+  {
+   "id": "fe80c68c6f9140a7",
+   "type": "news",
+   "title": "深耕劳动沃土 培育时代新人——二〇一八年全国教育大会以来大中小学劳动教育发展综述",
+   "source": "教育部",
+   "date": "2026-12-21",
+   "summary": "",
+   "url": "http://www.moe.gov.cn/jyb_xwfb/s5147/202612/t20261221_1463137.html",
+   "score": 18
+  },
+  {
+   "id": "c7e7603ffc923e2a",
+   "type": "intern",
+   "title": "客服实习生（无销售性质）",
    "source": "国家大学生就业服务平台",
    "date": "2026-12-22",
-   "summary": "衢州学院 · 浙江省衢州市 · 博士及以上",
-   "url": "https://www.ncss.cn/student/jobs/26oz88qUJEFB6eZpURsv1t/detail.html",
-   "score": 8,
-   "dateApprox": true
+   "summary": "北京核桃星球教育科技有限公司 · 四川 · 专科及以上 · 民营企业",
+   "url": "https://www.ncss.cn/student/jobs/Bzf4U8kX45PhszHsHGAFri/detail.html",
+   "company": "北京核桃星球教育科技有限公司",
+   "dateApprox": true,
+   "score": 17
   },
   {
-   "id": "e50c70def44da33e",
+   "id": "ead0cfaefcdf4ce3",
    "type": "news",
-   "title": "为生育养育减负 多地打出政策“组合拳”",
-   "source": "新华网",
-   "date": "2026-12-16",
+   "title": "2026高校科技成果交易会开幕",
+   "source": "新华网教育",
+   "date": "2026-12-21",
    "summary": "",
-   "url": "https://www.news.cn/politics/20261216/553cfbfacd364782aaaebd1e9689c1ce/c.html",
-   "score": 8
+   "url": "https://education.news.cn/20261221/7ab68d2426474e6d84b9aafffe69f731/c.html",
+   "score": 10
   },
   {
-   "id": "0e0080c0e4fb680e",
-   "type": "intern",
-   "title": "服务端工程师-2027届(A156480)",
-   "source": "实习僧",
-   "date": "2026-12-22",
-   "summary": "小米 · 北京 · 250-400/天 · 5天/周 / 3个月 · 上市公司、世界五百强、餐补",
-   "url": "https://www.shixiseng.com/intern/inn_tdgaw1crmur2",
-   "score": 7,
-   "dateApprox": true
-  },
-  {
-   "id": "31b01168c128d5e2",
+   "id": "95c03e8a97a1490f",
    "type": "news",
-   "title": "从“标准答案”到“真实生活”——各地探索以科学教育激发学生好奇心想象力",
-   "source": "新华网",
-   "date": "2026-12-16",
+   "title": "以实干实绩把立德树人根本任务落到实处——习近平总书记对高校思想政治工作作出的重要指示鼓舞高校干部师生笃行担当",
+   "source": "教育部",
+   "date": "2026-12-21",
    "summary": "",
-   "url": "https://www.news.cn/politics/20261216/1d36b027b8d240d89d8c1c7f2fbb1d1f/c.html",
-   "score": 6
+   "url": "http://www.moe.gov.cn/jyb_xwfb/s5147/202612/t20261221_1463126.html",
+   "score": 10
   },
   {
-   "id": "f99cb32e425d8c43",
+   "id": "9f41f54d88fff292",
+   "type": "news",
+   "title": "固本提能，建强高校思想政治工作队伍",
+   "source": "教育部",
+   "date": "2026-12-21",
+   "summary": "",
+   "url": "http://www.moe.gov.cn/jyb_xwfb/s5148/202612/t20261221_1463134.html",
+   "score": 10
+  },
+  {
+   "id": "d6f41cba5e0b250e",
+   "type": "news",
+   "title": "2027研考准备就绪！教育部提醒广大考生诚信考试",
+   "source": "新华网教育",
+   "date": "2026-12-18",
+   "summary": "",
+   "url": "https://education.news.cn/20261218/d04c18b537b54d53a97aebba0d36c626/c.html",
+   "score": 10
+  },
+  {
+   "id": "37612bb830ed8476",
+   "type": "news",
+   "title": "铸魂固本，开创高校立德树人工作新局面",
+   "source": "教育部",
+   "date": "2026-12-18",
+   "summary": "",
+   "url": "http://www.moe.gov.cn/jyb_xwfb/s5148/202612/t20261218_1462907.html",
+   "score": 10
+  },
+  {
+   "id": "808a7a5a7d86f0d4",
+   "type": "news",
+   "title": "教育部公布2027年全国硕士研究生招生考试违法违规行为举报电话",
+   "source": "新华网教育",
+   "date": "2026-12-17",
+   "summary": "",
+   "url": "https://education.news.cn/20261217/37d82885f6d14f539667db37f88c4fd4/c.html",
+   "score": 10
+  },
+  {
+   "id": "e87053ab9d7fbb3e",
+   "type": "news",
+   "title": "任友群会见佛得角教育部长阿纳尔多·布里托",
+   "source": "教育部",
+   "date": "2026-12-17",
+   "summary": "",
+   "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/moe_1485/202612/t20261217_1462818.html",
+   "score": 10
+  },
+  {
+   "id": "e17ace4bf911d456",
+   "type": "news",
+   "title": "2026年全国中小学科学教育工作推进会召开",
+   "source": "教育部",
+   "date": "2026-12-14",
+   "summary": "",
+   "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/moe_1485/202612/t20261214_1462381.html",
+   "score": 10
+  },
+  {
+   "id": "f298d52707e69354",
+   "type": "news",
+   "title": "《家庭教育发展“十五五”规划》",
+   "source": "新华网教育",
+   "date": "2026-12-12",
+   "summary": "",
+   "url": "https://education.news.cn/20261212/365d5dbcb9254344b6ec69ba1da10dd0/c.html",
+   "score": 10
+  },
+  {
+   "id": "5f56c33976337f02",
+   "type": "news",
+   "title": "教育部党组学习贯彻中央经济工作会议精神",
+   "source": "教育部",
+   "date": "2026-12-11",
+   "summary": "",
+   "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/moe_1485/202612/t20261211_1462089.html",
+   "score": 10
+  },
+  {
+   "id": "2b2a7f7cd0faf7f5",
+   "type": "news",
+   "title": "中国教育科学论坛（2026）召开",
+   "source": "教育部",
+   "date": "2026-12-11",
+   "summary": "",
+   "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202612/t20261211_1462085.html",
+   "score": 10
+  },
+  {
+   "id": "81d604da85649293",
    "type": "intern",
-   "title": "学习顾问（成都）",
+   "title": "门店实习生（可转正）",
    "source": "国家大学生就业服务平台",
    "date": "2026-12-22",
-   "summary": "成都高途云集教育科技有限公司 · 四川 · 本科及以上 · 民营企业",
-   "url": "https://www.ncss.cn/student/jobs/KAYBDN4wtEZv5Nhcno2RJr/detail.html",
-   "score": 4,
-   "dateApprox": true
+   "summary": "武汉朴朴网络科技有限公司 · 湖北 · 不限 · 民营企业",
+   "url": "https://www.ncss.cn/student/jobs/KsEZE4g8kB54gVRc9onsYi/detail.html",
+   "company": "武汉朴朴网络科技有限公司",
+   "dateApprox": true,
+   "score": 9
+  },
+  {
+   "id": "0224f003f0a26413",
+   "type": "intern",
+   "title": "大龙街团工委基层团务实习",
+   "source": "国家大学生就业服务平台",
+   "date": "2026-12-22",
+   "summary": "中国共产主义青年团广州市番禺区大龙街工作委员会 · 广东 · 不限",
+   "url": "https://www.ncss.cn/student/jobs/2THxJCMUVjPP8zK7VbP13Q/detail.html",
+   "company": "中国共产主义青年团广州市番禺区大龙街工作委员会",
+   "dateApprox": true,
+   "score": 9
+  },
+  {
+   "id": "dff2f6847f00ca05",
+   "type": "intern",
+   "title": "新媒体实习生",
+   "source": "国家大学生就业服务平台",
+   "date": "2026-12-22",
+   "summary": "高州镇根子镇人民政府 · 广东 · 专科及以上",
+   "url": "https://www.ncss.cn/student/jobs/3QcPRoQ84DwLhqA6MpYd9C/detail.html",
+   "company": "高州镇根子镇人民政府",
+   "dateApprox": true,
+   "score": 9
+  },
+  {
+   "id": "4ee5597ec5abe3ab",
+   "type": "intern",
+   "title": "广宁县人大机关信息中心寒假实习生",
+   "source": "国家大学生就业服务平台",
+   "date": "2026-12-22",
+   "summary": "广宁县人民代表大会常务委员会办公室 · 广东 · 本科及以上",
+   "url": "https://www.ncss.cn/student/jobs/6uzEazwkutQG7mMZZEk2Nu/detail.html",
+   "company": "广宁县人民代表大会常务委员会办公室",
+   "dateApprox": true,
+   "score": 9
   },
   {
    "id": "eb1ce86f0bf897b1",
@@ -492,19 +1115,21 @@
    "date": "2026-12-22",
    "summary": "大连市旅顺口区人民政府办公室 · 辽宁 · 本科及以上",
    "url": "https://www.ncss.cn/student/jobs/2QMCu5FEFQD9GjPzqwwPGS/detail.html",
-   "score": 3,
-   "dateApprox": true
+   "company": "大连市旅顺口区人民政府办公室",
+   "dateApprox": true,
+   "score": 5
   },
   {
-   "id": "6e3db74406204e01",
+   "id": "f99cb32e425d8c43",
    "type": "intern",
-   "title": "商家BD（深圳） - 万葭灯火（抖音生活服务旗下品牌）",
-   "source": "实习僧",
+   "title": "学习顾问（成都）",
+   "source": "国家大学生就业服务平台",
    "date": "2026-12-22",
-   "summary": "字节跳动 · 深圳 · 250-300/天 · 5天/周 / 2个月 · 餐补、可转正",
-   "url": "https://www.shixiseng.com/intern/inn_6qexebzryohm",
-   "score": 1,
-   "dateApprox": true
+   "summary": "成都高途云集教育科技有限公司 · 四川 · 本科及以上 · 民营企业",
+   "url": "https://www.ncss.cn/student/jobs/KAYBDN4wtEZv5Nhcno2RJr/detail.html",
+   "company": "成都高途云集教育科技有限公司",
+   "dateApprox": true,
+   "score": 4
   },
   {
    "id": "cf0dab743b6b658c",
@@ -514,8 +1139,9 @@
    "date": "2026-12-22",
    "summary": "中国共产党大连市旅顺口区委机构编制委员会办公室 · 辽宁 · 不限",
    "url": "https://www.ncss.cn/student/jobs/MYKM3SyPjcRx3XW15VjJmT/detail.html",
-   "score": 1,
-   "dateApprox": true
+   "company": "中国共产党大连市旅顺口区委机构编制委员会办公室",
+   "dateApprox": true,
+   "score": 1
   },
   {
    "id": "7f864e9773255ef1",
@@ -525,8 +1151,9 @@
    "date": "2026-12-22",
    "summary": "梅江区团委 · 广东 · 本科及以上",
    "url": "https://www.ncss.cn/student/jobs/JpDojhMqN3a4EAkAZYSe94/detail.html",
-   "score": 1,
-   "dateApprox": true
+   "company": "梅江区团委",
+   "dateApprox": true,
+   "score": 1
   },
   {
    "id": "814e6ec5fd6572fc",
@@ -536,8 +1163,9 @@
    "date": "2026-12-22",
    "summary": "包头市良英财税咨询有限公司 · 内蒙古 · 不限 · 民营企业",
    "url": "https://www.ncss.cn/student/jobs/K1FkrMgoxJWDvKnzJkUy2W/detail.html",
-   "score": 1,
-   "dateApprox": true
+   "company": "包头市良英财税咨询有限公司",
+   "dateApprox": true,
+   "score": 1
   },
   {
    "id": "8f03711b094ed60c",
@@ -547,8 +1175,9 @@
    "date": "2026-12-22",
    "summary": "江苏斯迪克新材料科技股份有限公司 · 江苏省宿迁市 · 本科及以上 · 民营企业",
    "url": "https://www.ncss.cn/student/jobs/147kPKb71RGe4CYvERFddt/detail.html",
-   "score": 0,
-   "dateApprox": true
+   "company": "江苏斯迪克新材料科技股份有限公司",
+   "dateApprox": true,
+   "score": 0
   },
   {
    "id": "9222f5ee6efaa155",
@@ -558,8 +1187,9 @@
    "date": "2026-12-22",
    "summary": "四川言顶锦鸿商务信息咨询有限公司 · 全国 · 专科及以上 · 民营企业",
    "url": "https://www.ncss.cn/student/jobs/15EqzEyxS3JXE88dhFAQ8e/detail.html",
-   "score": 0,
-   "dateApprox": true
+   "company": "四川言顶锦鸿商务信息咨询有限公司",
+   "dateApprox": true,
+   "score": 0
   },
   {
    "id": "299d55903d5bea15",
@@ -569,8 +1199,9 @@
    "date": "2026-12-22",
    "summary": "雨润控股集团有限公司 · 陕西省西安市 · 本科及以上 · 民营企业",
    "url": "https://www.ncss.cn/student/jobs/165AukmWEJE26gBc9H1j5v/detail.html",
-   "score": 0,
-   "dateApprox": true
+   "company": "雨润控股集团有限公司",
+   "dateApprox": true,
+   "score": 0
   },
   {
    "id": "b7fc010593572f79",
@@ -580,8 +1211,9 @@
    "date": "2026-12-22",
    "summary": "正大食品（宿迁）有限公司 · 江苏省宿迁市 · 硕士及以上 · 合资企业",
    "url": "https://www.ncss.cn/student/jobs/21oQkJy8BnnGpsabuyJXfM/detail.html",
-   "score": 0,
-   "dateApprox": true
+   "company": "正大食品（宿迁）有限公司",
+   "dateApprox": true,
+   "score": 0
   },
   {
    "id": "89c5f8ea156896ea",
@@ -591,637 +1223,8 @@
    "date": "2026-12-22",
    "summary": "无锡康斯坦特动力科技有限公司 · 江苏省无锡市锡山区 · 专科及以上",
    "url": "https://www.ncss.cn/student/jobs/256NLUgfjfHYMFFxhkRuqk/detail.html",
-   "score": 0,
-   "dateApprox": true
-  },
-  {
-   "id": "a48a90c201466910",
-   "type": "news",
-   "title": "百万元“抗癌针”诊疗服务有了收费规范",
-   "source": "新华网",
-   "date": "2026-12-22",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261222/5d21d203bf3f4dc789b292e025625754/c.html",
-   "score": 0
-  },
-  {
-   "id": "f7591d85633a2dcf",
-   "type": "news",
-   "title": "晋商的“财富”，藏于幽深宅院间",
-   "source": "新华网",
-   "date": "2026-12-22",
-   "summary": "",
-   "url": "https://www.news.cn/local/20261222/e13fcb52a5df41809048fa36c3ccb3b9/c.html",
-   "score": 0
-  },
-  {
-   "id": "ca311a9f4e86f04d",
-   "type": "news",
-   "title": "轨道交通工匠张杰：以匠心追求国产技术突破",
-   "source": "新华网",
-   "date": "2026-12-21",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261221/645efe0d3d034a4696a6b03d392fde8e/c.html",
-   "score": 0
-  },
-  {
-   "id": "f292fe9579344dfe",
-   "type": "news",
-   "title": "两部门下达36.6亿元全力保障受灾群众安全温暖过冬",
-   "source": "新华网",
-   "date": "2026-12-21",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261221/436d1e2f8bd942be942de51ee7bb3889/c.html",
-   "score": 0
-  },
-  {
-   "id": "893c3e204d07a58f",
-   "type": "news",
-   "title": "新华述评丨增长新引擎 转型如何蓄动能——学习领会中央经济工作会议精神述评之二",
-   "source": "新华网",
-   "date": "2026-12-21",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261221/377c1b466c18449fa1ad3c3174236469/c.html",
-   "score": 0
-  },
-  {
-   "id": "01879dad58632006",
-   "type": "news",
-   "title": "以钉钉子精神解决群众急难愁盼——整治群众身边不正之风和腐败问题成效掠影",
-   "source": "新华网",
-   "date": "2026-12-21",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261221/6d430c03f6734d18abf56ec9fc8d2eeb/c.html",
-   "score": 0
-  },
-  {
-   "id": "e3c816511ac2e3c3",
-   "type": "news",
-   "title": "我国首批34个智能气象站投入业务运行",
-   "source": "新华网",
-   "date": "2026-12-21",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261221/9ce7c62640ed4432914151f432468997/c.html",
-   "score": 0
-  },
-  {
-   "id": "c1069a15e9ff7145",
-   "type": "news",
-   "title": "文津说事｜一严到底，让舌尖安全监管真正全程在线",
-   "source": "新华网",
-   "date": "2026-12-21",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261221/6dd5417da03b4de584cdeaea45aa31d1/c.html",
-   "score": 0
-  },
-  {
-   "id": "52fd33fd1a00f506",
-   "type": "news",
-   "title": "集中整治以来全国查处群众身边不正之风和腐败问题257万起",
-   "source": "新华网",
-   "date": "2026-12-21",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261221/28ab5e7d24554b7cb3815e4d99f36f51/c.html",
-   "score": 0
-  },
-  {
-   "id": "d27218ed5a9b8ed3",
-   "type": "news",
-   "title": "拍案丨“拼团”盗墓，还请“大师”——跨域盗墓团伙覆灭记",
-   "source": "新华网",
-   "date": "2026-12-21",
-   "summary": "",
-   "url": "https://www.news.cn/legal/20261221/3156f6e2d4854694922ed52c2888869e/c.html",
-   "score": 0
-  },
-  {
-   "id": "4a122d92e502d842",
-   "type": "news",
-   "title": "南昌交警第一视角讲解隧道安全通行要点",
-   "source": "新华网",
-   "date": "2026-12-21",
-   "summary": "",
-   "url": "https://www.news.cn/local/20261221/d99d3eff1b5246d3a67dc7de579df832/c.html",
-   "score": 0
-  },
-  {
-   "id": "e15ce82980a033b9",
-   "type": "news",
-   "title": "完善涉外民商事司法裁判规则 最高法发布司法解释",
-   "source": "新华网",
-   "date": "2026-12-21",
-   "summary": "",
-   "url": "https://www.news.cn/legal/20261221/653643c71e0842a4ad080dcd31fc8238/c.html",
-   "score": 0
-  },
-  {
-   "id": "06ac9743dcabd382",
-   "type": "news",
-   "title": "山寨APP“套路”有多深",
-   "source": "新华网",
-   "date": "2026-12-21",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261221/ed2816ec5cc948b08c30048ebf024313/c.html",
-   "score": 0
-  },
-  {
-   "id": "9f4d7eb4b91090e5",
-   "type": "news",
-   "title": "福建：持续纠治统计造假 让基层心无旁骛谋发展",
-   "source": "新华网",
-   "date": "2026-12-21",
-   "summary": "",
-   "url": "https://www.news.cn/local/20261221/5ed12748379e4738bfd1d479c4f761f4/c.html",
-   "score": 0
-  },
-  {
-   "id": "4a703e67e2c35167",
-   "type": "news",
-   "title": "内蒙古呼和浩特千岛湖雾凇如画",
-   "source": "新华网",
-   "date": "2026-12-21",
-   "summary": "",
-   "url": "https://www.news.cn/local/20261221/4a34f7f5757443f988eba15cc7c5bbf1/c.html",
-   "score": 0
-  },
-  {
-   "id": "f371205f5c25fab7",
-   "type": "news",
-   "title": "完整社区建设，年底社区在盘一笔什么账？",
-   "source": "新华网",
-   "date": "2026-12-21",
-   "summary": "",
-   "url": "https://www.news.cn/local/20261221/85e6a0075dc44137bf5eefb37ee80f4a/c.html",
-   "score": 0
-  },
-  {
-   "id": "0740af4bdf7f16da",
-   "type": "news",
-   "title": "科画丨新能源车雪天充电 “三字诀”要牢记",
-   "source": "新华网",
-   "date": "2026-12-20",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261220/ce567ae61c9c498d88a63ae85c661b4b/c.html",
-   "score": 0
-  },
-  {
-   "id": "ae9ea5eef5c8c494",
-   "type": "news",
-   "title": "新华社消息丨南水北调东线北延应急供水工程启动年度调水",
-   "source": "新华网",
-   "date": "2026-12-20",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261220/82b034c7354d4aa3bc7ed18dc5b1b001/c.html",
-   "score": 0
-  },
-  {
-   "id": "55794099142315e9",
-   "type": "news",
-   "title": "山西中部引黄工程西干线正式具备供水能力",
-   "source": "新华网",
-   "date": "2026-12-20",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261220/80c182da8d024683b3e5fae9ba6caab4/c.html",
-   "score": 0
-  },
-  {
-   "id": "19e7164a5954cdbe",
-   "type": "news",
-   "title": "会宁5.8级地震：小小的卡片 暖暖的牵挂",
-   "source": "新华网",
-   "date": "2026-12-20",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261220/cf55c0af915c4d29b89ad60990dfe51c/c.html",
-   "score": 0
-  },
-  {
-   "id": "666db9da038d9812",
-   "type": "news",
-   "title": "土特产里的致富新密码——河南乡村振兴产销一线观察",
-   "source": "新华网",
-   "date": "2026-12-20",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261220/d47864cbc1b74a0bbbe9cd128693ec7a/c.html",
-   "score": 0
-  },
-  {
-   "id": "83de37a7a9d708cc",
-   "type": "news",
-   "title": "国家文物局原党组成员、副局长胡冰接受审查调查",
-   "source": "新华网",
-   "date": "2026-12-20",
-   "summary": "",
-   "url": "https://www.news.cn/legal/20261220/d93e6e71f5f440e082f156aa3c022f0f/c.html",
-   "score": 0
-  },
-  {
-   "id": "6354ead51eee89ce",
-   "type": "news",
-   "title": "各地多措并举应对低温雨雪冰冻天气",
-   "source": "新华网",
-   "date": "2026-12-19",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261219/e847d3d9fd774bcc93184d0703bd53b5/c.html",
-   "score": 0
-  },
-  {
-   "id": "6af0e8c539df1ad6",
-   "type": "news",
-   "title": "东北冰雪经济全产业链发展观察",
-   "source": "新华网",
-   "date": "2026-12-18",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261218/56b21fe27e2148328075f8b75fc69ff1/c.html",
-   "score": 0
-  },
-  {
-   "id": "9956f703ca7b946a",
-   "type": "news",
-   "title": "中国故事丨高原湿地上的候鸟天堂",
-   "source": "新华网",
-   "date": "2026-12-18",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261218/3401a71a153b4d5a9a36bc71eb0c869b/c.html",
-   "score": 0
-  },
-  {
-   "id": "c734a91ea74160dc",
-   "type": "news",
-   "title": "封关一年成果亮眼 海南自贸港高水平开放红利持续释放",
-   "source": "新华网",
-   "date": "2026-12-18",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261218/f3d25ac58c2846cab30fb599283d9785/c.html",
-   "score": 0
-  },
-  {
-   "id": "7c1d81e47adecfaa",
-   "type": "news",
-   "title": "老旧小区改造，如何让好房子长久宜居？",
-   "source": "新华网",
-   "date": "2026-12-18",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261218/2a4f25269baf439bb9a522e533bfd96a/c.html",
-   "score": 0
-  },
-  {
-   "id": "1a4411e8579f8dee",
-   "type": "news",
-   "title": "国家卫生健康委发布会回应“抗炎饮食”——抗炎没有“超级食品”",
-   "source": "新华网",
-   "date": "2026-12-18",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261218/af1573dc7d9949d5ad1bf339eed01555/c.html",
-   "score": 0
-  },
-  {
-   "id": "6a5b0772678532ab",
-   "type": "news",
-   "title": "立时代潮头 谋变革创新——2026中国新媒体大会一线观察",
-   "source": "新华网",
-   "date": "2026-12-18",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261218/22a85f79f47745a5bf9e5f704c52e338/c.html",
-   "score": 0
-  },
-  {
-   "id": "528bdf202ace2f7e",
-   "type": "news",
-   "title": "内蒙古银行股份有限公司原党委书记、董事长洪少平被开除党籍和公职",
-   "source": "新华网",
-   "date": "2026-12-18",
-   "summary": "",
-   "url": "https://www.news.cn/legal/20261218/5d222d31d92b4a34b2caa3d004413ea9/c.html",
-   "score": 0
-  },
-  {
-   "id": "e7742ba68da5844f",
-   "type": "news",
-   "title": "年报显示移动源大气污染物排放总量有所下降",
-   "source": "新华网",
-   "date": "2026-12-17",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261217/ccf71b9ea925417ba30242795e4a42a9/c.html",
-   "score": 0
-  },
-  {
-   "id": "21102f513c89e121",
-   "type": "news",
-   "title": "聚焦“一老一小” 专家共话健康服务体系建设",
-   "source": "新华网",
-   "date": "2026-12-17",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261217/6662e88ba0af44ec976998d0d9ee7d34/c.html",
-   "score": 0
-  },
-  {
-   "id": "94161a9dedb3bcb5",
-   "type": "news",
-   "title": "数说“十五五”开局之年“三农”发展新成效",
-   "source": "新华网",
-   "date": "2026-12-17",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261217/1a242adc556e4d53b4b2c1bb8d2c19b2/c.html",
-   "score": 0
-  },
-  {
-   "id": "12bfe343d9c009b9",
-   "type": "news",
-   "title": "厦金大桥（厦门段）海上主线桥月底具备通车条件",
-   "source": "新华网",
-   "date": "2026-12-17",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261217/8002ce78bd3d4dadbb891cb394ba69b5/c.html",
-   "score": 0
-  },
-  {
-   "id": "473051dd6bedbaad",
-   "type": "news",
-   "title": "永远和党在一起 同心致远向未来——中国宋庆龄基金会五年工作回眸",
-   "source": "新华网",
-   "date": "2026-12-17",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261217/dfeab4325cb04de78af559dcafbf9df2/c.html",
-   "score": 0
-  },
-  {
-   "id": "0c269f6e1447c13f",
-   "type": "news",
-   "title": "“八纵八横”主通道已投产约百分之八十六 “十五五”高铁建设，重在联网补网强链",
-   "source": "新华网",
-   "date": "2026-12-17",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261217/b7e625dea44144bfb3b2ad040ab55bf5/c.html",
-   "score": 0
-  },
-  {
-   "id": "1364f5d88c0bdd7b",
-   "type": "news",
-   "title": "五中全会精神在基层丨党建引领赋能滇中铜都平安建设",
-   "source": "新华网",
-   "date": "2026-12-16",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261216/f744f67c003249bcbfab220d21abf7c7/c.html",
-   "score": 0
-  },
-  {
-   "id": "296c1e8517cf0d02",
-   "type": "news",
-   "title": "雪塬上的接力守护——会宁5.8级地震灾后60小时直击",
-   "source": "新华网",
-   "date": "2026-12-16",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261216/ef40f7dad3a940e3a553d2cef50bdcf9/c.html",
-   "score": 0
-  },
-  {
-   "id": "e97f90e3ddb119f1",
-   "type": "news",
-   "title": "文化中国行丨乘着音乐的翅膀",
-   "source": "新华网",
-   "date": "2026-12-16",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261216/39bc17ac54714e268f9c408b847324bb/c.html",
-   "score": 0
-  },
-  {
-   "id": "eaf08272970c1604",
-   "type": "news",
-   "title": "南方多地冻雨来袭：如何形成、危害多大？",
-   "source": "新华网",
-   "date": "2026-12-16",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261216/533d0e7411e0442a9c55c50d90252daa/c.html",
-   "score": 0
-  },
-  {
-   "id": "daf9d1cc8eb89969",
-   "type": "news",
-   "title": "2030年我国基层医疗卫生服务网络将进一步健全",
-   "source": "新华网",
-   "date": "2026-12-16",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261216/bbbf3d5d62724aaca7ec92cd6ada8fc0/c.html",
-   "score": 0
-  },
-  {
-   "id": "59b73e7f432263fd",
-   "type": "news",
-   "title": "国务院关于《国家重要江河（太湖）流域防洪规划》的批复",
-   "source": "中国政府网",
-   "date": "2026-12-15",
-   "summary": "",
-   "url": "https://www.gov.cn/zhengce/content/202612/content_7089018.htm",
-   "score": 0
-  },
-  {
-   "id": "5260a34aa6978de3",
-   "type": "news",
-   "title": "生产安全事故隐患排查治理条例",
-   "source": "中国政府网",
-   "date": "2026-12-15",
-   "summary": "",
-   "url": "https://www.gov.cn/zhengce/content/202612/content_7088989.htm",
-   "score": 0
-  },
-  {
-   "id": "17f6b26dc86e3fe2",
-   "type": "news",
-   "title": "新华社消息丨记者探访会宁5.8级地震柳家岔村安置点",
-   "source": "新华网",
-   "date": "2026-12-15",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261215/1244a4ff16394e409c2af98a1cb22d8a/c.html",
-   "score": 0
-  },
-  {
-   "id": "6c0f8d2384484285",
-   "type": "news",
-   "title": "台盟十一届五中全会在京召开",
-   "source": "新华网",
-   "date": "2026-12-15",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261215/62e9ed416a594abbbf84ea97a57151a1/c.html",
-   "score": 0
-  },
-  {
-   "id": "f66f38eda4e89721",
-   "type": "news",
-   "title": "第三届澜湄合作知名人士圆桌会在昆明举行",
-   "source": "新华网",
-   "date": "2026-12-15",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261215/edea5c855d06445c9a76a0849ee1e779/c.html",
-   "score": 0
-  },
-  {
-   "id": "ba555e30f443b445",
-   "type": "news",
-   "title": "《认证认可检验检测优质高效发展“十五五”规划》发布",
-   "source": "新华网",
-   "date": "2026-12-15",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261215/871c2b57374b4e69be5e176399a78e73/c.html",
-   "score": 0
-  },
-  {
-   "id": "4b62615bd1f81711",
-   "type": "news",
-   "title": "2026中国新媒体大会聚焦新闻战线变革创新",
-   "source": "新华网",
-   "date": "2026-12-15",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261215/9cc13f8c69f94c70a93cbe77ba8b9db1/c.html",
-   "score": 0
-  },
-  {
-   "id": "ada24ee850c38541",
-   "type": "news",
-   "title": "新华社消息丨2026中国新媒体大会在杭州召开",
-   "source": "新华网",
-   "date": "2026-12-15",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261215/8b2046dd5ea54367b8ca63f1ac746cf8/c.html",
-   "score": 0
-  },
-  {
-   "id": "1bad7cb84f01038d",
-   "type": "news",
-   "title": "国家航天局启动航天应急响应机制 保障会宁抗震救灾工作",
-   "source": "新华网",
-   "date": "2026-12-15",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261215/84312b2887894c39bba282d5f7d3a871/c.html",
-   "score": 0
-  },
-  {
-   "id": "1c7e171ec2b1d515",
-   "type": "news",
-   "title": "铸牢中华民族共同体意识主题书画展亮相民族文化宫",
-   "source": "新华网",
-   "date": "2026-12-15",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261215/b76e04ede0194a13bc1c059475e81f47/c.html",
-   "score": 0
-  },
-  {
-   "id": "734d49407c2af761",
-   "type": "news",
-   "title": "大范围雨雪天气进入最强时段 专家提示注意防寒保暖",
-   "source": "新华网",
-   "date": "2026-12-15",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261215/eef00b425508443780b076953a8e3a71/c.html",
-   "score": 0
-  },
-  {
-   "id": "bd36232bce0dbf2a",
-   "type": "news",
-   "title": "风雪驰援 守望会宁——震区首日见闻",
-   "source": "新华网",
-   "date": "2026-12-14",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261214/fd6912aa9b04406f88194a1ebd99a830/c.html",
-   "score": 0
-  },
-  {
-   "id": "77d66c9d22598da2",
-   "type": "news",
-   "title": "国务院抗震救灾指挥部、应急管理部对甘肃会宁县地震启动国家地震灾害三级应急响应",
-   "source": "新华网",
-   "date": "2026-12-14",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261214/4a6b51a8da554b37ae96e644cf9299b7/c.html",
-   "score": 0
-  },
-  {
-   "id": "8fae94f133639433",
-   "type": "news",
-   "title": "中东部雨雪冰冻天气进入降雪最强时段 河南湖北局地或现大暴雪",
-   "source": "新华网",
-   "date": "2026-12-14",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261214/c71ea6c5909b44479c87692a5488dbee/c.html",
-   "score": 0
-  },
-  {
-   "id": "7111bc39c38a93a9",
-   "type": "news",
-   "title": "哈尔滨网红大雪人已基本建成",
-   "source": "新华网",
-   "date": "2026-12-14",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261214/5a1e424c519e401fa20cd0d73577e046/c.html",
-   "score": 0
-  },
-  {
-   "id": "5c0cfc164953ddab",
-   "type": "news",
-   "title": "坚定信心凝聚共识 推动经济持续向新向优向好发展——与会同志谈贯彻落实中央经济工作会议精神",
-   "source": "新华网",
-   "date": "2026-12-11",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261211/f35ef2a8359d4013b6204f6c5805ebfc/c.html",
-   "score": 0
-  },
-  {
-   "id": "55f0ab4434706812",
-   "type": "news",
-   "title": "2026年“最佳旅游乡村”4村入选，你想去哪个",
-   "source": "新华网",
-   "date": "2026-12-11",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261211/3064135b132b43439ec7f009e7d9bed9/c.html",
-   "score": 0
-  },
-  {
-   "id": "17c6b82254e939d0",
-   "type": "news",
-   "title": "两部门发布标准，从源头保障饮水安全",
-   "source": "新华网",
-   "date": "2026-12-10",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261210/effd95f8c0b04e789d2130ac6fb58551/c.html",
-   "score": 0
-  },
-  {
-   "id": "832c3667d20d2e5e",
-   "type": "news",
-   "title": "逐梦空天，中国航展空军招飞展区等你来",
-   "source": "新华网",
-   "date": "2026-12-10",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261210/c67046c70e69474cb440d8360a52f094/c.html",
-   "score": 0
-  },
-  {
-   "id": "a6d680a60d1ac0c5",
-   "type": "news",
-   "title": "世界最大直径高铁盾构隧道贯通 超级工程如何炼成",
-   "source": "新华网",
-   "date": "2026-12-10",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261210/df03dee2b17444efb0dab22347eebb9b/c.html",
-   "score": 0
-  },
-  {
-   "id": "9093185f60faf22d",
-   "type": "news",
-   "title": "我国成功发射遥感五十六号22-27星",
-   "source": "新华网",
-   "date": "2026-12-10",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261210/990a8808f5a74075b09755e357da084f/c.html",
-   "score": 0
-  },
-  {
-   "id": "f4aa55c6c111c213",
-   "type": "news",
-   "title": "发挥多党合作优势 凝聚团结奋斗力量——民主党派成员和无党派人士代表分享履职故事",
-   "source": "新华网",
-   "date": "2026-12-09",
-   "summary": "",
-   "url": "https://www.news.cn/politics/20261209/082bc99933b94aaa85f41940f6386e6c/c.html",
+   "company": "无锡康斯坦特动力科技有限公司",
+   "dateApprox": true,
    "score": 0
   }
  ]
