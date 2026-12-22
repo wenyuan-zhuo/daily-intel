@@ -1,0 +1,22 @@
+name: source-probe2
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          urls=(
+          "http://www.news.cn/edu/"
+          "https://www.jyb.cn/"
+          "http://www.moe.gov.cn/jyb_xwfb/"
+          "https://www.shixiseng.com/interns?keyword=%E4%BA%BA%E5%8A%9B%E8%B5%84%E6%BA%90"
+          "https://www.ncss.cn/student/jobs/index.html"
+          "https://rsj.beijing.gov.cn/xxgk/gkzp/"
+          "http://www.news.cn/employment/"
+          "https://www.gov.cn/zhengce/zuixin/ZUIXINZHENGCE.json"
+          )
+          for u in "${urls[@]}"; do
+            code=$(curl -sL -o /tmp/body -w '%{http_code}' -m 20 -A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36' "$u" || echo FAIL)
+            size=$(stat -c%s /tmp/body 2>/dev/null || echo 0)
+            echo "$code $size $u"
+          done
