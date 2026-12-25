@@ -1,12 +1,12 @@
 {
- "updatedAt": "2026-12-24T17:30:43.021Z",
+ "updatedAt": "2026-12-25T02:52:42.289Z",
  "meta": {
   "sources": [
    {
     "name": "实习僧",
     "url": "https://www.shixiseng.com/interns?keyword=人力资源",
     "ok": true,
-    "count": 69
+    "count": 70
    },
    {
     "name": "国家大学生就业服务平台",
@@ -17,8 +17,9 @@
    {
     "name": "北京市人社局",
     "url": "https://rsj.beijing.gov.cn/",
-    "ok": true,
-    "count": 15
+    "ok": false,
+    "count": 0,
+    "error": "fetch failed"
    },
    {
     "name": "中国政府网",
@@ -36,7 +37,7 @@
     "name": "教育部",
     "url": "http://www.moe.gov.cn/jyb_xwfb/",
     "ok": true,
-    "count": 13
+    "count": 14
    },
    {
     "name": "国聘",
@@ -47,11 +48,11 @@
    }
   ],
   "counts": {
-   "intern": 98,
+   "intern": 99,
    "job": 38,
-   "news": 21
+   "news": 22
   },
-  "total": 157,
+  "total": 159,
   "windowDays": 14
  },
  "items": [
@@ -688,6 +689,18 @@
    "score": 37
   },
   {
+   "id": "2f40ec2ea9fa744b",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-25",
+   "summary": "福富信息 · 福州 · 80-100/天 · 零基础实习",
+   "url": "https://www.shixiseng.com/intern/inn_k5jtv6pzn41d",
+   "company": "福富信息",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
    "id": "329a25f692cbcdfc",
    "type": "intern",
    "title": "人力资源实习生",
@@ -700,14 +713,14 @@
    "score": 37
   },
   {
-   "id": "14330a74eab66a94",
+   "id": "1745a891d264b7b2",
    "type": "intern",
    "title": "人力资源实习生",
    "source": "实习僧",
    "date": "2026-12-25",
-   "summary": "新绿色药业 · 成都 · 100-150/天 · 零基础实习、实习津贴",
-   "url": "https://www.shixiseng.com/intern/inn_sylxlcn5nfdb",
-   "company": "新绿色药业",
+   "summary": "丽人丽妆 · 上海 · 150-200/天 · 可转正实习、接受大一大二、零基础实习",
+   "url": "https://www.shixiseng.com/intern/inn_ommoknbogpim",
+   "company": "丽人丽妆",
    "dateApprox": true,
    "score": 37
   },
@@ -736,26 +749,38 @@
    "score": 37
   },
   {
-   "id": "1745a891d264b7b2",
+   "id": "14330a74eab66a94",
    "type": "intern",
    "title": "人力资源实习生",
    "source": "实习僧",
    "date": "2026-12-25",
-   "summary": "丽人丽妆 · 上海 · 150-200/天 · 可转正实习、接受大一大二、零基础实习",
-   "url": "https://www.shixiseng.com/intern/inn_ommoknbogpim",
-   "company": "丽人丽妆",
+   "summary": "新绿色药业 · 成都 · 100-150/天 · 零基础实习、实习津贴",
+   "url": "https://www.shixiseng.com/intern/inn_sylxlcn5nfdb",
+   "company": "新绿色药业",
    "dateApprox": true,
    "score": 37
   },
   {
-   "id": "2f40ec2ea9fa744b",
+   "id": "480c05ac3ca1f341",
    "type": "intern",
    "title": "人力资源实习生",
    "source": "实习僧",
    "date": "2026-12-25",
-   "summary": "福富信息 · 福州 · 80-100/天 · 零基础实习",
-   "url": "https://www.shixiseng.com/intern/inn_k5jtv6pzn41d",
-   "company": "福富信息",
+   "summary": "和嘉创新 · 厦门 · 100/天 · 周末双休、一对一导师、不加班、远程实习",
+   "url": "https://www.shixiseng.com/intern/inn_h7uayjdj1gmi",
+   "company": "和嘉创新",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "413c59d439afe1e4",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-25",
+   "summary": "前程无忧 · 青岛 · 120-150/天 · 零基础实习、节日福利、可转正实习、一对一导师、不打卡",
+   "url": "https://www.shixiseng.com/intern/inn_mme3ghawdsz8",
+   "company": "前程无忧",
    "dateApprox": true,
    "score": 37
   },
@@ -772,14 +797,26 @@
    "score": 37
   },
   {
-   "id": "480c05ac3ca1f341",
+   "id": "491312bca694f687",
    "type": "intern",
    "title": "人力资源实习生",
    "source": "实习僧",
    "date": "2026-12-25",
-   "summary": "和嘉创新 · 厦门 · 100/天 · 周末双休、一对一导师、不加班、远程实习",
-   "url": "https://www.shixiseng.com/intern/inn_h7uayjdj1gmi",
-   "company": "和嘉创新",
+   "summary": "上汽国际 · 上海 · 120-150/天 · 可转正实习、暑期实习",
+   "url": "https://www.shixiseng.com/intern/inn_vutadeyjbrun",
+   "company": "上汽国际",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "55a885e7daf7c1e3",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-25",
+   "summary": "粉红汉堡 · 上海 · 150-200/天 · 地铁周边、可转正实习、周末双休",
+   "url": "https://www.shixiseng.com/intern/inn_2aizwcbnuttk",
+   "company": "粉红汉堡",
    "dateApprox": true,
    "score": 37
   },
@@ -844,30 +881,6 @@
    "score": 37
   },
   {
-   "id": "491312bca694f687",
-   "type": "intern",
-   "title": "人力资源实习生",
-   "source": "实习僧",
-   "date": "2026-12-24",
-   "summary": "上汽国际 · 上海 · 120-150/天 · 可转正实习、暑期实习",
-   "url": "https://www.shixiseng.com/intern/inn_vutadeyjbrun",
-   "company": "上汽国际",
-   "dateApprox": true,
-   "score": 37
-  },
-  {
-   "id": "55a885e7daf7c1e3",
-   "type": "intern",
-   "title": "人力资源实习生",
-   "source": "实习僧",
-   "date": "2026-12-24",
-   "summary": "粉红汉堡 · 上海 · 150-200/天 · 地铁周边、可转正实习、周末双休",
-   "url": "https://www.shixiseng.com/intern/inn_2aizwcbnuttk",
-   "company": "粉红汉堡",
-   "dateApprox": true,
-   "score": 37
-  },
-  {
    "id": "b27e33b5feceb4c0",
    "type": "intern",
    "title": "HR实习生",
@@ -876,18 +889,6 @@
    "summary": "Halma · 成都 · 150/天 · 地铁周边、零基础实习",
    "url": "https://www.shixiseng.com/intern/inn_tsre22me8nna",
    "company": "Halma",
-   "dateApprox": true,
-   "score": 37
-  },
-  {
-   "id": "413c59d439afe1e4",
-   "type": "intern",
-   "title": "人力资源实习生",
-   "source": "实习僧",
-   "date": "2026-12-24",
-   "summary": "前程无忧 · 青岛 · 120-150/天 · 零基础实习、节日福利、可转正实习、一对一导师、不打卡",
-   "url": "https://www.shixiseng.com/intern/inn_mme3ghawdsz8",
-   "company": "前程无忧",
    "dateApprox": true,
    "score": 37
   },
@@ -952,6 +953,18 @@
    "score": 33
   },
   {
+   "id": "9a9d6e3ec3d91225",
+   "type": "intern",
+   "title": "人力资源实习生（SSC 方向）沈阳",
+   "source": "实习僧",
+   "date": "2026-12-25",
+   "summary": "东软睿驰 · 沈阳 · 100-120/天 · 节日福利、不加班",
+   "url": "https://www.shixiseng.com/intern/inn_vuy6mpbc2fba",
+   "company": "东软睿驰",
+   "dateApprox": true,
+   "score": 33
+  },
+  {
    "id": "c1bab7696f60c63d",
    "type": "intern",
    "title": "人力资源实习生",
@@ -972,18 +985,6 @@
    "summary": "龙地 · 上海 · 200/天 · 一对一导师、周末双休、节日福利",
    "url": "https://www.shixiseng.com/intern/inn_s6bkfntrvavs",
    "company": "龙地",
-   "dateApprox": true,
-   "score": 33
-  },
-  {
-   "id": "b4c0035f6bce76c6",
-   "type": "intern",
-   "title": "hr实习生",
-   "source": "实习僧",
-   "date": "2026-12-25",
-   "summary": "网易有道 · 广州 · 100-120/天 · 餐补、免费班车",
-   "url": "https://www.shixiseng.com/intern/inn_uamvx9ms04k5",
-   "company": "网易有道",
    "dateApprox": true,
    "score": 33
   },
@@ -1024,6 +1025,18 @@
    "score": 33
   },
   {
+   "id": "d40ef2230323450f",
+   "type": "intern",
+   "title": "HR实习生",
+   "source": "实习僧",
+   "date": "2026-12-25",
+   "summary": "KUKA · 苏州 · 150-180/天 · 免费班车、餐补、一对一导师",
+   "url": "https://www.shixiseng.com/intern/inn_mvjbqkgrda1x",
+   "company": "KUKA",
+   "dateApprox": true,
+   "score": 33
+  },
+  {
    "id": "be6d0b8187dcfd12",
    "type": "intern",
    "title": "人力资源实习生",
@@ -1036,14 +1049,14 @@
    "score": 33
   },
   {
-   "id": "d40ef2230323450f",
+   "id": "b4c0035f6bce76c6",
    "type": "intern",
-   "title": "HR实习生",
+   "title": "hr实习生",
    "source": "实习僧",
-   "date": "2026-12-24",
-   "summary": "KUKA · 苏州 · 150-180/天 · 免费班车、餐补、一对一导师",
-   "url": "https://www.shixiseng.com/intern/inn_mvjbqkgrda1x",
-   "company": "KUKA",
+   "date": "2026-12-25",
+   "summary": "网易有道 · 广州 · 100-120/天 · 餐补、免费班车",
+   "url": "https://www.shixiseng.com/intern/inn_uamvx9ms04k5",
+   "company": "网易有道",
    "dateApprox": true,
    "score": 33
   },
@@ -1144,6 +1157,16 @@
    "summary": "",
    "url": "http://www.moe.gov.cn/jyb_xwfb/s5147/202612/t20261218_1462878.html",
    "score": 20
+  },
+  {
+   "id": "67189ebd67b727ff",
+   "type": "news",
+   "title": "国务院学位委员会办公室（教育部学位管理与研究生教育司）负责人就《“学位+急需高层次人才培养专项”管理办法（试行）》答记者问",
+   "source": "教育部",
+   "date": "2026-12-25",
+   "summary": "",
+   "url": "http://www.moe.gov.cn/jyb_xwfb/s271/202612/t20261225_1463769.html",
+   "score": 18
   },
   {
    "id": "062ef2ea3ba9ac40",
