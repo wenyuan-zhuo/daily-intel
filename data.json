@@ -1,12 +1,12 @@
 {
- "updatedAt": "2026-12-25T17:28:38.647Z",
+ "updatedAt": "2026-12-26T02:44:01.311Z",
  "meta": {
   "sources": [
    {
     "name": "实习僧",
     "url": "https://www.shixiseng.com/interns?keyword=人力资源",
     "ok": true,
-    "count": 70
+    "count": 71
    },
    {
     "name": "国家大学生就业服务平台",
@@ -47,11 +47,11 @@
    }
   ],
   "counts": {
-   "intern": 109,
+   "intern": 110,
    "job": 48,
    "news": 20
   },
-  "total": 177,
+  "total": 178,
   "windowDays": 14
  },
  "items": [
@@ -526,18 +526,6 @@
    "score": 38
   },
   {
-   "id": "09b84686da3c9500",
-   "type": "intern",
-   "title": "人力资源实习生",
-   "source": "实习僧",
-   "date": "2026-12-26",
-   "summary": "巨星永磁材料 · 绵阳 · 120-150/天 · 可转正实习、零基础实习、实习证明、提供食宿",
-   "url": "https://www.shixiseng.com/intern/inn_pgog6esevkth",
-   "company": "巨星永磁材料",
-   "dateApprox": true,
-   "score": 37
-  },
-  {
    "id": "5a8ba87f610672b4",
    "type": "intern",
    "title": "人力资源实习生",
@@ -546,6 +534,18 @@
    "summary": "佰思特集团 · 保定 · 80-100/天 · 实习津贴、零基础实习",
    "url": "https://www.shixiseng.com/intern/inn_ecq8e4zddlwp",
    "company": "佰思特集团",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "09b84686da3c9500",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-26",
+   "summary": "巨星永磁材料 · 绵阳 · 120-150/天 · 可转正实习、零基础实习、实习证明、提供食宿",
+   "url": "https://www.shixiseng.com/intern/inn_pgog6esevkth",
+   "company": "巨星永磁材料",
    "dateApprox": true,
    "score": 37
   },
@@ -622,18 +622,6 @@
    "score": 37
   },
   {
-   "id": "eccd2dcb80bd634e",
-   "type": "intern",
-   "title": "人力资源实习生",
-   "source": "实习僧",
-   "date": "2026-12-26",
-   "summary": "铁姆肯成都工厂 · 成都 · 120/天 · 周末双休、实习证明、包午餐、接受大三",
-   "url": "https://www.shixiseng.com/intern/inn_ecopwayvdkpp",
-   "company": "铁姆肯成都工厂",
-   "dateApprox": true,
-   "score": 37
-  },
-  {
    "id": "76435be614f39bd7",
    "type": "intern",
    "title": "人力资源实习生",
@@ -642,6 +630,18 @@
    "summary": "观察合创 · 成都 · 50/天 · 弹性工作、地铁周边、实习津贴",
    "url": "https://www.shixiseng.com/intern/inn_72gdubxscibb",
    "company": "观察合创",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "eccd2dcb80bd634e",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-26",
+   "summary": "铁姆肯成都工厂 · 成都 · 120/天 · 周末双休、实习证明、包午餐、接受大三",
+   "url": "https://www.shixiseng.com/intern/inn_ecopwayvdkpp",
+   "company": "铁姆肯成都工厂",
    "dateApprox": true,
    "score": 37
   },
@@ -706,50 +706,14 @@
    "score": 37
   },
   {
-   "id": "329a25f692cbcdfc",
+   "id": "5c94604f7a40a168",
    "type": "intern",
-   "title": "人力资源实习生",
+   "title": "HR实习生",
    "source": "实习僧",
    "date": "2026-12-26",
-   "summary": "武汉楚兴 · 武汉 · 150-250/天 · 免费公寓、免费咖啡、零基础实习",
-   "url": "https://www.shixiseng.com/intern/inn_a0rhzxpdn03e",
-   "company": "武汉楚兴",
-   "dateApprox": true,
-   "score": 37
-  },
-  {
-   "id": "1745a891d264b7b2",
-   "type": "intern",
-   "title": "人力资源实习生",
-   "source": "实习僧",
-   "date": "2026-12-26",
-   "summary": "丽人丽妆 · 上海 · 150-200/天 · 可转正实习、接受大一大二、零基础实习",
-   "url": "https://www.shixiseng.com/intern/inn_ommoknbogpim",
-   "company": "丽人丽妆",
-   "dateApprox": true,
-   "score": 37
-  },
-  {
-   "id": "2f40ec2ea9fa744b",
-   "type": "intern",
-   "title": "人力资源实习生",
-   "source": "实习僧",
-   "date": "2026-12-26",
-   "summary": "福富信息 · 福州 · 80-100/天 · 零基础实习",
-   "url": "https://www.shixiseng.com/intern/inn_k5jtv6pzn41d",
-   "company": "福富信息",
-   "dateApprox": true,
-   "score": 37
-  },
-  {
-   "id": "e1bb1ae4a307c6f1",
-   "type": "intern",
-   "title": "人力资源实习生",
-   "source": "实习僧",
-   "date": "2026-12-26",
-   "summary": "万集苏州 · 苏州 · 150-200/天 · 可转正实习、寒假实习、零基础实习、地铁周边、周末双休",
-   "url": "https://www.shixiseng.com/intern/inn_co5rote75wca",
-   "company": "万集苏州",
+   "summary": "OPTIMA · 上海 · 150/天 · 实习津贴",
+   "url": "https://www.shixiseng.com/intern/inn_jht9bkxvzs2r",
+   "company": "OPTIMA",
    "dateApprox": true,
    "score": 37
   },
@@ -766,6 +730,42 @@
    "score": 37
   },
   {
+   "id": "1745a891d264b7b2",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-26",
+   "summary": "丽人丽妆 · 上海 · 150-200/天 · 可转正实习、接受大一大二、零基础实习",
+   "url": "https://www.shixiseng.com/intern/inn_ommoknbogpim",
+   "company": "丽人丽妆",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "329a25f692cbcdfc",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-26",
+   "summary": "武汉楚兴 · 武汉 · 150-250/天 · 免费公寓、免费咖啡、零基础实习",
+   "url": "https://www.shixiseng.com/intern/inn_a0rhzxpdn03e",
+   "company": "武汉楚兴",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "e1bb1ae4a307c6f1",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-26",
+   "summary": "万集苏州 · 苏州 · 150-200/天 · 可转正实习、寒假实习、零基础实习、地铁周边、周末双休",
+   "url": "https://www.shixiseng.com/intern/inn_co5rote75wca",
+   "company": "万集苏州",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
    "id": "0b60cfc0d34347c0",
    "type": "intern",
    "title": "人力资源实习生",
@@ -774,6 +774,18 @@
    "summary": "泰康之家·吴园 · 苏州 · 120-150/天 · 可转正实习、零基础实习、不加班、实习津贴",
    "url": "https://www.shixiseng.com/intern/inn_rrpiyq6jpcdh",
    "company": "泰康之家·吴园",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "2f40ec2ea9fa744b",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-26",
+   "summary": "福富信息 · 福州 · 80-100/天 · 零基础实习",
+   "url": "https://www.shixiseng.com/intern/inn_k5jtv6pzn41d",
+   "company": "福富信息",
    "dateApprox": true,
    "score": 37
   },
@@ -790,6 +802,42 @@
    "score": 37
   },
   {
+   "id": "480c05ac3ca1f341",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-26",
+   "summary": "和嘉创新 · 厦门 · 100/天 · 周末双休、一对一导师、不加班、远程实习",
+   "url": "https://www.shixiseng.com/intern/inn_h7uayjdj1gmi",
+   "company": "和嘉创新",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "b752e458341dc414",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-26",
+   "summary": "宏胜集团 · 杭州 · 120-180/天 · 可转正实习、提供住宿",
+   "url": "https://www.shixiseng.com/intern/inn_vhmybeccbqut",
+   "company": "宏胜集团",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "55a885e7daf7c1e3",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-26",
+   "summary": "粉红汉堡 · 上海 · 150-200/天 · 地铁周边、可转正实习、周末双休",
+   "url": "https://www.shixiseng.com/intern/inn_2aizwcbnuttk",
+   "company": "粉红汉堡",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
    "id": "413c59d439afe1e4",
    "type": "intern",
    "title": "人力资源实习生",
@@ -802,14 +850,26 @@
    "score": 37
   },
   {
-   "id": "480c05ac3ca1f341",
+   "id": "363de72637d9bac6",
    "type": "intern",
    "title": "人力资源实习生",
    "source": "实习僧",
    "date": "2026-12-26",
-   "summary": "和嘉创新 · 厦门 · 100/天 · 周末双休、一对一导师、不加班、远程实习",
-   "url": "https://www.shixiseng.com/intern/inn_h7uayjdj1gmi",
-   "company": "和嘉创新",
+   "summary": "上海老板电器 · 上海 · 200/天 · 可转正实习",
+   "url": "https://www.shixiseng.com/intern/inn_j615ce9gupfz",
+   "company": "上海老板电器",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "14d59a9667300b54",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-26",
+   "summary": "佛山伊立浦智能装备有限公司 · 佛山 · 薪资面议 · 零基础实习、双休、提供吃住",
+   "url": "https://www.shixiseng.com/intern/inn_js9umaycv3fg",
+   "company": "佛山伊立浦智能装备有限公司",
    "dateApprox": true,
    "score": 37
   },
@@ -862,30 +922,6 @@
    "score": 37
   },
   {
-   "id": "55a885e7daf7c1e3",
-   "type": "intern",
-   "title": "人力资源实习生",
-   "source": "实习僧",
-   "date": "2026-12-25",
-   "summary": "粉红汉堡 · 上海 · 150-200/天 · 地铁周边、可转正实习、周末双休",
-   "url": "https://www.shixiseng.com/intern/inn_2aizwcbnuttk",
-   "company": "粉红汉堡",
-   "dateApprox": true,
-   "score": 37
-  },
-  {
-   "id": "363de72637d9bac6",
-   "type": "intern",
-   "title": "人力资源实习生",
-   "source": "实习僧",
-   "date": "2026-12-25",
-   "summary": "上海老板电器 · 上海 · 200/天 · 可转正实习",
-   "url": "https://www.shixiseng.com/intern/inn_j615ce9gupfz",
-   "company": "上海老板电器",
-   "dateApprox": true,
-   "score": 37
-  },
-  {
    "id": "711c72c22cb5f49d",
    "type": "intern",
    "title": "人力资源实习生",
@@ -898,18 +934,6 @@
    "score": 37
   },
   {
-   "id": "b752e458341dc414",
-   "type": "intern",
-   "title": "人力资源实习生",
-   "source": "实习僧",
-   "date": "2026-12-24",
-   "summary": "宏胜集团 · 杭州 · 120-180/天 · 可转正实习、提供住宿",
-   "url": "https://www.shixiseng.com/intern/inn_vhmybeccbqut",
-   "company": "宏胜集团",
-   "dateApprox": true,
-   "score": 37
-  },
-  {
    "id": "b27e33b5feceb4c0",
    "type": "intern",
    "title": "HR实习生",
@@ -918,18 +942,6 @@
    "summary": "Halma · 成都 · 150/天 · 地铁周边、零基础实习",
    "url": "https://www.shixiseng.com/intern/inn_tsre22me8nna",
    "company": "Halma",
-   "dateApprox": true,
-   "score": 37
-  },
-  {
-   "id": "5c94604f7a40a168",
-   "type": "intern",
-   "title": "HR实习生",
-   "source": "实习僧",
-   "date": "2026-12-23",
-   "summary": "OPTIMA · 上海 · 150/天 · 实习津贴",
-   "url": "https://www.shixiseng.com/intern/inn_jht9bkxvzs2r",
-   "company": "OPTIMA",
    "dateApprox": true,
    "score": 37
   },
@@ -1006,18 +1018,6 @@
    "score": 33
   },
   {
-   "id": "b4c0035f6bce76c6",
-   "type": "intern",
-   "title": "hr实习生",
-   "source": "实习僧",
-   "date": "2026-12-26",
-   "summary": "网易有道 · 广州 · 100-120/天 · 餐补、免费班车",
-   "url": "https://www.shixiseng.com/intern/inn_uamvx9ms04k5",
-   "company": "网易有道",
-   "dateApprox": true,
-   "score": 33
-  },
-  {
    "id": "7145b35d65615745",
    "type": "intern",
    "title": "HR实习生",
@@ -1086,6 +1086,18 @@
    "summary": "小米 · 深圳 · 200/天 · 大平台",
    "url": "https://www.shixiseng.com/intern/inn_izleduwe3yb8",
    "company": "小米",
+   "dateApprox": true,
+   "score": 33
+  },
+  {
+   "id": "b4c0035f6bce76c6",
+   "type": "intern",
+   "title": "hr实习生",
+   "source": "实习僧",
+   "date": "2026-12-26",
+   "summary": "网易有道 · 广州 · 100-120/天 · 餐补、免费班车",
+   "url": "https://www.shixiseng.com/intern/inn_uamvx9ms04k5",
+   "company": "网易有道",
    "dateApprox": true,
    "score": 33
   },
