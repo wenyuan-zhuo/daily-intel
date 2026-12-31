@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-30T23:07:59.491Z",
+ "updatedAt": "2026-12-31T03:20:07.586Z",
  "meta": {
   "sources": [
    {
@@ -17,8 +17,9 @@
    {
     "name": "北京市人社局",
     "url": "https://rsj.beijing.gov.cn/",
-    "ok": true,
-    "count": 25
+    "ok": false,
+    "count": 0,
+    "error": "fetch failed"
    },
    {
     "name": "中国政府网",
@@ -36,7 +37,7 @@
     "name": "教育部",
     "url": "http://www.moe.gov.cn/jyb_xwfb/",
     "ok": true,
-    "count": 20
+    "count": 24
    },
    {
     "name": "国聘",
@@ -49,9 +50,9 @@
   "counts": {
    "intern": 165,
    "job": 84,
-   "news": 29
+   "news": 33
   },
-  "total": 278,
+  "total": 282,
   "windowDays": 14
  },
  "items": [
@@ -608,18 +609,6 @@
    "score": 38
   },
   {
-   "id": "5a8ba87f610672b4",
-   "type": "intern",
-   "title": "人力资源实习生",
-   "source": "实习僧",
-   "date": "2026-12-31",
-   "summary": "佰思特集团 · 保定 · 80-100/天 · 实习津贴、零基础实习",
-   "url": "https://www.shixiseng.com/intern/inn_ecq8e4zddlwp",
-   "company": "佰思特集团",
-   "dateApprox": true,
-   "score": 37
-  },
-  {
    "id": "09b84686da3c9500",
    "type": "intern",
    "title": "人力资源实习生",
@@ -628,6 +617,18 @@
    "summary": "巨星永磁材料 · 绵阳 · 120-150/天 · 可转正实习、零基础实习、实习证明、提供食宿",
    "url": "https://www.shixiseng.com/intern/inn_pgog6esevkth",
    "company": "巨星永磁材料",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "5a8ba87f610672b4",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-31",
+   "summary": "佰思特集团 · 保定 · 80-100/天 · 实习津贴、零基础实习",
+   "url": "https://www.shixiseng.com/intern/inn_ecq8e4zddlwp",
+   "company": "佰思特集团",
    "dateApprox": true,
    "score": 37
   },
@@ -716,18 +717,6 @@
    "score": 37
   },
   {
-   "id": "eccd2dcb80bd634e",
-   "type": "intern",
-   "title": "人力资源实习生",
-   "source": "实习僧",
-   "date": "2026-12-31",
-   "summary": "铁姆肯成都工厂 · 成都 · 120/天 · 周末双休、实习证明、包午餐、接受大三",
-   "url": "https://www.shixiseng.com/intern/inn_ecopwayvdkpp",
-   "company": "铁姆肯成都工厂",
-   "dateApprox": true,
-   "score": 37
-  },
-  {
    "id": "3608808befd1961d",
    "type": "intern",
    "title": "HR实习生",
@@ -800,18 +789,6 @@
    "score": 37
   },
   {
-   "id": "1745a891d264b7b2",
-   "type": "intern",
-   "title": "人力资源实习生",
-   "source": "实习僧",
-   "date": "2026-12-31",
-   "summary": "丽人丽妆 · 上海 · 150-200/天 · 可转正实习、接受大一大二、零基础实习",
-   "url": "https://www.shixiseng.com/intern/inn_ommoknbogpim",
-   "company": "丽人丽妆",
-   "dateApprox": true,
-   "score": 37
-  },
-  {
    "id": "76435be614f39bd7",
    "type": "intern",
    "title": "人力资源实习生",
@@ -820,6 +797,18 @@
    "summary": "观察合创 · 成都 · 50/天 · 弹性工作、地铁周边、实习津贴",
    "url": "https://www.shixiseng.com/intern/inn_72gdubxscibb",
    "company": "观察合创",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "eccd2dcb80bd634e",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-31",
+   "summary": "铁姆肯成都工厂 · 成都 · 120/天 · 周末双休、实习证明、包午餐、接受大三",
+   "url": "https://www.shixiseng.com/intern/inn_ecopwayvdkpp",
+   "company": "铁姆肯成都工厂",
    "dateApprox": true,
    "score": 37
   },
@@ -860,6 +849,18 @@
    "score": 37
   },
   {
+   "id": "1745a891d264b7b2",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-31",
+   "summary": "丽人丽妆 · 上海 · 150-200/天 · 可转正实习、接受大一大二、零基础实习",
+   "url": "https://www.shixiseng.com/intern/inn_ommoknbogpim",
+   "company": "丽人丽妆",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
    "id": "2f40ec2ea9fa744b",
    "type": "intern",
    "title": "人力资源实习生",
@@ -872,6 +873,42 @@
    "score": 37
   },
   {
+   "id": "427ff5d683a8c5c2",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-31",
+   "summary": "富士胶片商业创新 · 广州 · 120-150/天 · 零基础实习、寒假实习、留学生实习",
+   "url": "https://www.shixiseng.com/intern/inn_5enxlxq57kog",
+   "company": "富士胶片商业创新",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "8fa0c0a905373e8e",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-31",
+   "summary": "金开瑞生物 · 武汉 · 150-200/天 · 可转正实习、餐补、节日福利",
+   "url": "https://www.shixiseng.com/intern/inn_hex68xvrmnqi",
+   "company": "金开瑞生物",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "55a885e7daf7c1e3",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-31",
+   "summary": "粉红汉堡 · 上海 · 150-200/天 · 地铁周边、可转正实习、周末双休",
+   "url": "https://www.shixiseng.com/intern/inn_2aizwcbnuttk",
+   "company": "粉红汉堡",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
    "id": "413c59d439afe1e4",
    "type": "intern",
    "title": "人力资源实习生",
@@ -880,6 +917,18 @@
    "summary": "前程无忧 · 青岛 · 120-150/天 · 零基础实习、节日福利、可转正实习、一对一导师、不打卡",
    "url": "https://www.shixiseng.com/intern/inn_mme3ghawdsz8",
    "company": "前程无忧",
+   "dateApprox": true,
+   "score": 37
+  },
+  {
+   "id": "363de72637d9bac6",
+   "type": "intern",
+   "title": "人力资源实习生",
+   "source": "实习僧",
+   "date": "2026-12-31",
+   "summary": "上海老板电器 · 上海 · 200/天 · 可转正实习",
+   "url": "https://www.shixiseng.com/intern/inn_j615ce9gupfz",
+   "company": "上海老板电器",
    "dateApprox": true,
    "score": 37
   },
@@ -920,42 +969,6 @@
    "score": 37
   },
   {
-   "id": "55a885e7daf7c1e3",
-   "type": "intern",
-   "title": "人力资源实习生",
-   "source": "实习僧",
-   "date": "2026-12-31",
-   "summary": "粉红汉堡 · 上海 · 150-200/天 · 地铁周边、可转正实习、周末双休",
-   "url": "https://www.shixiseng.com/intern/inn_2aizwcbnuttk",
-   "company": "粉红汉堡",
-   "dateApprox": true,
-   "score": 37
-  },
-  {
-   "id": "363de72637d9bac6",
-   "type": "intern",
-   "title": "人力资源实习生",
-   "source": "实习僧",
-   "date": "2026-12-31",
-   "summary": "上海老板电器 · 上海 · 200/天 · 可转正实习",
-   "url": "https://www.shixiseng.com/intern/inn_j615ce9gupfz",
-   "company": "上海老板电器",
-   "dateApprox": true,
-   "score": 37
-  },
-  {
-   "id": "427ff5d683a8c5c2",
-   "type": "intern",
-   "title": "人力资源实习生",
-   "source": "实习僧",
-   "date": "2026-12-30",
-   "summary": "富士胶片商业创新 · 广州 · 120-150/天 · 零基础实习、寒假实习、留学生实习",
-   "url": "https://www.shixiseng.com/intern/inn_5enxlxq57kog",
-   "company": "富士胶片商业创新",
-   "dateApprox": true,
-   "score": 37
-  },
-  {
    "id": "b752e458341dc414",
    "type": "intern",
    "title": "人力资源实习生",
@@ -964,18 +977,6 @@
    "summary": "宏胜集团 · 杭州 · 120-180/天 · 可转正实习、提供住宿",
    "url": "https://www.shixiseng.com/intern/inn_vhmybeccbqut",
    "company": "宏胜集团",
-   "dateApprox": true,
-   "score": 37
-  },
-  {
-   "id": "8fa0c0a905373e8e",
-   "type": "intern",
-   "title": "人力资源实习生",
-   "source": "实习僧",
-   "date": "2026-12-30",
-   "summary": "金开瑞生物 · 武汉 · 150-200/天 · 可转正实习、餐补、节日福利",
-   "url": "https://www.shixiseng.com/intern/inn_hex68xvrmnqi",
-   "company": "金开瑞生物",
    "dateApprox": true,
    "score": 37
   },
@@ -1382,6 +1383,16 @@
    "score": 19
   },
   {
+   "id": "08efe49ca799ade7",
+   "type": "news",
+   "title": "《“人工智能+教育”行动计划》印发，着力培育胜任智能时代高素质人才 以数字之力筑牢教育强国之基",
+   "source": "教育部",
+   "date": "2026-12-31",
+   "summary": "",
+   "url": "http://www.moe.gov.cn/jyb_xwfb/s5147/202612/t20261231_1464681.html",
+   "score": 18
+  },
+  {
    "id": "67189ebd67b727ff",
    "type": "news",
    "title": "国务院学位委员会办公室（教育部学位管理与研究生教育司）负责人就《“学位+急需高层次人才培养专项”管理办法（试行）》答记者问",
@@ -1540,6 +1551,36 @@
    "score": 12
   },
   {
+   "id": "285eb662a9210926",
+   "type": "news",
+   "title": "循改革足音 绘基教答卷——2026基础教育年度观察",
+   "source": "教育部",
+   "date": "2026-12-31",
+   "summary": "",
+   "url": "http://www.moe.gov.cn/jyb_xwfb/s5147/202612/t20261231_1464687.html",
+   "score": 10
+  },
+  {
+   "id": "e4c01833074ddd75",
+   "type": "news",
+   "title": "健康学校建设全面推进，健康第一教育理念深入落实 “健康第一”成为最鲜亮的底色",
+   "source": "教育部",
+   "date": "2026-12-31",
+   "summary": "",
+   "url": "http://www.moe.gov.cn/jyb_xwfb/s5147/202612/t20261231_1464679.html",
+   "score": 10
+  },
+  {
+   "id": "2568a10b47f4ac4d",
+   "type": "news",
+   "title": "2026年，习近平总书记多次对教育工作作出重要指示，鼓舞激励教育战线奋力建设教育强国——以教育之强筑复兴之基",
+   "source": "教育部",
+   "date": "2026-12-31",
+   "summary": "",
+   "url": "http://www.moe.gov.cn/jyb_xwfb/s5147/202612/t20261231_1464677.html",
+   "score": 10
+  },
+  {
    "id": "985cb2e7eab685ae",
    "type": "news",
    "title": "人工智能赋能高等教育变革创新主题活动举行",
@@ -1547,26 +1588,6 @@
    "date": "2026-12-30",
    "summary": "",
    "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/moe_1485/202612/t20261230_1464518.html",
-   "score": 10
-  },
-  {
-   "id": "26c47fcaa78f4a96",
-   "type": "news",
-   "title": "国家高等教育智慧教育平台2.0这样改变大学课堂",
-   "source": "教育部",
-   "date": "2026-12-30",
-   "summary": "",
-   "url": "http://www.moe.gov.cn/jyb_xwfb/s5147/202612/t20261230_1464524.html",
-   "score": 10
-  },
-  {
-   "id": "e16c674a78749727",
-   "type": "news",
-   "title": "2026年全国十大教育新闻揭晓",
-   "source": "教育部",
-   "date": "2026-12-30",
-   "summary": "",
-   "url": "http://www.moe.gov.cn/jyb_xwfb/s5147/202612/t20261230_1464510.html",
    "score": 10
   },
   {
@@ -1587,6 +1608,26 @@
    "date": "2026-12-30",
    "summary": "",
    "url": "http://www.moe.gov.cn/jyb_xwfb/s5148/202612/t20261230_1464512.html",
+   "score": 10
+  },
+  {
+   "id": "26c47fcaa78f4a96",
+   "type": "news",
+   "title": "国家高等教育智慧教育平台2.0这样改变大学课堂",
+   "source": "教育部",
+   "date": "2026-12-30",
+   "summary": "",
+   "url": "http://www.moe.gov.cn/jyb_xwfb/s5147/202612/t20261230_1464524.html",
+   "score": 10
+  },
+  {
+   "id": "e16c674a78749727",
+   "type": "news",
+   "title": "2026年全国十大教育新闻揭晓",
+   "source": "教育部",
+   "date": "2026-12-30",
+   "summary": "",
+   "url": "http://www.moe.gov.cn/jyb_xwfb/s5147/202612/t20261230_1464510.html",
    "score": 10
   },
   {
